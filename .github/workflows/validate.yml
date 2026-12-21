@@ -17,7 +17,8 @@ jobs:
         # README documents Python 3.9+; test the floor and current releases.
         python: ['3.9', '3.10', '3.12']
     name: py${{ matrix.python }}
-    runs-on: ubuntu-latest
+    # setup-python has no Python 3.9 build for Ubuntu 26.04.
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
