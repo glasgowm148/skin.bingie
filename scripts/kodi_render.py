@@ -19,6 +19,7 @@ import re
 import socket
 import struct
 import sys
+import tempfile
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -111,14 +112,23 @@ def stub_addon(dest, addon_id, version):
     return folder
 
 
-def extract_addon(data, dest, addon_id):
-    """Unpack an add-on ZIP whose entries must all sit under <addon_id>/."""
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+def extract_addon(data, dest, addon_id, version=None):
+    """Keep incomplete dependencies out of Kodi's add-on directory, including on CRC errors."""
+    with tempfile.TemporaryDirectory(dir=dest) as tmp, zipfile.ZipFile(io.BytesIO(data)) as archive:
+        seen = set()
         for name in archive.namelist():
-            parts = Path(name).parts
-            if name.startswith('/') or '..' in parts or not parts or parts[0] != addon_id:
+            parts = name.rstrip('/').split('/')
+            if ('\\' in name or parts[0] != addon_id or any(p in ('', '.', '..') for p in parts)
+                    or name in seen):
                 raise ValueError('unexpected entry %r in %s zip' % (name, addon_id))
-        archive.extractall(str(dest))
+            seen.add(name)
+        archive.extractall(tmp)
+        folder = Path(tmp) / addon_id
+        metadata = ET.parse(folder / 'addon.xml').getroot()
+        if (metadata.tag != 'addon' or metadata.get('id') != addon_id
+                or (version is not None and metadata.get('version') != version)):
+            raise ValueError('download does not match the selected dependency')
+        folder.rename(Path(dest) / addon_id)
 
 
 def install_dependencies(addon_xml, dest, index, fetch=None, mirror=MIRROR):
@@ -132,6 +142,8 @@ def install_dependencies(addon_xml, dest, index, fetch=None, mirror=MIRROR):
     installed, queue = {}, [r for r in requirements(addon_xml) if not r[2]]
     while queue:
         addon_id, minimum, _ = queue.pop(0)
+        if not addon_id or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', addon_id):
+            raise ValueError('invalid dependency identifier')
         if addon_id.startswith(CORE_PREFIXES):
             continue
         if addon_id in installed:
@@ -145,7 +157,7 @@ def install_dependencies(addon_xml, dest, index, fetch=None, mirror=MIRROR):
             version, branch, element = candidates[0]
             url = '%s/%s/%s/%s-%s.zip' % (mirror, branch, addon_id, addon_id, version)
             try:
-                extract_addon(fetch(url), dest, addon_id)
+                extract_addon(fetch(url), dest, addon_id, version)
             except Exception as error:  # network or archive problem: fall back to a stub
                 print('warning: %s: %s; using a stub' % (url, error), file=sys.stderr)
             else:
@@ -221,6 +233,8 @@ def write_profile(data_dir, skin_id='skin.bingie'):
 class JsonRpc:
     """Minimal JSON-RPC client for Kodi's raw TCP interface; skips interleaved notifications."""
 
+    MAX_BYTES = 4 * 1024 * 1024
+
     def __init__(self, host='127.0.0.1', port=9090, timeout=10):
         self.address, self.timeout, self.next_id = (host, port), timeout, 0
 
@@ -229,15 +243,25 @@ class JsonRpc:
         request = {'jsonrpc': '2.0', 'id': self.next_id, 'method': method}
         if params is not None:
             request['params'] = params
+        deadline = time.monotonic() + self.timeout
+        received = 0
         with socket.create_connection(self.address, timeout=self.timeout) as connection:
             connection.sendall(json.dumps(request).encode('utf-8'))
             buffer, decoder = '', json.JSONDecoder()
             # TCP may split a Unicode character across recv() calls.
             utf8 = codecs.getincrementaldecoder('utf-8')()
             while True:
+                # A per-recv timeout alone never expires on a busy notification stream.
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError('Kodi did not answer ' + method + ' in time')
+                connection.settimeout(remaining)
                 chunk = connection.recv(65536)
                 if not chunk:
                     raise ConnectionError('Kodi closed the connection before answering ' + method)
+                received += len(chunk)
+                if received > self.MAX_BYTES:
+                    raise ValueError('Kodi reply exceeded the byte limit for ' + method)
                 buffer += utf8.decode(chunk)
                 while buffer.strip():
                     try:
@@ -245,6 +269,8 @@ class JsonRpc:
                     except ValueError:
                         break  # incomplete object; read more
                     buffer = buffer.lstrip()[end:]
+                    if not isinstance(message, dict):
+                        raise ValueError('Expected a JSON-RPC object for ' + method)
                     if message.get('id') == self.next_id:
                         if 'error' in message:
                             raise RuntimeError('%s: %s' % (method, message['error']))

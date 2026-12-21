@@ -489,6 +489,21 @@ class SkinTests(unittest.TestCase):
                 self.assertEqual(target.read_bytes(), b'previous release')
                 bad.unlink()
 
+    def test_large_media_and_completed_archives_are_streamed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'addon.xml').write_text('<addon id="skin.test" version="1"/>')
+            (root / 'media').mkdir()
+            data = b'fixture' * 200000
+            (root / 'media/Textures.xbt').write_bytes(data)
+            with patch.object(build_skin, 'ROOT', root), patch.object(
+                    Path, 'read_bytes', side_effect=AssertionError('unbounded read')):
+                path = build()
+                self.assertEqual(build(), path)
+            with ZipFile(path) as archive:
+                self.assertEqual(archive.read('skin.test/media/Textures.xbt'), data)
+            self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), path.with_suffix('.zip.sha256').read_text())
+
     def test_changed_tree_never_overwrites_same_version_release(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

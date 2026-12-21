@@ -1,6 +1,7 @@
 """Create a deterministic skin ZIP without profiles, secrets or development files."""
 import hashlib
 import os
+import shutil
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -8,6 +9,14 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = {'1080i', 'colors', 'extras', 'fonts', 'language', 'media', 'playlists', 'resources', 'shortcuts'}
+
+
+def checksum(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def build(destination=None):
@@ -35,12 +44,17 @@ def build(destination=None):
                 info = ZipInfo(addon.get('id') + '/' + relative.as_posix(), (2026, 1, 1, 0, 0, 0))
                 info.compress_type = ZIP_DEFLATED
                 info.external_attr = 0o100644 << 16
-                archive.writestr(info, path.read_bytes())
+                info.file_size = path.stat().st_size
+                with path.open('rb') as source, archive.open(info, 'w') as output:
+                    shutil.copyfileobj(source, output, length=1024 * 1024)
         # A published version number must always name the same bytes.
-        if target.exists() and target.read_bytes() != staged.read_bytes():
+        digest = checksum(staged)
+        if target.exists() and checksum(target) != digest:
             raise ValueError('%s already exists with different contents; bump the addon.xml version' % target.name)
+        sidecar = staged.with_suffix('.zip.sha256')
+        sidecar.write_text(digest + '  ' + target.name + '\n')
         os.replace(staged, target)
-    target.with_suffix('.zip.sha256').write_text(hashlib.sha256(target.read_bytes()).hexdigest() + '  ' + target.name + '\n')
+        os.replace(sidecar, target.with_suffix('.zip.sha256'))
     return target
 
 

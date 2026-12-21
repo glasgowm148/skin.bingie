@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased tooling
+
+- Stream large media files and ZIP checksums during packaging.
+- Stage and check each render dependency before installation. Limit both the time and bytes spent waiting for a Kodi reply, including interleaved notifications.
+
 ## 2.0.2.18 beta candidate — 2026-10-23
 
 - Add an optional paused-playback Switch stream action when the provider exposes a source session.

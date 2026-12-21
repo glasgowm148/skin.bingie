@@ -25,10 +25,10 @@ def repo_addon(addon_id, version, imports=()):
     return ET.fromstring(xml)
 
 
-def addon_zip(addon_id, extra=None):
+def addon_zip(addon_id, extra=None, version='1.0.0'):
     data = io.BytesIO()
     with zipfile.ZipFile(data, 'w') as archive:
-        archive.writestr(extra or addon_id + '/addon.xml', '<addon id="%s"/>' % addon_id)
+        archive.writestr(extra or addon_id + '/addon.xml', '<addon id="%s" version="%s"/>' % (addon_id, version))
     return data.getvalue()
 
 
@@ -39,6 +39,22 @@ class TempDir(unittest.TestCase):
 
 
 class DependencyTests(TempDir):
+    def test_missing_or_mismatched_manifest_falls_back_without_partial_files(self):
+        skin = repo_addon('skin.x', '1', [('script.a', '1', False)])
+        index = {'script.a': [('1', 'omega', repo_addon('script.a', '1'))]}
+        for manifest in (None, '<addon id="other" version="1"/>', '<addon id="script.a" version="2"/>'):
+            with self.subTest(manifest=manifest), tempfile.TemporaryDirectory() as out:
+                data = io.BytesIO()
+                with zipfile.ZipFile(data, 'w') as archive:
+                    archive.writestr('script.a/leftover.py', 'partial')
+                    if manifest:
+                        archive.writestr('script.a/addon.xml', manifest)
+                with redirect_stdout(io.StringIO()), mock.patch('sys.stderr', io.StringIO()):
+                    installed = kr.install_dependencies(skin, out, index, lambda url: data.getvalue())
+                self.assertEqual(installed, {'script.a': ('1', 'stub')})
+                self.assertFalse(Path(out, 'script.a/leftover.py').exists())
+                self.assertEqual(ET.parse(Path(out, 'script.a/addon.xml')).getroot().get('id'), 'script.a')
+
     def test_versions_compare_like_kodi(self):
         self.assertLess(kr.version_key('2.1.2'), kr.version_key('2.1.3'))
         self.assertLess(kr.version_key('1.1.1'), kr.version_key('1.1.1+matrix.2'))
@@ -59,7 +75,7 @@ class DependencyTests(TempDir):
 
         def fetch(url):
             fetched.append(url)
-            return addon_zip(url.rsplit('/', 2)[1])
+            return addon_zip(url.rsplit('/', 2)[1], version=url.rsplit('-', 1)[-1][:-4])
         with redirect_stdout(io.StringIO()):
             installed = kr.install_dependencies(skin, self.tmp, index, fetch, mirror='https://m')
         self.assertEqual(installed, {
@@ -170,6 +186,26 @@ class LogTests(TempDir):
 
 
 class RemoteTests(unittest.TestCase):
+    def test_notifications_cannot_extend_the_response_deadline(self):
+        connection = mock.MagicMock()
+        connection.__enter__.return_value = connection
+        connection.recv.side_effect = [b'{"method":"GUI.OnNotification"}'] * 10 + [b'']
+        with mock.patch.object(kr.socket, 'create_connection', return_value=connection), \
+                mock.patch.object(kr.time, 'monotonic', side_effect=range(30)), self.assertRaises(TimeoutError):
+            kr.JsonRpc(timeout=4).call('GUI.GetProperties')
+        self.assertLess(connection.recv.call_count, 5)
+        connection.__exit__.assert_called_once()
+
+    def test_unfinished_response_is_bounded_and_socket_is_closed(self):
+        connection = mock.MagicMock()
+        connection.__enter__.return_value = connection
+        connection.recv.side_effect = [b'{"result":"' + b'x' * 60, b'x' * 60, b'']
+        with mock.patch.object(kr.socket, 'create_connection', return_value=connection), \
+                mock.patch.object(kr.JsonRpc, 'MAX_BYTES', 100, create=True), \
+                self.assertRaisesRegex(ValueError, 'limit'):
+            kr.JsonRpc().call('GUI.GetProperties')
+        connection.__exit__.assert_called_once()
+
     def test_json_rpc_preserves_unicode_across_every_byte_boundary(self):
         label = 'Café 日本 🎬'
         notification = json.dumps({'jsonrpc': '2.0', 'method': 'GUI.OnNotification',
