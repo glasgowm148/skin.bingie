@@ -1,5 +1,9 @@
 # Changes
 
+## 2.1.0.7 beta for Kodi 22 Piers
+
+- Show headings above the matching rows in Movies, Shows, New & Popular, Music and custom hubs. Previously the first heading appeared below its posters.
+
 ## 2.1.0.6 beta for Kodi 22 Piers
 
 - Keep mixed movie and TV rows in date order when using the local library. Preserve custom sorting.
