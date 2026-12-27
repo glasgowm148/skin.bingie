@@ -1656,7 +1656,7 @@
         <control type="button" id="31087">
             <include>SkinSettings_Button</include>
             <label>      $LOCALIZE[31087]</label>
-            <label2>$INFO[Skin.String(AutoCloseVideoOSDTime,, $LOCALIZE[31231)]]</label2>
+            <label2>$INFO[Skin.String(AutoCloseVideoOSDTime),, $LOCALIZE[31231]]</label2>
             <onclick>Skin.SetNumeric(AutoCloseVideoOSDTime)</onclick>
             <visible>Skin.HasSetting(AutoCloseVideoOSD)</visible>
         </control>

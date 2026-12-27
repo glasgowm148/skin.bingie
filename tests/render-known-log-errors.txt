@@ -3,5 +3,5 @@
 # "Skin has invalid include: <name>" for names in tests/upstream-unresolved.json is accepted automatically.
 # Remove an entry when the summary reports it as fixed; never add one without reviewing its cause.
 # Skin Shortcuts writes script-skinshortcuts-includes.xml the first time it builds the menus; a fresh
-# Kodi in CI has never run it, so the file (and the skinshortcuts-* includes in it) is missing.
+# Kodi in CI has never run it. Includes.xml provides fallback controls until the file exists.
 Error loading include file special://skin/1080i/script-skinshortcuts-includes.xml: Failed to open file (row: 0, col: 0)

@@ -72,12 +72,15 @@ shot() {  # $1 = file name without extension
   log "screenshot $1.png"
 }
 
+if [[ -e "$KODI_DATA/userdata" || -e "$KODI_DATA/addons" ]]; then
+  log "The render test edits widgets. Use an empty, disposable Kodi data directory."
+  exit 1
+fi
 mkdir -p "$OUT" "$KODI_DATA/addons"
 trap cleanup EXIT
 start_xvfb
 
 # Profile: the built skin, its dependencies (official repository or stubs) and minimal settings.
-rm -rf "$KODI_DATA/addons/skin.bingie"
 python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$ZIP" "$KODI_DATA/addons"
 "${HELPER[@]}" deps --require-shortcuts --dest "$KODI_DATA/addons" --manifest "$OUT/dependencies.json"
 "${HELPER[@]}" profile --data "$KODI_DATA"
@@ -99,12 +102,43 @@ if [ "$status" = 0 ] && "${HELPER[@]}" rpc skin skin.bingie; then
   # Skin Shortcuts may rebuild the menu and reload the skin once after the first Home load.
   "${HELPER[@]}" rpc wait-window 10000 --timeout 240 || status=1
   SETTLE=30 shot 01-home
-  python3 "$ROOT/scripts/check_piers.py" --generated \
-    "$KODI_DATA/addons/skin.bingie/1080i/script-skinshortcuts-includes.xml" || status=1
-  # Exercise the native v3 management dialog in this runner's empty profile.
-  "${HELPER[@]}" rpc builtin 'RunScript(script.skinshortcuts,type=manage,menu=moviehub)'
-  shot 01a-widget-editor
-  "${HELPER[@]}" rpc action back
+  generated="$KODI_DATA/addons/skin.bingie/1080i/script-skinshortcuts-includes.xml"
+  python3 "$ROOT/scripts/check_piers.py" --generated "$generated" || status=1
+  # Move the first row down, save with Back, and check the regenerated menu and reopened editor.
+  editor='RunScript(script.skinshortcuts,type=manage,menu=moviehub)'
+  mode='Window(Home).Property(skinshortcuts-dialog)'
+  "${HELPER[@]}" rpc builtin "$editor"
+  if "${HELPER[@]}" rpc wait-label "$mode" widgets --timeout 20; then
+    SETTLE=2 shot 01a-widget-editor
+    "${HELPER[@]}" rpc builtin 'SetFocus(304)'
+    "${HELPER[@]}" rpc action select
+    SETTLE=2 shot 01b-moved
+    "${HELPER[@]}" rpc action back
+    "${HELPER[@]}" rpc wait-label "$mode" '' --timeout 15 || status=1
+    if python3 "$ROOT/scripts/check_piers.py" --reordered "$generated"; then
+      "${HELPER[@]}" rpc wait-window 10000 --timeout 30 || status=1
+      sleep 5
+      "${HELPER[@]}" rpc builtin "$editor"
+      if "${HELPER[@]}" rpc wait-label "$mode" widgets --timeout 20; then
+        SETTLE=2 shot 01c-reopened
+        # Add opens the widget picker. Cancel without changing the saved layout.
+        "${HELPER[@]}" rpc builtin 'SetFocus(301)'
+        "${HELPER[@]}" rpc action select
+        SETTLE=3 shot 01d-widget-picker
+        "${HELPER[@]}" rpc action back
+        sleep 1
+        "${HELPER[@]}" rpc action back
+        "${HELPER[@]}" rpc wait-label "$mode" '' --timeout 15 || status=1
+      else
+        status=1
+      fi
+    else
+      status=1
+    fi
+  else
+    shot 01a-missing-editor
+    status=1
+  fi
   "${HELPER[@]}" rpc wait-window 10000 --timeout 30 || status=1
   "${HELPER[@]}" rpc window skinsettings && shot 02-skin-settings || true
   "${HELPER[@]}" rpc builtin 'ActivateWindow(1171)' && shot 03-experience-options || true

@@ -159,9 +159,11 @@ class LogTests(TempDir):
     def test_condition_parser_errors_are_reported(self):
         log = '\n'.join('2026-10-11 10:00:02.%03d T:124    error <general>: %s' % (i, m) for i, m in enumerate([
             'Misplaced ]', 'Unmatched [', 'Missing )', 'Error parsing boolean expression [a | b',
+            'unmatched parentheses in Skin.String(AutoCloseVideoOSDTime',
             'Unable to load window XML: Custom_1.xml. Line 3', 'Unmatched track id 5', 'Missing subtitle']))
         self.assertEqual(kr.skin_errors(log), [
             'Misplaced ]', 'Unmatched [', 'Missing )', 'Error parsing boolean expression [a | b',
+            'unmatched parentheses in Skin.String(AutoCloseVideoOSDTime',
             'Unable to load window XML: Custom_1.xml. Line 3'])
 
     def test_only_new_errors_fail(self):
@@ -186,6 +188,14 @@ class LogTests(TempDir):
 
 
 class RemoteTests(unittest.TestCase):
+    def test_wait_label_distinguishes_closed_and_unavailable(self):
+        label = 'Window(Home).Property(skinshortcuts-dialog)'
+        with mock.patch.object(kr.JsonRpc, 'call') as rpc, redirect_stdout(io.StringIO()):
+            for reply, expected, result in (({label: 'widgets'}, 'widgets', 0), ({label: ''}, '', 0), ({}, '', 1)):
+                rpc.return_value = reply
+                self.assertEqual(kr.main(['rpc', 'wait-label', label, expected, '--timeout', '0']), result)
+                rpc.assert_called_with('XBMC.GetInfoLabels', {'labels': [label]})
+
     def test_notifications_cannot_extend_the_response_deadline(self):
         connection = mock.MagicMock()
         connection.__enter__.return_value = connection
@@ -274,6 +284,16 @@ class WorkflowTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('bash'), 'bash is required')
     def test_render_script_parses(self):
         subprocess.run(['bash', '-n', str(ROOT / 'scripts/render_kodi.sh')], check=True)
+
+    @unittest.skipUnless(shutil.which('bash'), 'bash is required')
+    def test_render_refuses_existing_kodi_data(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'userdata').mkdir()
+            run = subprocess.run(['bash', str(ROOT / 'scripts/render_kodi.sh'), 'unused.zip'],
+                                 env={'OUT': folder, 'KODI_DATA': folder}, capture_output=True, text=True)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn('empty, disposable', run.stdout)
+            self.assertFalse((Path(folder) / 'addons').exists())
 
 
 if __name__ == '__main__':

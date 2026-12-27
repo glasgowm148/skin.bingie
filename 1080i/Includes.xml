@@ -56,6 +56,30 @@
     <include file="IncludesCategories.xml" />
     <include file="IncludesOSDDialogs.xml" />
     <include file="script-skinshortcuts-includes.xml"/>
+    <!-- Piers keeps the first definition. Leave Home and Settings reachable during the first build. -->
+    <include name="BingieStartupSettings">
+        <item id="2">
+            <label>$LOCALIZE[5]</label>
+            <icon>common/settings1.png</icon>
+            <onclick>ActivateWindow(Settings)</onclick>
+            <property name="action">ActivateWindow(Settings)</property>
+        </item>
+    </include>
+    <include name="skinshortcuts-mainmenu">
+        <item id="1">
+            <label>$LOCALIZE[10000]</label>
+            <icon>shortcuts/home.png</icon>
+            <onclick>ActivateWindow(home,return)</onclick>
+            <property name="action">ActivateWindow(home,return)</property>
+        </item>
+        <include>BingieStartupSettings</include>
+    </include>
+    <include name="skinshortcuts-powermenu">
+        <include>BingieStartupSettings</include>
+    </include>
+    <include name="skinshortcuts-mainmenu-submenu"><definition /></include>
+    <include name="skinshortcuts-template-Widgets"><definition /></include>
+
     <include file="IncludesDebugInfo.xml" condition="Skin.HasSetting(DebugGrid) | Skin.HasSetting(DebugInfo)" />
 
     <include file="IncludesExperience.xml" />

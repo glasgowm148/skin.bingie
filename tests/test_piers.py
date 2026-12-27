@@ -56,12 +56,25 @@ class PiersTests(unittest.TestCase):
             self.assertIn('ListItem.Property(action)', expr)
             self.assertNotIn('ListItem.Property(path)', expr)
 
+    def test_generated_menu_precedes_startup_fallbacks(self):
+        includes = ET.parse(SKIN / 'Includes.xml').findall('include')
+        generated = next(i for i, el in enumerate(includes) if el.get('file') == check_piers.FILE)
+        by_name = {el.get('name'): el for el in includes[generated + 1:]}
+        for name in ('mainmenu', 'powermenu', 'mainmenu-submenu', 'template-Widgets'):
+            self.assertIn('skinshortcuts-' + name, by_name)
+        self.assertEqual(by_name['skinshortcuts-mainmenu'].findtext('item/onclick'), 'ActivateWindow(home,return)')
+        self.assertEqual(by_name['skinshortcuts-mainmenu'].findtext('include'), 'BingieStartupSettings')
+        self.assertEqual(by_name['BingieStartupSettings'].findtext('item/onclick'), 'ActivateWindow(Settings)')
+
     def test_dialog_uses_v3_controls_and_properties(self):
         dialog = ET.parse(SKIN / 'script-skinshortcuts.xml')
         ids = [n.get('id') for n in dialog.iter('control') if n.get('id')]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(set('211 301 302 303 304 305 306 307 311 312 313 401 405 406'.split()) <= set(ids))
         self.assertFalse({'308', '404', '1301'} & set(ids))
+        labels = [node.text for node in dialog.iter('label')]
+        self.assertIn('$INFO[Container(211).ListItem.Label]', labels)
+        self.assertNotIn('$INFO[Container(211).ListItem.Property(widgetPath)]', labels)
         menus = ET.parse(CONFIG / 'menus.xml')
         self.assertEqual(menus.find("dialogs/subdialog[@buttonID='406']").get('menu'), '{item}.widgets')
         props = ET.parse(CONFIG / 'properties.xml')

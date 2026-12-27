@@ -174,13 +174,13 @@
 						<pauseatend>2500</pauseatend>
 						<orientation>horizontal</orientation>
                         <textcolor>$INFO[Skin.String(GeneralTextColor)]</textcolor>
-						<visible>!$EXP[BingieWidgetMenu]</visible>
+						<visible>!$EXP[BingieRowOptions]</visible>
 					</control>
 					<control type="fadelabel">
 						<left>5</left>
                         <width>500</width>
 						<height>20</height>
-						<label fallback="$LOCALIZE[16018]">$INFO[Container(211).ListItem.Property(widgetPath)]</label>
+						<label fallback="$LOCALIZE[16018]">$INFO[Container(211).ListItem.Label]</label>
 						<font>Reg20</font>
 						<scrollout>false</scrollout>
 						<scroll>true</scroll>
@@ -188,7 +188,7 @@
 						<pauseatend>2500</pauseatend>
 						<orientation>horizontal</orientation>
                         <textcolor>$INFO[Skin.String(GeneralTextColor)]</textcolor>
-						<visible>$EXP[BingieWidgetMenu]</visible>
+						<visible>$EXP[BingieRowOptions]</visible>
 					</control>
 					<!--Spotlight label-->
 					<control type="label">

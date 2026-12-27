@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.2 beta for Kodi 22 Piers
+
+- Keep Home and Settings available while the first menu builds. Show readable widget and search labels in the editor and correct the video OSD timeout label.
+- Exercise moving a row, saving it and reopening the editor on a disposable Kodi 22 profile.
+
 ## 2.1.0.1 beta for Kodi 22 Piers
 
 - Replace the v2 menu definitions and templates with Skin Shortcuts 3.0.6. Home rows, hub widgets, library and TMDb search, submenus and the power menu now use v3.
