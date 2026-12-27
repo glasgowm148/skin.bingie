@@ -65,7 +65,7 @@ class SkinTests(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text()
         self.assertIn('**Version %s beta**' % version, readme)
         self.assertIn('`skin.bingie-%s.zip`' % version, readme)
-        self.assertIn('/releases/tag/v' + version, readme)
+        self.assertIn('actions/workflows/validate.yml?query=branch%3Apiers', readme)
 
     def test_complete_xml_and_include_tree(self):
         check()

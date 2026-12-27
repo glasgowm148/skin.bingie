@@ -1,7 +1,7 @@
 name: Validate skin
 on:
   push:
-    branches: [main]
+    branches: [piers]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -32,6 +32,9 @@ jobs:
       - run: python scripts/check_skin.py
       - run: python -m pytest -q tests
       - run: python -m unittest discover -s tests -q
+      - name: Check menus with official Skin Shortcuts v3
+        if: matrix.python == '3.12'
+        run: python scripts/check_piers.py --download
       - name: Skin ZIP is reproducible
         shell: bash
         run: |
@@ -45,3 +48,11 @@ jobs:
             echo "::error::Two builds of the skin ZIP differ ($a vs $b)"
             exit 1
           fi
+      - name: Save installable Piers beta and checksum
+        if: matrix.python == '3.12' && github.ref == 'refs/heads/piers'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bingie-piers
+          path: ${{ runner.temp }}/build-a/skin.bingie-*.zip*
+          if-no-files-found: error
+          retention-days: 14

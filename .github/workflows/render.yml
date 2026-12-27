@@ -1,22 +1,15 @@
 name: Render skin
-# Headless screenshots of skin.bingie in a real Kodi, plus a kodi.log skin-error check.
-# Separate from validate.yml on purpose: if Kodi cannot be installed on the runner this workflow
-# warns and stops without failing; validate.yml stays the required check. It fails only when Kodi
-# ran and Bingie/Home did not load, or kodi.log has skin errors missing from
-# tests/render-known-log-errors.txt. Screenshots are not proof of on-TV behaviour.
-#
-# Kodi: addon.xml requires xbmc.gui 5.17.0 (Kodi 21 Omega). Ubuntu 24.04 ships Kodi 20 and the
-# team-xbmc PPA has no Kodi 21 build for it, so the job uses the Flathub tv.kodi.Kodi build
-# (21.3-Omega when this was written; the installed version is printed in the job summary).
+# A clean Kodi 22 profile must generate real v3 menu XML and load Bingie.
+# Flathub stable can still be on Kodi 21. Prefer stable 22 and fall back to the beta branch.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 4 * * 1'   # Mondays 04:23 UTC: catches Flathub Kodi updates
   push:
-    branches: [main]
+    branches: [piers]
     paths:
       - '1080i/**'
+      - 'shortcuts/**'
       - 'addon.xml'
+      - 'scripts/check_piers.py'
       - 'scripts/kodi_render.py'
       - 'scripts/render_kodi.sh'
       - '.github/workflows/render.yml'
@@ -27,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       KODI_FLATPAK: tv.kodi.Kodi
@@ -42,29 +35,25 @@ jobs:
         id: kodi
         shell: bash
         run: |
-          # Every failure here only disables the later steps (available=false) with a warning.
-          install() {
-            sudo apt-get update -qq || return 1
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
-              flatpak xvfb x11-utils x11-apps imagemagick libgl1-mesa-dri dbus || return 1
-            # Ubuntu 24.04 blocks unprivileged user namespaces, which the Flatpak sandbox needs.
-            sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-            flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || return 1
-            # Idempotent: an existing install is updated instead of failing.
-            flatpak install --user -y --noninteractive flathub "$KODI_FLATPAK" || return 1
-          }
-          if install; then
-            version=$(flatpak info --user "$KODI_FLATPAK" | awk -F': *' '$1 ~ /Version/ {print $2; exit}')
-            case "$version" in
-              21.*|22.*) available=true ;;
-              *) available=false; echo "::warning::Flathub Kodi $version does not provide xbmc.gui 5.17 (Kodi 21/22)" ;;
-            esac
-          else
-            available=false; version=none
-            echo "::warning::Kodi could not be installed on this runner; screenshots skipped"
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            flatpak xvfb x11-utils x11-apps imagemagick libgl1-mesa-dri dbus
+          # Bubblewrap needs unprivileged user namespaces on the disposable Ubuntu runner.
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          remote=flathub
+          branch=stable
+          if ! flatpak remote-info --user flathub "$KODI_FLATPAK" | grep -E 'Version: +22\.'; then
+            remote=flathub-beta
+            branch=beta
+            flatpak remote-add --user --if-not-exists flathub-beta https://dl.flathub.org/beta-repo/flathub-beta.flatpakrepo
           fi
-          echo "available=$available" >> "$GITHUB_OUTPUT"
-          { echo "### Kodi"; echo; echo "- Flathub \`$KODI_FLATPAK\`: **${version}** (render: $available)"; } >> "$GITHUB_STEP_SUMMARY"
+          flatpak install --user -y --noninteractive "$remote" "$KODI_FLATPAK//$branch"
+          version=$(flatpak info --user "$KODI_FLATPAK//$branch" | awk -F': *' '$1 ~ /Version/ {print $2; exit}')
+          [[ "$version" == 22.* ]] || { echo "::error::Expected Kodi 22, found $version"; exit 1; }
+          echo "KODI_BRANCH=$branch" >> "$GITHUB_ENV"
+          echo "available=true" >> "$GITHUB_OUTPUT"
+          echo "Kodi $version ($remote)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build skin ZIP
         if: steps.kodi.outputs.available == 'true'

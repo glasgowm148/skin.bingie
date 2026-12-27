@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BINGIE / Skin Shortcuts v3 -->
+<properties>
+
+    <property name="widget" type="widget" />
+
+    <property name="layout" type="options">
+        <options>
+            <option value="PosterPanelBingie" label="$LOCALIZE[20021]" />
+            <option value="ThumbsViewBingie" label="$LOCALIZE[31576]" />
+            <option value="SquarePosterPanelBingie" label="$LOCALIZE[31554]" />
+        </options>
+    </property>
+
+    <property name="widgetStyle" type="options">
+        <options>
+            <option value="default" label="$LOCALIZE[571]" />
+            <option value="poster" label="$LOCALIZE[20021]">
+                <icon>special://skin/extras/viewthumbs/widget_poster.jpg</icon>
+            </option>
+            <option value="landscape" label="$LOCALIZE[31576]">
+                <icon>special://skin/extras/viewthumbs/widget_landscape.jpg</icon>
+            </option>
+            <option value="square" label="$LOCALIZE[31554]">
+                <icon>special://skin/extras/viewthumbs/widget_square.jpg</icon>
+            </option>
+        </options>
+    </property>
+
+    <property name="widgetTags" type="options">
+        <options>
+            <option value="enable" label="$LOCALIZE[305]" />
+            <option value="disable" label="$LOCALIZE[1223]" />
+        </options>
+    </property>
+
+    <property name="widgetTarget" type="options">
+        <options>
+            <option value="videos" label="$LOCALIZE[3]" />
+            <option value="music" label="$LOCALIZE[2]" />
+            <option value="programs" label="$LOCALIZE[0]" />
+            <option value="pictures" label="$LOCALIZE[1]" />
+            <option value="tvguide" label="$LOCALIZE[4]" />
+        </options>
+    </property>
+
+    <property name="widgetSortBy" type="options">
+        <options>
+            <option value="default" label="$LOCALIZE[571]" />
+            <option value="userpreference" label="$LOCALIZE[19349]" />
+            <option value="label" label="$LOCALIZE[21899]" />
+            <option value="random" label="$LOCALIZE[590]" />
+            <option value="dateadded" label="$LOCALIZE[570]" />
+            <option value="lastplayed" label="$LOCALIZE[568]" />
+            <option value="playcount" label="$LOCALIZE[567]" />
+            <option value="year" label="$LOCALIZE[562]" />
+            <option value="rating" label="$LOCALIZE[563]" />
+            <option value="userrating" label="$LOCALIZE[38018]" />
+            <option value="votes" label="$LOCALIZE[205]" />
+            <option value="genre" label="$LOCALIZE[515]" />
+            <option value="country" label="$LOCALIZE[574]" />
+            <option value="studio" label="$LOCALIZE[572]" />
+            <option value="playlist" label="$LOCALIZE[559]" />
+            <option value="episodenumber" label="$LOCALIZE[31342]" />
+            <option value="season" label="$LOCALIZE[20373]" />
+            <option value="totalepisodes" label="$LOCALIZE[31341]" />
+            <option value="tvshowstatus" label="$LOCALIZE[31292]" />
+            <option value="title" label="$LOCALIZE[556]" />
+            <option value="track" label="$LOCALIZE[554]" />
+            <option value="time" label="$LOCALIZE[555]" />
+            <option value="artist" label="$LOCALIZE[557]" />
+            <option value="album" label="$LOCALIZE[558]" />
+            <option value="date" label="$LOCALIZE[552]" />
+        </options>
+    </property>
+
+    <property name="widgetSortOrder" type="options">
+        <options>
+            <option value="ascending" label="$LOCALIZE[21430]" />
+            <option value="descending" label="$LOCALIZE[21431]" />
+        </options>
+    </property>
+
+    <property name="widgetLimit" type="options">
+        <options>
+            <option value="5" label="$NUMBER[5]" />
+            <option value="10" label="$NUMBER[10]" />
+            <option value="15" label="$NUMBER[15]" />
+            <option value="20" label="$NUMBER[20]" />
+            <option value="25" label="$NUMBER[25]" />
+            <option value="30" label="$NUMBER[30]" />
+            <option value="50" label="$NUMBER[50]" />
+            <option value="75" label="$NUMBER[75]" />
+            <option value="100" label="$NUMBER[100]" />
+            <option value="150" label="$NUMBER[150]" />
+            <option value="200" label="$NUMBER[200]" />
+        </options>
+    </property>
+
+    <buttons>
+        <button id="309" property="widget" heading="$LOCALIZE[31490]" />
+        <button id="31507" property="layout" heading="$LOCALIZE[31507]" showNone="false" />
+        <button id="315071" property="widgetStyle" heading="$LOCALIZE[31507]" showNone="false" />
+        <button id="31028" property="widgetTags" heading="$LOCALIZE[31028]" showNone="false" />
+        <button id="31468" property="widgetTarget" heading="$LOCALIZE[31468]" showNone="false" />
+        <button id="581" property="widgetSortBy" heading="$LOCALIZE[581]" showNone="true" />
+        <button id="580" property="widgetSortOrder" heading="$LOCALIZE[580]" showNone="true" />
+        <button id="21427" property="widgetLimit" heading="$LOCALIZE[21427]" showNone="true" />
+    </buttons>
+</properties>

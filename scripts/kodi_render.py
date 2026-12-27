@@ -28,8 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIRROR = 'https://mirrors.kodi.tv/addons'
-# Kodi 21 reads add-ons from these repository branches (newest first).
-BRANCHES = ('omega', 'nexus', 'matrix')
+# Piers supplies Skin Shortcuts v3. Older repositories still supply shared dependencies.
+BRANCHES = ('piers', 'omega', 'nexus', 'matrix')
 # ABI/core add-ons ship with Kodi itself.
 CORE_PREFIXES = ('xbmc.', 'kodi.')
 HOME_WINDOW = 10000
@@ -66,10 +66,15 @@ def parse_repository(xml_bytes, branch):
 def load_repository(branches=BRANCHES, mirror=MIRROR, opener=urllib.request.urlopen):
     index = {}
     for branch in branches:
-        with opener('%s/%s/addons.xml.gz' % (mirror, branch), timeout=60) as response:
-            data = response.read()
-        data = gzip.decompress(data) if data[:2] == b'\x1f\x8b' else data
-        for addon_id, entries in parse_repository(data, branch).items():
+        try:
+            with opener('%s/%s/addons.xml.gz' % (mirror, branch), timeout=60) as response:
+                data = response.read()
+            data = gzip.decompress(data) if data[:2] == b'\x1f\x8b' else data
+            packages = parse_repository(data, branch)
+        except (OSError, EOFError, ET.ParseError) as error:
+            print('::warning::Cannot read %s repository (%s)' % (branch, error), file=sys.stderr)
+            continue
+        for addon_id, entries in packages.items():
             index.setdefault(addon_id, []).extend(entries)
     return index
 
@@ -433,6 +438,7 @@ def main(argv=None):
     deps.add_argument('--addon-xml', default=str(ROOT / 'addon.xml'))
     deps.add_argument('--dest', required=True)
     deps.add_argument('--manifest', help='write {id: [version, source]} JSON here')
+    deps.add_argument('--require-shortcuts', action='store_true', help='fail unless real Skin Shortcuts v3 is installed')
     deps.add_argument('--offline', action='store_true', help='stub everything without contacting the mirror')
     profile = commands.add_parser('profile', help='write a fresh Kodi profile')
     profile.add_argument('--data', required=True, help='Kodi data directory (special://home)')
@@ -451,17 +457,17 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.command == 'deps':
-        index = {}
-        if not args.offline:
-            try:
-                index = load_repository()
-            except Exception as error:
-                print('::warning::Kodi add-on repository unavailable (%s); stubbing all dependencies' % error)
+        index = {} if args.offline else load_repository()
         installed = install_dependencies(args.addon_xml, args.dest, index)
         for addon_id, (version, source) in sorted(installed.items()):
             print('%-40s %-16s %s' % (addon_id, version, source))
         if args.manifest:
             Path(args.manifest).write_text(json.dumps(installed, indent=2, sort_keys=True) + '\n')
+        if args.require_shortcuts:
+            version, source = installed.get('script.skinshortcuts', ('', 'missing'))
+            if source != 'official' or not version.startswith('3.'):
+                print('::error::Piers render requires the official Skin Shortcuts v3 add-on')
+                return 1
         return 0
     if args.command == 'profile':
         write_profile(args.data)

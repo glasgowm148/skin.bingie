@@ -29,6 +29,9 @@ def build(destination=None):
         relative = path.relative_to(ROOT)
         if not (relative.parts[0] in RUNTIME or relative.as_posix() in {'addon.xml', 'LICENSE'}):
             continue
+        # Skin Shortcuts writes profile-specific menu actions into the installed skin.
+        if relative.name == 'script-skinshortcuts-includes.xml':
+            continue
         if path.is_symlink() or any(part.startswith('.') for part in relative.parts):
             raise ValueError('Linked/hidden artifact in runtime tree: ' + str(relative))
         if not path.is_file():

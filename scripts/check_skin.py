@@ -262,7 +262,10 @@ def broken_references(root=ROOT, allowed_textures=()):
     defined = {kind: {n for text in texts.values() for n in re.findall(r'<%s name="([^"]+)"' % kind, text)}
                for kind in ('variable', 'expression')}
     errors = set()
-    for name, text in texts.items():
+    sources = [folder / name for name in texts] + sorted((root / 'shortcuts').glob('*.xml'))
+    for source in sources:
+        name = source.name
+        text = texts[name] if source.parent == folder else source.read_text(encoding='utf-8')
         for kind, token in (('variable', 'VAR'), ('expression', 'EXP')):
             for ref in re.findall(r'\$%s\[([^\],$]+)' % token, text):
                 if ref.strip() not in defined[kind]:
@@ -281,10 +284,10 @@ def broken_references(root=ROOT, allowed_textures=()):
         for ref in re.findall(r'[>"]\s*([\w\-/ ]+\.(?:png|jpg|gif))\s*[<"]', text, re.I):
             if ref.lower() not in textures:
                 errors.add('%s: texture %s missing from Textures.xbt' % (name, ref))
-        errors.update(unbalanced_expressions(folder / name))
-        errors.update(bad_condition_functions(folder / name))
-        errors.update(removed_infolabels(folder / name))
-        errors.update(raw_audio_flags(folder / name))
+        errors.update(unbalanced_expressions(source))
+        errors.update(bad_condition_functions(source))
+        errors.update(removed_infolabels(source))
+        errors.update(raw_audio_flags(source))
     return sorted(errors)
 
 

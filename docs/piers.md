@@ -1,0 +1,29 @@
+# Testing Bingie on Kodi 22 Piers
+
+This beta targets Kodi 22, including CoreELEC 22. It uses the [Piers Skin Shortcuts package](https://github.com/xbmc/repo-scripts/tree/piers/script.skinshortcuts) starting at 3.0.6. The 5.18.0 GUI requirement keeps this build on Piers. The [v3 menu format](https://github.com/MikeSiLVO/script.skinshortcuts/blob/v3.0.6/docs/migration-v2-to-v3.md) is the reason for the separate branch.
+
+## Before installing
+
+Use a separate installation when possible. Kodi shares the installed skin and script between profiles. A new profile alone does not isolate an upgrade.
+
+1. Switch to Estuary and close Kodi before copying data. Save the previous skin and Skin Shortcuts ZIPs, plus each profile's `addon_data/skin.bingie` and `addon_data/script.skinshortcuts` folders.
+2. Install the Piers version of Skin Shortcuts from Kodi's official repository. Enable the [Bingie repository](https://github.com/matke-84/repository.bingie) for the other dependencies. This skin needs no legacy Skin Shortcuts or simpleeval sideload.
+3. From a successful [Piers build](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers), extract the **bingie-piers** artifact once. Use Kodi's **Install from zip file** on the inner skin ZIP and enable Bingie.
+4. Return to Home with no playback. The first menu build can reload the skin. Allow it to finish before editing.
+
+Version 3 saves changes in `special://profile/addon_data/script.skinshortcuts/skin.bingie.userdata.json`. The v2 XML layouts are separate. Recreate custom rows and settings in the editor. The script can preserve damaged JSON as a `.bak` and fall back to defaults. Keep the manual backup for rollback.
+
+## CoreELEC checklist
+
+- Confirm the skin, Kodi, CoreELEC and Skin Shortcuts versions. Check for a v2 compatibility warning, an empty menu or a recurring reload.
+- Open Home, Movies, TV Shows and the other hubs with the remote. Check the Movies and TV submenus, active highlighting, return focus, search and power menu. Verify the available system actions in the shortcut picker without executing a restart.
+- In the main menu editor, highlight Home and choose **Widgets**. Add a library or add-on row, change its title, layout, tags, sort order and limit, then move it. Back out and check the order and presentation. Reopen the editor to disable, restore or reset a test row. Confirm persistence after restarting Kodi.
+- Check the custom hub starting empty, the Music hub's square artwork, My List and Play Something. Try a Spotlight path and a category path. Cancel a picker and verify that the previous path survives.
+- Try both library search and TMDb search where available. Check movie posters and episode thumbnails. Actual results depend on configured libraries and providers.
+- During playback or pause, returning to Home should leave playback alone. Check another profile with its own test layout. Use **Reset all menus** only on disposable data.
+
+If a check fails, report the device model, versions, whether this was a fresh install or upgrade, exact steps, and a short redacted error excerpt on [issue #1](https://github.com/glasgowm148/skin.bingie/issues/1). Remove account details, paths, tokens and private media information.
+
+## Rollback
+
+Switch to Estuary, restore the previous skin and compatible Skin Shortcuts version, then stop Kodi and restore the saved folders for each profile. Re-enable the previous skin and verify the layout. When using a separate test installation, simply return to the original installation.

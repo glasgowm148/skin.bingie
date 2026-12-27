@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BINGIE / Skin Shortcuts v3 -->
+<menus>
+
+    <menu name="mainmenu" container="900">
+        <allow widgets="false" backgrounds="false" submenus="true" />
+        <defaults>
+            <action when="after">SetProperty(flushWidgetProps,1,Home)</action>
+            <action when="after" condition="$EXP[IsKnownMenuEntryPath]">ClearProperty(ShowViewSubMenu,Home)</action>
+            <action when="after" condition="$EXP[IsKnownMenuEntryPath]">SetFocus($VAR[MenuEntryOverrideFocus])</action>
+        </defaults>
+        <item name="search">
+            <label>$LOCALIZE[137]</label>
+            <icon>shortcuts/search.png</icon>
+            <action>ActivateWindow(1109,return)</action>
+        </item>
+        <item name="home">
+            <label>$LOCALIZE[10000]</label>
+            <icon>shortcuts/home.png</icon>
+            <action>ActivateWindow(home,return)</action>
+        </item>
+        <item name="new">
+            <label>$LOCALIZE[31227]</label>
+            <icon>shortcuts/new.png</icon>
+            <action>ActivateWindow(1112,return)</action>
+        </item>
+        <item name="shows" submenu="shows">
+            <label>$LOCALIZE[31566]</label>
+            <icon>shortcuts/tv.png</icon>
+            <action>ActivateWindow(1110,return)</action>
+        </item>
+        <item name="movies" submenu="movies">
+            <label>$LOCALIZE[342]</label>
+            <icon>shortcuts/clapperboard.png</icon>
+            <action>ActivateWindow(1111,return)</action>
+        </item>
+        <item name="categories">
+            <label>$LOCALIZE[31025]</label>
+            <icon>shortcuts/categories.png</icon>
+            <action>ActivateWindow(1119,return)</action>
+        </item>
+        <item name="mylist">
+            <label>$LOCALIZE[31534]</label>
+            <icon>shortcuts/mylist.png</icon>
+            <action>ActivateWindow(1114,return)</action>
+        </item>
+    </menu>
+
+    <menu name="powermenu">
+        <allow widgets="false" backgrounds="false" submenus="false" />
+        <defaults>
+            <action when="after" condition="Window.IsActive(DialogButtonMenu.xml)">Close</action>
+        </defaults>
+        <item name="settings">
+            <label>$LOCALIZE[5]</label>
+            <icon>common/settings1.png</icon>
+            <action>ActivateWindow(Settings)</action>
+        </item>
+        <item name="reload">
+            <label>$LOCALIZE[31501]</label>
+            <icon>common/reload-skin.png</icon>
+            <action>ReloadSkin()</action>
+        </item>
+        <item name="quit">
+            <label>$LOCALIZE[31160]</label>
+            <icon>common/exit1.png</icon>
+            <action>Quit()</action>
+        </item>
+        <item name="reboot">
+            <label>$LOCALIZE[13013]</label>
+            <icon>common/reboot1.png</icon>
+            <action>Reset()</action>
+        </item>
+        <item name="powerdown">
+            <label>$LOCALIZE[13016]</label>
+            <icon>common/shutdown1.png</icon>
+            <action>Powerdown()</action>
+        </item>
+        <item name="logoff">
+            <label>$LOCALIZE[20126]</label>
+            <icon>common/lock.png</icon>
+            <action>System.LogOff</action>
+            <visible>System.HasLoginScreen</visible>
+        </item>
+    </menu>
+
+    <submenu name="movies" standalone="false">
+        <allow widgets="false" backgrounds="false" submenus="false" />
+        <item name="titles">
+            <label>$LOCALIZE[31050]</label>
+            <action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+            <visible>Library.HasContent(Movies)</visible>
+        </item>
+        <item name="discover">
+            <label>$LOCALIZE[31050]</label>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=dir_movie&amp;tmdb_type=None&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]",return)</action>
+            <visible>!Library.HasContent(Movies) + !Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="recent">
+            <label>$LOCALIZE[20382]</label>
+            <action>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</action>
+            <visible>Library.HasContent(Movies)</visible>
+        </item>
+        <item name="inprogress">
+            <label>$LOCALIZE[31035]</label>
+            <action>ActivateWindow(Videos,special://skin/extras/widgetplaylists/inprogressmovies.xsp,return)</action>
+            <visible>Library.HasContent(Movies)</visible>
+        </item>
+        <item name="genres">
+            <label>$LOCALIZE[135]</label>
+            <action>ActivateWindow(Videos,videodb://movies/genres/,return)</action>
+            <visible>Library.HasContent(Movies)</visible>
+        </item>
+        <item name="online-genres">
+            <label>$LOCALIZE[135]</label>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=genres&amp;tmdb_type=movie&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]",return)</action>
+            <visible>!Library.HasContent(Movies) + !Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="sets">
+            <label>$LOCALIZE[20434]</label>
+            <action>ActivateWindow(Videos,videodb://movies/sets/,return)</action>
+            <visible>Library.HasContent(Movies)</visible>
+        </item>
+        <item name="online-sets">
+            <label>$LOCALIZE[20434]</label>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=all_items&amp;tmdb_type=collection&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]",return)</action>
+            <visible>!Library.HasContent(Movies) + !Library.HasContent(TVShows)</visible>
+        </item>
+    </submenu>
+
+    <submenu name="shows" standalone="false">
+        <allow widgets="false" backgrounds="false" submenus="false" />
+        <item name="titles">
+            <label>$LOCALIZE[31051]</label>
+            <action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+            <visible>Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="discover">
+            <label>$LOCALIZE[31051]</label>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=dir_tv&amp;tmdb_type=None&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]",return)</action>
+            <visible>!Library.HasContent(Movies) + !Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="recent">
+            <label>$LOCALIZE[31101]</label>
+            <action>ActivateWindow(Videos,special://skin/extras/widgetplaylists/recentlyaddedtvshows.xsp,return)</action>
+            <visible>Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="episodes">
+            <label>$LOCALIZE[20387]</label>
+            <action>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</action>
+            <visible>Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="inprogress">
+            <label>$LOCALIZE[626]</label>
+            <action>ActivateWindow(Videos,videodb://inprogresstvshows/,return)</action>
+            <visible>Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="genres">
+            <label>$LOCALIZE[135]</label>
+            <action>ActivateWindow(Videos,videodb://tvshows/genres/,return)</action>
+            <visible>Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="online-genres">
+            <label>$LOCALIZE[135]</label>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=genres&amp;tmdb_type=tv&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]",return)</action>
+            <visible>!Library.HasContent(Movies) + !Library.HasContent(TVShows)</visible>
+        </item>
+    </submenu>
+
+    <submenu name="music" standalone="false">
+        <allow widgets="false" backgrounds="false" submenus="false" />
+        <item name="music">
+            <label>$LOCALIZE[2]</label>
+            <action>ActivateWindow(10502,return)</action>
+            <visible>Library.HasContent(music)</visible>
+        </item>
+        <item name="radio">
+            <label>$LOCALIZE[19021]</label>
+            <action>ActivateWindow(radiochannels,return)</action>
+        </item>
+        <item name="recent">
+            <label>$LOCALIZE[359]</label>
+            <action>ActivateWindow(10502,musicdb://recentlyaddedalbums/,return)</action>
+            <visible>Library.HasContent(music)</visible>
+        </item>
+        <item name="played">
+            <label>$LOCALIZE[517]</label>
+            <action>ActivateWindow(10502,musicdb://recentlyplayedalbums/,return)</action>
+            <visible>Library.HasContent(music)</visible>
+        </item>
+        <item name="musicvideos">
+            <label>$LOCALIZE[20389]</label>
+            <action>ActivateWindow(Videos,videodb://musicvideos/titles/,return)</action>
+        </item>
+        <item name="addons">
+            <label>$LOCALIZE[1038]</label>
+            <action>ActivateWindow(10502,addons://sources/audio/,return)</action>
+        </item>
+    </submenu>
+
+    <submenu name="livetv" standalone="false">
+        <allow widgets="false" backgrounds="false" submenus="false" />
+        <item name="channels">
+            <label>$LOCALIZE[19019]</label>
+            <action>ActivateWindow(TVChannels)</action>
+        </item>
+        <item name="guide">
+            <label>$LOCALIZE[22020]</label>
+            <action>ActivateWindow(TVGuide)</action>
+        </item>
+        <item name="search">
+            <label>$LOCALIZE[137]</label>
+            <action>ActivateWindow(TVSearch)</action>
+        </item>
+        <item name="recordings">
+            <label>$LOCALIZE[19163]</label>
+            <action>ActivateWindow(TVRecordings)</action>
+        </item>
+        <item name="timers">
+            <label>$LOCALIZE[19040]</label>
+            <action>ActivateWindow(TVTimers)</action>
+        </item>
+    </submenu>
+    <!-- The widget list belongs to its main-menu item. Button 406 opens this list independently of button 405. -->
+
+    <submenu name="home.widgets" type="widgets" standalone="false">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+        <item name="row-1">
+            <label>$VAR[DefWidgetName]</label>
+            <property name="widgetPath">$VAR[DefWidgetContent]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-2">
+            <label>$VAR[DefWidget1Name]</label>
+            <property name="widgetPath">$VAR[DefWidget1Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-3">
+            <label>$VAR[DefWidget2Name]</label>
+            <property name="widgetPath">$VAR[DefWidget2Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-4">
+            <label>$VAR[DefWidget3Name]</label>
+            <property name="widgetPath">$VAR[DefWidget3Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-5">
+            <label>$VAR[DefWidget4Name]</label>
+            <property name="widgetPath">$VAR[DefWidget4Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-6">
+            <label>$VAR[DefWidget5Name]</label>
+            <property name="widgetPath">$VAR[DefWidget5Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+    </submenu>
+
+    <menu name="moviehub" type="widgets">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+        <item name="row-1">
+            <label>$VAR[DefMovieHubName]</label>
+            <property name="widgetPath">$VAR[DefMovieHubContent]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-2">
+            <label>$VAR[DefMovieHub1Name]</label>
+            <property name="widgetPath">$VAR[DefMovieHub1Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-3">
+            <label>$VAR[DefMovieHub2Name]</label>
+            <property name="widgetPath">$VAR[DefMovieHub2Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+    </menu>
+
+    <menu name="tvshowhub" type="widgets">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+        <item name="row-1">
+            <label>$VAR[DefTVShowHubName]</label>
+            <property name="widgetPath">$VAR[DefTVShowHubContent]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-2">
+            <label>$VAR[DefTVShowHub1Name]</label>
+            <property name="widgetPath">$VAR[DefTVShowHub1Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-3">
+            <label>$VAR[DefTVShowHub2Name]</label>
+            <property name="widgetPath">$VAR[DefTVShowHub2Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+    </menu>
+
+    <menu name="newhub" type="widgets">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+        <item name="row-1">
+            <label>$VAR[DefNewHubName]</label>
+            <property name="widgetPath">$VAR[DefNewHubContent]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-2">
+            <label>$VAR[DefNewHub1Name]</label>
+            <property name="widgetPath">$VAR[DefNewHub1Content]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="row-3">
+            <label>$VAR[DefNewHub2Name]</label>
+            <property name="widgetPath">$VAR[DefNewHub2Content]</property>
+            <property name="widgetTarget">videos</property>
+            <visible>!Library.HasContent(Movies) + !Library.HasContent(TVShows)</visible>
+        </item>
+        <item name="row-4">
+            <label>$VAR[DefNewHub3Name]</label>
+            <property name="widgetPath">$VAR[DefNewHub3Content]</property>
+            <property name="widgetTarget">videos</property>
+            <visible>!Library.HasContent(Movies) + !Library.HasContent(TVShows)</visible>
+        </item>
+    </menu>
+
+    <menu name="musichub" type="widgets">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+        <item name="albums">
+            <label>$VAR[DefMusicHub3Name]</label>
+            <property name="widgetPath">special://skin/extras/widgetplaylists/recentlyaddedalbums.xsp</property>
+            <property name="widgetTarget">music</property>
+        </item>
+        <item name="artists">
+            <label>$LOCALIZE[31131]</label>
+            <property name="widgetPath">special://skin/extras/widgetplaylists/recentlyaddedartists.xsp</property>
+            <property name="widgetTarget">music</property>
+        </item>
+        <item name="songs">
+            <label>$LOCALIZE[31211]</label>
+            <property name="widgetPath">special://skin/extras/widgetplaylists/recentlyaddedsongs.xsp</property>
+            <property name="widgetTarget">music</property>
+        </item>
+    </menu>
+
+    <menu name="customhub" type="widgets">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+    </menu>
+
+    <menu name="mylisthub" type="widgets">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+        <item name="row-1" required="true">
+            <label>$LOCALIZE[31534]</label>
+            <property name="widgetPath">$VAR[Path_MyList]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+    </menu>
+
+    <menu name="somethinghub" type="widgets">
+        <allow widgets="true" backgrounds="false" submenus="false" />
+        <item name="row-1" required="true">
+            <label>$VAR[DefSomethingHubName]</label>
+            <property name="widgetPath">$VAR[DefSomethingHubContent]</property>
+            <property name="widgetTarget">videos</property>
+        </item>
+    </menu>
+
+    <menu name="searchmenu">
+        <allow widgets="false" backgrounds="false" submenus="false" />
+        <item name="movies">
+            <label>$LOCALIZE[342]</label>
+            <action>DefaultSearch-Movies</action>
+        </item>
+        <item name="shows">
+            <label>$LOCALIZE[31566]</label>
+            <action>DefaultSearch-TvShows</action>
+        </item>
+        <item name="episodes">
+            <label>$LOCALIZE[20360]</label>
+            <action>DefaultSearch-Episodes</action>
+            <property name="layout">ThumbsViewBingie</property>
+            <property name="widgetTags">enable</property>
+        </item>
+    </menu>
+
+    <menu name="tmdbsearchmenu">
+        <allow widgets="false" backgrounds="false" submenus="false" />
+        <item name="all">
+            <label>$LOCALIZE[31110]</label>
+            <action>$VAR[SearchTMDBAll]</action>
+        </item>
+    </menu>
+
+    <dialogs>
+        <subdialog buttonID="406" menu="{item}.widgets" />
+    </dialogs>
+
+    <contextmenu>false</contextmenu>
+
+    <groupings>
+        <group name="common" label="$ADDON[script.skinshortcuts 32029]">
+            <shortcut name="search" label="$LOCALIZE[137]" icon="shortcuts/search.png">
+                <action>ActivateWindow(1109,return)</action>
+            </shortcut>
+            <shortcut name="home" label="$LOCALIZE[10000]" icon="shortcuts/home.png">
+                <action>ActivateWindow(home,return)</action>
+            </shortcut>
+            <shortcut name="new" label="$LOCALIZE[31227]" icon="shortcuts/new.png">
+                <action>ActivateWindow(1112,return)</action>
+            </shortcut>
+            <shortcut name="shows" label="$LOCALIZE[31566]" icon="shortcuts/tv.png">
+                <action>ActivateWindow(1110,return)</action>
+            </shortcut>
+            <shortcut name="movies" label="$LOCALIZE[342]" icon="shortcuts/clapperboard.png">
+                <action>ActivateWindow(1111,return)</action>
+            </shortcut>
+            <shortcut name="categories" label="$LOCALIZE[31025]" icon="shortcuts/categories.png">
+                <action>ActivateWindow(1119,return)</action>
+            </shortcut>
+            <shortcut name="mylist" label="$LOCALIZE[31534]" icon="shortcuts/mylist.png">
+                <action>ActivateWindow(1114,return)</action>
+            </shortcut>
+            <shortcut name="something" label="$LOCALIZE[31385]" icon="shortcuts/something.png">
+                <action>ActivateWindow(1118,return)</action>
+            </shortcut>
+            <shortcut name="customhub" label="$LOCALIZE[31252]" icon="shortcuts/widget.png">
+                <action>ActivateWindow(1113,return)</action>
+            </shortcut>
+            <shortcut name="livetv" label="$ADDON[script.skinshortcuts 32022]" icon="shortcuts/antenna.png" visible="PVR.HasTVChannels | PVR.HasRadioChannels">
+                <action>ActivateWindow(1116,return)</action>
+            </shortcut>
+            <shortcut name="music" label="$LOCALIZE[2]" icon="shortcuts/music.png" visible="Library.HasContent(music)">
+                <action>ActivateWindow(1120,return)</action>
+            </shortcut>
+            <shortcut name="weather" label="$LOCALIZE[12600]" icon="shortcuts/weather.png">
+                <action>ActivateWindow(Weather)</action>
+            </shortcut>
+        </group>
+        <group name="video" label="$ADDON[script.skinshortcuts 32030]">
+            <content source="nodes" target="video" />
+            <group name="video-playlists" label="$ADDON[script.skinshortcuts 32004]">
+                <content source="playlists" target="video" />
+            </group>
+            <group name="video-addons" label="$ADDON[script.skinshortcuts 32010]">
+                <content source="addons" target="video" />
+            </group>
+            <group name="video-sources" label="$ADDON[script.skinshortcuts 32075]">
+                <content source="sources" target="video" />
+            </group>
+        </group>
+        <group name="music" label="$ADDON[script.skinshortcuts 32031]">
+            <content source="nodes" target="music" />
+            <group name="music-playlists" label="$ADDON[script.skinshortcuts 32005]">
+                <content source="playlists" target="music" />
+            </group>
+            <group name="music-addons" label="$ADDON[script.skinshortcuts 32011]">
+                <content source="addons" target="music" />
+            </group>
+            <group name="music-sources" label="$ADDON[script.skinshortcuts 32075]">
+                <content source="sources" target="music" />
+            </group>
+        </group>
+        <group name="pictures" label="$ADDON[script.skinshortcuts 32020]">
+            <shortcut name="pictures" label="$LOCALIZE[10002]" icon="DefaultPicture.png">
+                <action>ActivateWindow(Pictures,return)</action>
+            </shortcut>
+            <shortcut name="picture-addons" label="$LOCALIZE[1039]" icon="DefaultAddonPicture.png">
+                <action>ActivateWindow(Pictures,Addons,return)</action>
+            </shortcut>
+            <content source="sources" target="pictures" />
+        </group>
+        <group name="addons" label="$ADDON[script.skinshortcuts 32007]">
+            <group name="programs-plugins" label="$ADDON[script.skinshortcuts 32009]">
+                <shortcut name="programs-browser" label="$LOCALIZE[10001]">
+                    <action>ActivateWindow(Programs,Addons,return)</action>
+                </shortcut>
+                <shortcut name="android-apps" label="$LOCALIZE[20244]" visible="System.Platform.Android">
+                    <action>ActivateWindow(Programs,androidapp://sources/apps/,return)</action>
+                </shortcut>
+                <content source="addons" target="programs" />
+            </group>
+            <group name="videos-plugins" label="$ADDON[script.skinshortcuts 32010]">
+                <shortcut name="videos-browser" label="$LOCALIZE[1037]">
+                    <action>ActivateWindow(Videos,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="videos" />
+            </group>
+            <group name="music-plugins" label="$ADDON[script.skinshortcuts 32011]">
+                <shortcut name="music-browser" label="$LOCALIZE[1038]">
+                    <action>ActivateWindow(Music,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="music" />
+            </group>
+            <group name="pictures-plugins" label="$ADDON[script.skinshortcuts 32012]">
+                <shortcut name="pictures-browser" label="$LOCALIZE[1039]">
+                    <action>ActivateWindow(Pictures,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="pictures" />
+            </group>
+        </group>
+        <group name="pvr" label="$ADDON[script.skinshortcuts 32017]" visible="PVR.HasTVChannels | PVR.HasRadioChannels">
+            <group name="tv" label="$ADDON[script.skinshortcuts 32017]" visible="PVR.HasTVChannels">
+                <shortcut name="tv-channels" label="$LOCALIZE[19019]">
+                    <action>ActivateWindow(TVChannels)</action>
+                </shortcut>
+                <shortcut name="tv-guide" label="$LOCALIZE[22020]">
+                    <action>ActivateWindow(TVGuide)</action>
+                </shortcut>
+                <shortcut name="tv-search" label="$LOCALIZE[137]">
+                    <action>ActivateWindow(TVSearch)</action>
+                </shortcut>
+                <shortcut name="tv-recordings" label="$LOCALIZE[19163]">
+                    <action>ActivateWindow(TVRecordings)</action>
+                </shortcut>
+                <shortcut name="tv-timers" label="$LOCALIZE[19040]">
+                    <action>ActivateWindow(TVTimers)</action>
+                </shortcut>
+                <content source="pvr" target="tv" />
+            </group>
+            <group name="radio" label="$ADDON[script.skinshortcuts 32087]" visible="PVR.HasRadioChannels">
+                <shortcut name="radio-channels" label="$LOCALIZE[19024]">
+                    <action>ActivateWindow(RadioChannels)</action>
+                </shortcut>
+                <shortcut name="radio-guide" label="$LOCALIZE[22020]">
+                    <action>ActivateWindow(RadioGuide)</action>
+                </shortcut>
+                <content source="pvr" target="radio" />
+            </group>
+        </group>
+        <shortcut name="games" label="$LOCALIZE[10821]" icon="DefaultAddonGame.png">
+            <action>ActivateWindow(Games,return)</action>
+        </shortcut>
+        <group name="favourites" label="$ADDON[script.skinshortcuts 32006]">
+            <shortcut name="favourites-browser" label="$LOCALIZE[10134]" icon="DefaultAddonFavourites.png">
+                <action>ActivateWindow(FavouritesBrowser)</action>
+            </shortcut>
+            <content source="favourites" />
+        </group>
+        <group name="settings" label="$LOCALIZE[5]">
+            <content source="settings" />
+        </group>
+        <group name="commands" label="$ADDON[script.skinshortcuts 32057]">
+            <content source="commands" />
+            <shortcut name="command-20045" label="$LOCALIZE[20045]" icon="common/mastermode.png">
+                <action>Mastermode</action>
+            </shortcut>
+            <shortcut name="command-600" label="$LOCALIZE[600]" icon="common/rip-cd.png">
+                <action>RipCD</action>
+            </shortcut>
+            <shortcut name="command-13014" label="$LOCALIZE[13014]" icon="common/minimize.png">
+                <action>Minimize</action>
+            </shortcut>
+            <shortcut name="command-20150" label="$LOCALIZE[20150]" icon="common/shutdown-timer.png">
+                <action>AlarmClock(shutdowntimer,Shutdown())</action>
+            </shortcut>
+            <shortcut name="command-20151" label="$LOCALIZE[20151]" icon="common/cancel-timer.png">
+                <action>CancelAlarm(shutdowntimer)</action>
+            </shortcut>
+            <shortcut name="command-14092" label="$LOCALIZE[14092]" icon="common/toggle-debug.png">
+                <action>Skin.ToggleDebug</action>
+            </shortcut>
+            <shortcut name="command-24034" label="$LOCALIZE[24034]" icon="common/check-updates.png">
+                <action>UpdateAddonRepos</action>
+            </shortcut>
+            <shortcut name="command-14111" label="$LOCALIZE[14111]" icon="common/toggle-debug.png">
+                <action>ActivateWindow(eventlog)</action>
+            </shortcut>
+            <shortcut name="reboot-android" label="$LOCALIZE[31217]" icon="common/android.png" visible="System.Platform.Linux + System.HasAddon(service.coreelec.settings)">
+                <action>System.ExecWait("/usr/sbin/rebootfromnand")</action>
+                <action>Reset()</action>
+            </shortcut>
+        </group>
+    </groupings>
+
+    <groupings menu="searchmenu">
+        <shortcut name="movies" label="$LOCALIZE[342]">
+            <action>DefaultSearch-Movies</action>
+        </shortcut>
+        <shortcut name="tvshows" label="$LOCALIZE[31566]">
+            <action>DefaultSearch-TvShows</action>
+        </shortcut>
+        <shortcut name="episodes" label="$LOCALIZE[20360]">
+            <action>DefaultSearch-Episodes</action>
+        </shortcut>
+        <shortcut name="tags" label="$LOCALIZE[20459]">
+            <action>DefaultSearch-Tags</action>
+        </shortcut>
+        <shortcut name="genres" label="$LOCALIZE[135]">
+            <action>DefaultSearch-Genres</action>
+        </shortcut>
+        <shortcut name="year" label="$LOCALIZE[345]">
+            <action>DefaultSearch-Year</action>
+        </shortcut>
+        <shortcut name="studio" label="$LOCALIZE[572]">
+            <action>DefaultSearch-Studio</action>
+        </shortcut>
+        <shortcut name="country" label="$LOCALIZE[574]">
+            <action>DefaultSearch-Country</action>
+        </shortcut>
+        <shortcut name="actor" label="$LOCALIZE[20337]">
+            <action>DefaultSearch-Actor</action>
+        </shortcut>
+        <shortcut name="director" label="$LOCALIZE[20339]">
+            <action>DefaultSearch-Director</action>
+        </shortcut>
+        <shortcut name="albums" label="$LOCALIZE[132]">
+            <action>DefaultSearch-Albums</action>
+        </shortcut>
+        <shortcut name="artists" label="$LOCALIZE[133]">
+            <action>DefaultSearch-Artists</action>
+        </shortcut>
+        <shortcut name="songs" label="$LOCALIZE[134]">
+            <action>DefaultSearch-Songs</action>
+        </shortcut>
+        <shortcut name="musicvideos" label="$LOCALIZE[20389]">
+            <action>DefaultSearch-MusicVideos</action>
+        </shortcut>
+        <shortcut name="musicvideoartists" label="$LOCALIZE[31206]">
+            <action>DefaultSearch-MusicVideoArtists</action>
+        </shortcut>
+        <shortcut name="youtube" label="$LOCALIZE[31062]">
+            <action>DefaultSearch-Youtube</action>
+        </shortcut>
+        <group name="searchmenu-addons" label="$ADDON[script.skinshortcuts 32010]">
+            <content source="addons" target="video" />
+        </group>
+    </groupings>
+
+    <groupings menu="tmdbsearchmenu">
+        <shortcut name="movies" label="$LOCALIZE[31183]">
+            <action>$VAR[SearchTMDBMovies]</action>
+        </shortcut>
+        <shortcut name="shows" label="$LOCALIZE[31165]">
+            <action>$VAR[SearchTMDBShows]</action>
+        </shortcut>
+        <shortcut name="collections" label="$LOCALIZE[31234]">
+            <action>$VAR[SearchTMDBCollections]</action>
+        </shortcut>
+        <shortcut name="people" label="$LOCALIZE[31363]">
+            <action>$VAR[SearchTMDBPeople]</action>
+        </shortcut>
+        <shortcut name="all" label="$LOCALIZE[31110]">
+            <action>$VAR[SearchTMDBAll]</action>
+        </shortcut>
+        <group name="tmdbsearchmenu-addons" label="$ADDON[script.skinshortcuts 32010]">
+            <content source="addons" target="video" />
+        </group>
+    </groupings>
+</menus>

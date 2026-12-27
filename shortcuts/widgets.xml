@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BINGIE / Skin Shortcuts v3 -->
+<widgets>
+
+    <group name="bingie" label="$ADDON[script.skinshortcuts 32119]">
+        <group name="default-home.widgets" label="$LOCALIZE[10000]">
+            <widget name="home-widgets-row-1" label="$VAR[DefWidgetName]" target="videos">
+                <path>$VAR[DefWidgetContent]</path>
+            </widget>
+            <widget name="home-widgets-row-2" label="$VAR[DefWidget1Name]" target="videos">
+                <path>$VAR[DefWidget1Content]</path>
+            </widget>
+            <widget name="home-widgets-row-3" label="$VAR[DefWidget2Name]" target="videos">
+                <path>$VAR[DefWidget2Content]</path>
+            </widget>
+            <widget name="home-widgets-row-4" label="$VAR[DefWidget3Name]" target="videos">
+                <path>$VAR[DefWidget3Content]</path>
+            </widget>
+            <widget name="home-widgets-row-5" label="$VAR[DefWidget4Name]" target="videos">
+                <path>$VAR[DefWidget4Content]</path>
+            </widget>
+            <widget name="home-widgets-row-6" label="$VAR[DefWidget5Name]" target="videos">
+                <path>$VAR[DefWidget5Content]</path>
+            </widget>
+        </group>
+        <group name="default-moviehub" label="$LOCALIZE[342]">
+            <widget name="moviehub-row-1" label="$VAR[DefMovieHubName]" target="videos">
+                <path>$VAR[DefMovieHubContent]</path>
+            </widget>
+            <widget name="moviehub-row-2" label="$VAR[DefMovieHub1Name]" target="videos">
+                <path>$VAR[DefMovieHub1Content]</path>
+            </widget>
+            <widget name="moviehub-row-3" label="$VAR[DefMovieHub2Name]" target="videos">
+                <path>$VAR[DefMovieHub2Content]</path>
+            </widget>
+        </group>
+        <group name="default-tvshowhub" label="$LOCALIZE[31566]">
+            <widget name="tvshowhub-row-1" label="$VAR[DefTVShowHubName]" target="videos">
+                <path>$VAR[DefTVShowHubContent]</path>
+            </widget>
+            <widget name="tvshowhub-row-2" label="$VAR[DefTVShowHub1Name]" target="videos">
+                <path>$VAR[DefTVShowHub1Content]</path>
+            </widget>
+            <widget name="tvshowhub-row-3" label="$VAR[DefTVShowHub2Name]" target="videos">
+                <path>$VAR[DefTVShowHub2Content]</path>
+            </widget>
+        </group>
+        <group name="default-newhub" label="$LOCALIZE[31227]">
+            <widget name="newhub-row-1" label="$VAR[DefNewHubName]" target="videos">
+                <path>$VAR[DefNewHubContent]</path>
+            </widget>
+            <widget name="newhub-row-2" label="$VAR[DefNewHub1Name]" target="videos">
+                <path>$VAR[DefNewHub1Content]</path>
+            </widget>
+            <widget name="newhub-row-3" label="$VAR[DefNewHub2Name]" target="videos">
+                <path>$VAR[DefNewHub2Content]</path>
+            </widget>
+            <widget name="newhub-row-4" label="$VAR[DefNewHub3Name]" target="videos">
+                <path>$VAR[DefNewHub3Content]</path>
+            </widget>
+        </group>
+        <group name="default-musichub" label="$LOCALIZE[2]">
+            <widget name="musichub-albums" label="$VAR[DefMusicHub3Name]" target="music">
+                <path>special://skin/extras/widgetplaylists/recentlyaddedalbums.xsp</path>
+            </widget>
+            <widget name="musichub-artists" label="$LOCALIZE[31131]" target="music">
+                <path>special://skin/extras/widgetplaylists/recentlyaddedartists.xsp</path>
+            </widget>
+            <widget name="musichub-songs" label="$LOCALIZE[31211]" target="music">
+                <path>special://skin/extras/widgetplaylists/recentlyaddedsongs.xsp</path>
+            </widget>
+        </group>
+    </group>
+
+    <group name="video" label="$ADDON[script.skinshortcuts 32030]">
+        <content source="nodes" target="video" />
+        <group name="video-playlists" label="$ADDON[script.skinshortcuts 32004]">
+            <content source="playlists" target="video" />
+        </group>
+        <group name="video-addons" label="$ADDON[script.skinshortcuts 32010]">
+            <content source="addons" target="video" />
+        </group>
+        <group name="video-sources" label="$ADDON[script.skinshortcuts 32075]">
+            <content source="sources" target="video" />
+        </group>
+    </group>
+
+    <group name="music" label="$ADDON[script.skinshortcuts 32031]">
+        <content source="nodes" target="music" />
+        <group name="music-playlists" label="$ADDON[script.skinshortcuts 32005]">
+            <content source="playlists" target="music" />
+        </group>
+        <group name="music-addons" label="$ADDON[script.skinshortcuts 32011]">
+            <content source="addons" target="music" />
+        </group>
+        <group name="music-sources" label="$ADDON[script.skinshortcuts 32075]">
+            <content source="sources" target="music" />
+        </group>
+    </group>
+
+    <group name="pictures" label="$ADDON[script.skinshortcuts 32020]">
+        <content source="sources" target="pictures" />
+    </group>
+
+    <group name="addons" label="$ADDON[script.skinshortcuts 32007]">
+        <group name="programs-plugins" label="$ADDON[script.skinshortcuts 32009]">
+            <content source="addons" target="programs" />
+        </group>
+        <widget name="addons-executable" label="$LOCALIZE[10001]" target="programs" type="addons" source="addon">
+            <path>addons://sources/executable/</path>
+        </widget>
+        <group name="videos-plugins" label="$ADDON[script.skinshortcuts 32010]">
+            <content source="addons" target="videos" />
+        </group>
+        <widget name="addons-video" label="$LOCALIZE[1037]" target="videos" type="addons" source="addon">
+            <path>addons://sources/video/</path>
+        </widget>
+        <group name="music-plugins" label="$ADDON[script.skinshortcuts 32011]">
+            <content source="addons" target="music" />
+        </group>
+        <widget name="addons-audio" label="$LOCALIZE[1038]" target="music" type="addons" source="addon">
+            <path>addons://sources/audio/</path>
+        </widget>
+        <group name="pictures-plugins" label="$ADDON[script.skinshortcuts 32012]">
+            <content source="addons" target="pictures" />
+        </group>
+        <widget name="addons-image" label="$LOCALIZE[1039]" target="pictures" type="addons" source="addon">
+            <path>addons://sources/image/</path>
+        </widget>
+    </group>
+    <widget name="favourites" label="$LOCALIZE[1036]" target="videos">
+        <path>favourites://</path>
+    </widget>
+</widgets>

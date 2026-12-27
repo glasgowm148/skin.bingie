@@ -1,0 +1,205 @@
+"""Exercise the official Piers Skin Shortcuts add-on without Kodi or a real profile.
+
+Run with --download, a local --archive, or --generated to inspect a clean render in CI.
+Only import the verified upstream archive. Never write generated XML into the skin.
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+import tempfile
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+from urllib.parse import unquote
+
+from kodi_render import MIRROR, extract_addon
+
+ROOT = Path(__file__).resolve().parents[1]
+SHORTCUTS = ROOT / 'shortcuts'
+ADDON = 'script.skinshortcuts'
+VERSION = '3.0.6'
+SHA256 = 'abb6e943b089d0d74205a955463c2b3fb298dc2b88d476448b2796a0d4dfa5c0'
+URL = f'{MIRROR}/piers/{ADDON}/{ADDON}-{VERSION}.zip'
+FILE = 'script-skinshortcuts-includes.xml'
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def includes(path):
+    text = path.read_text(encoding='utf-8')
+    require(not re.search(r'\$(?:PARENT|PROPERTY|PYTHON|SKINSHORTCUTS|MATH|IF)\[|<skinshortcuts\b', text),
+            'Unexpanded template in generated XML')
+    elements = ET.fromstring(text).findall('include')
+    result = {node.get('name'): node for node in elements}
+    require(len(elements) == len(result), 'Duplicate generated include')
+    return result
+
+
+def rows(output, name, content='widget_base'):
+    template = output['skinshortcuts-template-' + name]
+    return [{p.get('name'): p.get('value') for p in row.findall('param')}
+            for row in template.findall(f"include[@content='{content}']")]
+
+
+def search_rows(output, name='search'):
+    return rows(output, name, 'Object_SearchList_Template')
+
+
+def check_query(row):
+    query = row['path'] + 'example' + row['path2']
+    definition = json.loads(unquote(query.split('?xsp=', 1)[1]))
+    require(definition['rules']['and'][0]['value'] == ['example'], query)
+    return definition['type']
+
+
+def check_defaults(path):
+    output = includes(path)
+    required = set()
+    for xml in (ROOT / '1080i').glob('*.xml'):
+        if xml.name != FILE:
+            required.update(re.findall(r'>(skinshortcuts-[\w.-]+)</include>', xml.read_text(encoding='utf-8')))
+    require(required and required <= output.keys(), f'Missing generated includes {required - output.keys()}')
+    main = output['skinshortcuts-mainmenu']
+    names = [i.findtext("property[@name='name']") for i in main]
+    require(names == ['search', 'home', 'new', 'shows', 'movies', 'categories', 'mylist'], str(names))
+    require(all(i.findtext("property[@name='action']") == i.findtext('onclick') and
+                'SetFocus($VAR[MenuEntryOverrideFocus])' in [a.text for a in i.findall('onclick')]
+                for i in main), 'Menu focus action missing')
+    submenu = output['skinshortcuts-mainmenu-submenu']
+    require(len(submenu) == 15 and all('Container(900).ListItem.Property(name)' in i.findtext('visible', '')
+                                       for i in submenu), 'Wrong submenu visibility or defaults')
+    require(len(output['skinshortcuts-powermenu']) == 6, 'Power menu missing')
+    for name, first, count in [('Widgets', 23003, 6), ('moviehub', 6041, 3), ('tvshowhub', 6051, 3),
+                               ('newhub', 6051, 4), ('musichub', 6061, 3), ('customhub', 6071, 0)]:
+        items = rows(output, name)
+        headers = rows(output, name, 'widget_header_multi')
+        expected = [str(first + n) for n in range(count)]
+        require([item['widgetid'] for item in items] == [h['widgetid'] for h in headers] == expected,
+                f'Wrong control IDs or row count for {name}')
+        for item, header in zip(items, headers):
+            require(item['widgetName'] == header['widgetName'] and item['widgetPath'], name)
+            require(item['widgetLimit'] == '$INFO[Skin.String(WidgetsGlobalLimit)]', name)
+            music = name == 'musichub'
+            require(item['widgetTarget'] == ('music' if music else 'videos'), name)
+            require(item['widgetStyle'] == ('widget_layout_square' if music else 'widget_layout_default'), name)
+    mylist, = rows(output, 'mylisthub')
+    require((mylist['widgetid'], mylist['container'], mylist['widgetPath']) ==
+            ('1520', 'panel', '$VAR[Path_MyList]'), 'My List panel missing')
+    single, = rows(output, 'somethinghub', 'Object_Something_Template')
+    require(single['widgetid'] == '1510' and single['widgetlimit'] == '20', 'Something hub missing')
+    search = search_rows(output)
+    require([check_query(item) for item in search] == ['movies', 'tvshows', 'episodes'], 'Library search')
+    require(search[-1]['layout'] == 'ThumbsViewBingie' and search[-1]['widgetTags'] == 'WidgetTagOverlayEnable',
+            'Episode layout or tags lost')
+    external, = search_rows(output, 'tmdbsearch')
+    require(external['path'] == '$VAR[SearchTMDBAll]' and not external['path2'], 'TMDb search path')
+    print(f'Checked {len(required)} generated references, menu actions, widget rows and both search modes.')
+
+
+def exercise_editor(folder):
+    from resources.lib.skinshortcuts.config import SkinConfig
+    from resources.lib.skinshortcuts.loaders.menu import load_groupings
+    # Manager imports Kodi's playlist cleanup even when no source playlists exist.
+    # Keep it in an empty filesystem, with no access to a real Kodi installation.
+    with patch.dict(sys.modules, xbmc=SimpleNamespace(getSkinDir=lambda: 'skin.bingie'),
+                    xbmcvfs=SimpleNamespace(listdir=lambda path: ([], []))):
+        from resources.lib.skinshortcuts.manager import MenuManager
+    from resources.lib.skinshortcuts.models.menu import MenuItem
+
+    xml = folder / FILE
+    profile = folder / 'skin.bingie.userdata.json'
+    config = SkinConfig.load(SHORTCUTS, load_user=False)
+    config.build_includes(xml)
+    check_defaults(xml)
+    defaults = xml.read_bytes()
+
+    for button in ET.parse(SHORTCUTS / 'properties.xml').findall('buttons/button'):
+        prop, mapping = config.property_schema.get_property_for_button(int(button.get('id')))
+        require(mapping and prop and prop.name == button.get('property'), f'Unmapped button {button.attrib}')
+    require(config.widget_groupings and config.get_widget('home-widgets-row-1'), 'Widget picker empty')
+    for name in ('mainmenu', 'powermenu', 'searchmenu', 'tmdbsearchmenu'):
+        require(load_groupings(SHORTCUTS / 'menus.xml', name), f'Empty picker for {name}')
+
+    # Use the same edit, save and reload path as the v3 dialog, with synthetic data only.
+    manager = MenuManager(SHORTCUTS, str(profile))
+    manager.move_item('mainmenu', 'home', -1)
+    manager.move_item('home.widgets', 'row-2', -1)
+    manager.set_disabled('home.widgets', 'row-3', True)
+    manager.set_label('home.widgets', 'row-2', 'A & B')
+    changes = {'widgetPath': 'videodb://movies/titles/', 'widgetLimit': '25', 'widgetStyle': 'landscape',
+               'widgetTags': 'enable', 'widgetSortBy': 'dateadded', 'widgetSortOrder': 'descending'}
+    for name, value in changes.items():
+        manager.set_custom_property('home.widgets', 'row-2', name, value)
+    manager.add_item('customhub', item=MenuItem(name='test', label='Test',
+                                               properties={'widgetPath': 'musicdb://albums/', 'widgetTarget': 'music'}))
+    manager.set_custom_property('searchmenu', 'movies', 'layout', 'SquarePosterPanelBingie')
+    manager.set_action('searchmenu', 'shows', 'DefaultSearch-Artists')
+    manager.set_disabled('mainmenu/movies', 'recent', True)
+    manager.remove_item('powermenu', 'quit')
+    require(manager.save(), 'Saving edits failed')
+    config = SkinConfig.load(SHORTCUTS, userdata_path=str(profile))
+    config.build_includes(xml)
+    edited = includes(xml)
+    home = rows(edited, 'Widgets')
+    require([r['widgetid'] for r in home] == ['13003', '13004', '13006', '13007', '13008'], 'Home reorder')
+    expected = dict(changes, widgetName='A & B', widgetStyle='widget_layout_landscape',
+                    widgetTags='WidgetTagOverlayEnable')
+    require(expected.items() <= home[0].items(), f'Edited row did not round-trip {home[0]}')
+    custom, = rows(edited, 'customhub')
+    require(custom['widgetid'] == '6071' and custom['widgetTarget'] == 'music', 'Adding a custom row')
+    search = search_rows(edited)
+    require(search[0]['layoutheight'] == '295' and check_query(search[1]) == 'artists'
+            and search[1]['widgetTarget'] == 'music', 'Search editor')
+    require(len(edited['skinshortcuts-mainmenu-submenu']) == 14 and len(edited['skinshortcuts-powermenu']) == 5,
+            'Disabled submenu or deleted power item reappeared')
+
+    manager = MenuManager(SHORTCUTS, str(profile))
+    for name in ('mainmenu', 'mainmenu/movies', 'home.widgets', 'customhub', 'searchmenu', 'powermenu'):
+        manager.reset_menu(name)
+    require(manager.save(), 'Saving reset failed')
+    SkinConfig.load(SHORTCUTS, userdata_path=str(profile)).build_includes(xml)
+    require(xml.read_bytes() == defaults, 'Reset did not reproduce default layout')
+
+    # Exercise recovery only in the disposable profile. v3 owns the backup and fallback.
+    profile.write_text('{broken', encoding='utf-8')
+    SkinConfig.load(SHORTCUTS, userdata_path=str(profile)).build_includes(xml)
+    require(xml.read_bytes() == defaults and Path(str(profile) + '.bak').read_text() == '{broken',
+            'Corrupt data did not fall back to defaults with a backup')
+    print('Verified widget changes, reorder, disable, delete, save, reload, reset and damaged JSON recovery.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--archive', type=Path)
+    source.add_argument('--download', action='store_true')
+    source.add_argument('--generated', type=Path, help='check XML generated by Kodi in a fresh profile')
+    args = parser.parse_args()
+    if args.generated:
+        check_defaults(args.generated)
+        return
+    if args.archive:
+        data = args.archive.read_bytes()
+    else:
+        with urllib.request.urlopen(URL, timeout=60) as response:
+            data = response.read(8 * 1024 * 1024)
+    require(hashlib.sha256(data).hexdigest() == SHA256, 'Unexpected Skin Shortcuts archive checksum')
+    with tempfile.TemporaryDirectory() as temp:
+        folder = Path(temp)
+        extract_addon(data, folder, ADDON, VERSION)
+        sys.path.insert(0, str(folder / ADDON))
+        try:
+            exercise_editor(folder)
+        finally:
+            sys.path.pop(0)
+
+
+if __name__ == '__main__':
+    main()

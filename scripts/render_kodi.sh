@@ -19,12 +19,24 @@ APP=${KODI_FLATPAK:-tv.kodi.Kodi}
 export DISPLAY=${DISPLAY:-:99}
 HELPER=(python3 "$ROOT/scripts/kodi_render.py")
 KODI_PID=
+XVFB_PID=
+
+cleanup() {
+  if [ -n "$KODI_PID" ] && kill -0 "$KODI_PID" 2>/dev/null; then
+    kill "$KODI_PID" 2>/dev/null || true
+  fi
+  if [ -n "$XVFB_PID" ]; then
+    kill "$XVFB_PID" 2>/dev/null || true
+    wait "$XVFB_PID" 2>/dev/null || true
+  fi
+}
 
 log() { echo "[render $(date +%H:%M:%S)] $*"; }
 
 start_xvfb() {
   if xdpyinfo -display "$DISPLAY" >/dev/null 2>&1; then return; fi
   Xvfb "$DISPLAY" -screen 0 1920x1080x24 -nolisten tcp +extension GLX >"$OUT/xvfb.log" 2>&1 &
+  XVFB_PID=$!
   for _ in $(seq 30); do xdpyinfo -display "$DISPLAY" >/dev/null 2>&1 && return; sleep 1; done
   log "Xvfb did not start"; exit 1
 }
@@ -32,7 +44,7 @@ start_xvfb() {
 start_kodi() {  # $1 = phase name; Kodi's own stdout/stderr go to the artifact
   local runner=()
   command -v dbus-run-session >/dev/null && runner=(dbus-run-session --)
-  "${runner[@]}" flatpak run --user --env=LIBGL_ALWAYS_SOFTWARE=1 --env=DISPLAY="$DISPLAY" \
+  "${runner[@]}" flatpak run --user --branch="${KODI_BRANCH:-beta}" --env=LIBGL_ALWAYS_SOFTWARE=1 --env=DISPLAY="$DISPLAY" \
     "$APP" --windowing=x11 >"$OUT/$1-stdout.log" 2>&1 &
   KODI_PID=$!
   log "$1: Kodi started (pid $KODI_PID)"
@@ -43,10 +55,12 @@ stop_kodi() {  # $1 = phase name; polite quit, then kill, then keep its log
   for _ in $(seq 60); do kill -0 "$KODI_PID" 2>/dev/null || break; sleep 1; done
   if kill -0 "$KODI_PID" 2>/dev/null; then
     log "$1: Kodi did not quit; killing it"
-    flatpak kill "$APP" 2>/dev/null || kill "$KODI_PID" 2>/dev/null || true
+    kill "$KODI_PID" 2>/dev/null || true
     sleep 3
+    kill -KILL "$KODI_PID" 2>/dev/null || true
   fi
   wait "$KODI_PID" 2>/dev/null || true
+  KODI_PID=
   cp "$KODI_DATA/temp/kodi.log" "$OUT/$1-kodi.log" 2>/dev/null || log "$1: no kodi.log in $KODI_DATA/temp"
 }
 
@@ -59,13 +73,13 @@ shot() {  # $1 = file name without extension
 }
 
 mkdir -p "$OUT" "$KODI_DATA/addons"
+trap cleanup EXIT
 start_xvfb
-trap 'kill -0 "${KODI_PID:-0}" 2>/dev/null && flatpak kill "$APP" 2>/dev/null; true' EXIT
 
 # Profile: the built skin, its dependencies (official repository or stubs) and minimal settings.
 rm -rf "$KODI_DATA/addons/skin.bingie"
 python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$ZIP" "$KODI_DATA/addons"
-"${HELPER[@]}" deps --dest "$KODI_DATA/addons" --manifest "$OUT/dependencies.json"
+"${HELPER[@]}" deps --require-shortcuts --dest "$KODI_DATA/addons" --manifest "$OUT/dependencies.json"
 "${HELPER[@]}" profile --data "$KODI_DATA"
 mapfile -t ADDONS < <(python3 -c 'import json, sys; print("\n".join(json.load(open(sys.argv[1]))))' "$OUT/dependencies.json")
 
@@ -85,6 +99,13 @@ if [ "$status" = 0 ] && "${HELPER[@]}" rpc skin skin.bingie; then
   # Skin Shortcuts may rebuild the menu and reload the skin once after the first Home load.
   "${HELPER[@]}" rpc wait-window 10000 --timeout 240 || status=1
   SETTLE=30 shot 01-home
+  python3 "$ROOT/scripts/check_piers.py" --generated \
+    "$KODI_DATA/addons/skin.bingie/1080i/script-skinshortcuts-includes.xml" || status=1
+  # Exercise the native v3 management dialog in this runner's empty profile.
+  "${HELPER[@]}" rpc builtin 'RunScript(script.skinshortcuts,type=manage,menu=moviehub)'
+  shot 01a-widget-editor
+  "${HELPER[@]}" rpc action back
+  "${HELPER[@]}" rpc wait-window 10000 --timeout 30 || status=1
   "${HELPER[@]}" rpc window skinsettings && shot 02-skin-settings || true
   "${HELPER[@]}" rpc builtin 'ActivateWindow(1171)' && shot 03-experience-options || true
   "${HELPER[@]}" rpc window home && "${HELPER[@]}" rpc window videos 'videodb://movies/titles/' \

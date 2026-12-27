@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BINGIE / Skin Shortcuts v3 -->
+<templates>
+
+    <propertyGroups>
+        <propertyGroup name="rowDisplay">
+            <property name="rowTarget" condition="widgetTarget" from="widgetTarget" />
+            <property name="rowTarget" condition="menu=musichub">music</property>
+            <property name="rowTarget" condition="action=DefaultSearch-Albums | action=DefaultSearch-Artists | action=DefaultSearch-Songs">music</property>
+            <property name="rowTarget">videos</property>
+            <property name="rowLimit" condition="widgetLimit" from="widgetLimit" />
+            <property name="rowLimit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
+            <property name="rowTags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
+            <property name="rowTags">WidgetTagOverlayDisable</property>
+            <property name="rowStyle" condition="widgetStyle" from="widgetStyle" />
+            <property name="rowStyle" condition="menu=musichub">square</property>
+            <property name="rowStyle">default</property>
+        </propertyGroup>
+        <propertyGroup name="searchRow">
+            <!-- Kodi inserts CustomSearchTerm between the two encoded parts of a library query. -->
+            <property name="queryStart" condition="action=DefaultSearch-Movies">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Movies">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-TvShows">videodb://tvshows/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-TvShows">%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Episodes">videodb://tvshows/titles/-1/-1/-1/-1/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Episodes">%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Tags">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Tags">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Genres">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Genres">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Year">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Year">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Studio">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22studio%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Studio">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Country">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22country%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Country">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Actor">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Actor">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Director">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Director">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Albums">musicdb://albums/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Albums">%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Artists">musicdb://artists/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Artists">%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-Songs">musicdb://songs/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Songs">%22%5D%7D%5D%7D%2C%22type%22%3A%22songs%22%7D</property>
+            <property name="queryStart" condition="action=DefaultSearch-MusicVideos">videodb://musicvideos/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22ascending%22%2c%22ignorefolders%22%3a0%2c%22method%22%3a%22sorttitle%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22title%22%2c%22operator%22%3a%22contains%22%2c%22value%22%3a%5b%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-MusicVideos">%22%5d%7d%5d%7d%2c%22type%22%3a%22musicvideos%22%7d</property>
+            <property name="queryStart" condition="action=DefaultSearch-MusicVideoArtists">videodb://musicvideos/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22ascending%22%2c%22ignorefolders%22%3a0%2c%22method%22%3a%22sorttitle%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22artist%22%2c%22operator%22%3a%22contains%22%2c%22value%22%3a%5b%22</property>
+            <property name="queryEnd" condition="action=DefaultSearch-MusicVideoArtists">%22%5d%7d%5d%7d%2c%22type%22%3a%22musicvideos%22%7d</property>
+            <property name="queryStart" condition="action=DefaultSearch-Youtube">plugin://plugin.video.youtube/search/?q=</property>
+            <property name="queryEnd" condition="action=DefaultSearch-Youtube">&amp;search_type=notvalid</property>
+            <property name="queryStart" from="path" />
+            <property name="rowLayout" condition="layout" from="layout" />
+            <property name="rowLayout">PosterPanelBingie</property>
+            <property name="rowWidth" condition="layout=ThumbsViewBingie">393</property>
+            <property name="rowWidth">295</property>
+            <property name="rowHeight" condition="layout=ThumbsViewBingie">231</property>
+            <property name="rowHeight" condition="layout=SquarePosterPanelBingie">295</property>
+            <property name="rowHeight">420</property>
+        </propertyGroup>
+    </propertyGroups>
+
+    <includes>
+        <include name="hubRow">
+            <include content="widget_base">
+                <param name="contentStyle" value="normal" />
+                <param name="widgetid" value="$MATH[base + index]" />
+                <param name="container" value="fixedlist" />
+                <param name="position" value="horizontal" />
+                <param name="width" value="100%" />
+                <param name="height" value="341" />
+                <param name="widgetName" value="$PROPERTY[label]" />
+                <param name="widgetTags" value="$PROPERTY[rowTags]" />
+                <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
+                <param name="widgetPath" value="$PROPERTY[widgetPath]" />
+                <param name="widgetStyle" value="widget_layout_$PROPERTY[rowStyle]" />
+                <param name="widgetSortBy" value="$PROPERTY[widgetSortBy]" />
+                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetLimit" value="$PROPERTY[rowLimit]" />
+            </include>
+            <include content="widget_header_multi">
+                <param name="widgetid" value="$MATH[base + index]" />
+                <param name="widgetName" value="$PROPERTY[label]" />
+            </include>
+        </include>
+        <include name="searchList">
+            <include content="Object_SearchList_Template">
+                <param name="id" value="$MATH[index + 5040]" />
+                <param name="groupid" value="$MATH[index + 7540]" />
+                <param name="path" value="$PROPERTY[queryStart]" />
+                <param name="path2" value="$PROPERTY[queryEnd]" />
+                <param name="label" value="$PROPERTY[label]" />
+                <param name="widgetLimit" value="$PROPERTY[rowLimit]" />
+                <param name="layout" value="$PROPERTY[rowLayout]" />
+                <param name="layoutwidth" value="$PROPERTY[rowWidth]" />
+                <param name="layoutheight" value="$PROPERTY[rowHeight]" />
+                <param name="height" value="975" />
+                <param name="widgetTags" value="$PROPERTY[rowTags]" />
+                <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
+            </include>
+        </include>
+    </includes>
+    <!-- Match each {item}.widgets list in main-menu order. Keep the parent prefix on Home control IDs. -->
+
+    <template items="homeRows" source="widgets" filter="widgetPath">
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <include content="widget_header_multi">
+                <param name="widgetid" value="$PARENT[index]$MATH[index + 3002]" />
+                <param name="widgetName" value="$PROPERTY[label]" />
+            </include>
+            <include content="widget_base">
+                <param name="contentStyle" value="normal" />
+                <param name="widgetid" value="$PARENT[index]$MATH[index + 3002]" />
+                <param name="container" value="fixedlist" />
+                <param name="position" value="horizontal" />
+                <param name="width" value="100%" />
+                <param name="height" value="341" />
+                <param name="widgetName" value="$PROPERTY[label]" />
+                <param name="widgetTags" value="$PROPERTY[rowTags]" />
+                <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
+                <param name="widgetPath" value="$PROPERTY[widgetPath]" />
+                <param name="widgetStyle" value="widget_layout_$PROPERTY[rowStyle]" />
+                <param name="widgetSortBy" value="$PROPERTY[widgetSortBy]" />
+                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetLimit" value="$PROPERTY[rowLimit]" />
+            </include>
+        </controls>
+    </template>
+
+    <template include="Widgets" menu="mainmenu">
+        <controls>
+            <skinshortcuts insert="homeRows" />
+        </controls>
+    </template>
+
+    <template include="moviehub" menu="moviehub">
+        <condition>widgetPath</condition>
+        <property name="base">6040</property>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <skinshortcuts include="hubRow" />
+        </controls>
+    </template>
+
+    <template include="tvshowhub" menu="tvshowhub">
+        <condition>widgetPath</condition>
+        <property name="base">6050</property>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <skinshortcuts include="hubRow" />
+        </controls>
+    </template>
+
+    <template include="newhub" menu="newhub">
+        <condition>widgetPath</condition>
+        <property name="base">6050</property>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <skinshortcuts include="hubRow" />
+        </controls>
+    </template>
+
+    <template include="musichub" menu="musichub">
+        <condition>widgetPath</condition>
+        <property name="base">6060</property>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <skinshortcuts include="hubRow" />
+        </controls>
+    </template>
+
+    <template include="customhub" menu="customhub">
+        <condition>widgetPath</condition>
+        <property name="base">6070</property>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <skinshortcuts include="hubRow" />
+        </controls>
+    </template>
+
+    <template include="mylisthub" menu="mylisthub">
+        <condition>widgetPath</condition>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <include content="widget_base">
+                <param name="contentStyle" value="normal" />
+                <param name="widgetid" value="1520" />
+                <param name="container" value="panel" />
+                <param name="position" value="vertical" />
+                <param name="width" value="1804" />
+                <param name="height" value="474" />
+                <param name="widgetName" value="$PROPERTY[label]" />
+                <param name="widgetTags" value="$PROPERTY[rowTags]" />
+                <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
+                <param name="widgetPath" value="$PROPERTY[widgetPath]" />
+                <param name="widgetStyle" value="widget_layout_$PROPERTY[rowStyle]" />
+                <param name="widgetSortBy" value="$PROPERTY[widgetSortBy]" />
+                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetLimit" value="$PROPERTY[rowLimit]" />
+            </include>
+        </controls>
+    </template>
+
+    <template include="somethinghub" menu="somethinghub">
+        <condition>widgetPath</condition>
+        <property name="rowLimit" condition="widgetLimit" from="widgetLimit" />
+        <property name="rowLimit">20</property>
+        <property name="rowSort" condition="widgetSortBy" from="widgetSortBy" />
+        <property name="rowSort">userpreference</property>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <include content="Object_Something_Template">
+                <param name="widgetid" value="1510" />
+                <param name="widgetpath" value="$PROPERTY[widgetPath]" />
+                <param name="label" value="$PROPERTY[label]" />
+                <param name="widgetSortBy" value="$PROPERTY[rowSort]" />
+                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetlimit" value="$PROPERTY[rowLimit]" />
+                <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
+            </include>
+        </controls>
+    </template>
+
+    <template include="search" menu="searchmenu">
+        <propertyGroup content="rowDisplay" />
+        <propertyGroup content="searchRow" />
+        <controls>
+            <skinshortcuts include="searchList" condition="action" />
+        </controls>
+    </template>
+
+    <template include="tmdbsearch" menu="tmdbsearchmenu">
+        <propertyGroup content="rowDisplay" />
+        <propertyGroup content="searchRow" />
+        <controls>
+            <skinshortcuts include="searchList" condition="action" />
+        </controls>
+    </template>
+</templates>

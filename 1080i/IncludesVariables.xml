@@ -598,26 +598,26 @@
 	
 	<!-- widget style label -->
     <variable name="widget_style_label">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetstyle.name))">$INFO[Container(211).ListItem.Property(widgetstyle.name)]</value>
-		<value condition="!String.IsEmpty(Container(211).ListItem.Property(layout.name))">$INFO[Container(211).ListItem.Property(layout.name)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetstyleLabel))">$INFO[Container(211).ListItem.Property(widgetstyleLabel)]</value>
+		<value condition="!String.IsEmpty(Container(211).ListItem.Property(layoutLabel))">$INFO[Container(211).ListItem.Property(layoutLabel)]</value>
         <value>$LOCALIZE[571]</value>
     </variable>
 	
 	<!-- widget tags label -->
     <variable name="widget_tags_label">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetTags.name))">$INFO[Container(211).ListItem.Property(widgetTags.name)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetTagsLabel))">$INFO[Container(211).ListItem.Property(widgetTagsLabel)]</value>
         <value>$LOCALIZE[1223]</value>
     </variable>
 	
 	<!-- widget sortby label -->
     <variable name="widget_sortby_label">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetSortBy.name))">$INFO[Container(211).ListItem.Property(widgetSortBy.name)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetSortByLabel))">$INFO[Container(211).ListItem.Property(widgetSortByLabel)]</value>
         <value>$LOCALIZE[571]</value>
     </variable>
 	
 	<!-- widget sort order label -->
     <variable name="widget_sortorder_label">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetSortOrder.name))">$INFO[Container(211).ListItem.Property(widgetSortOrder.name)]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetSortOrderLabel))">$INFO[Container(211).ListItem.Property(widgetSortOrderLabel)]</value>
         <value>$LOCALIZE[16018]</value>
     </variable>
 	
@@ -629,36 +629,39 @@
 	
 	<!-- widget target label -->
     <variable name="widget_target_label">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetTarget.name))">$INFO[Container(211).ListItem.Property(widgetTarget.name)]</value>
-		<value>$LOCALIZE[571]</value>
-    </variable>	
-	
-	<!-- widget limit label -->
-    <variable name="widget_skinshortcuts_label">
-        <value condition="![String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(groupname),powermenu) | String.IsEqual(Window.Property(groupname),searchmenu) | String.IsEqual(Window.Property(groupname),tmdbsearchmenu)]">$LOCALIZE[31578]</value>
-        <value condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(groupname),powermenu) | String.IsEqual(Window.Property(groupname),searchmenu) | String.IsEqual(Window.Property(groupname),tmdbsearchmenu)">$LOCALIZE[15217]</value>
+        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetTarget),videos)">$LOCALIZE[3]</value>
+        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetTarget),music)">$LOCALIZE[2]</value>
+        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetTarget),programs)">$LOCALIZE[0]</value>
+        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetTarget),pictures)">$LOCALIZE[1]</value>
+        <value condition="String.IsEqual(Container(211).ListItem.Property(widgetTarget),tvguide)">$LOCALIZE[4]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetTarget))">$INFO[Container(211).ListItem.Property(widgetTarget)]</value>
+        <value>$LOCALIZE[571]</value>
     </variable>
-	
-	<!-- spotlight label -->
+
+    <variable name="widget_skinshortcuts_label">
+        <value condition="$EXP[BingieWidgetMenu]">$LOCALIZE[31578]</value>
+        <value>$LOCALIZE[15217]</value>
+    </variable>
+
     <variable name="spotlight_label">
-        <value condition="!String.IsEmpty(Skin.String(spotlighthome.path)) + String.EndsWith(Window.Property(groupname),.1)">$INFO[Skin.String(spotlighthome.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightmyhub.path)) + String.IsEqual(Window.Property(groupname),customhub)">$INFO[Skin.String(spotlightmyhub.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Window.Property(groupname),moviehub)">$INFO[Skin.String(spotlightmovies.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Window.Property(groupname),tvshowhub)">$INFO[Skin.String(spotlighttvshows.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightnew.path)) + String.IsEqual(Window.Property(groupname),newhub)">$INFO[Skin.String(spotlightnew.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightmusic.path)) + String.IsEqual(Window.Property(groupname),musichub)">$INFO[Skin.String(spotlightmusic.path)]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlighthome.path)) + String.EndsWith(Window.Property(groupname),.1)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightmyhub.path)) + String.IsEqual(Window.Property(groupname),customhub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Window.Property(groupname),moviehub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Window.Property(groupname),tvshowhub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightnew.path)) + String.IsEqual(Window.Property(groupname),newhub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightmusic.path)) + String.IsEqual(Window.Property(groupname),musichub)">$LOCALIZE[571]</value>
+        <value condition="!String.IsEmpty(Skin.String(spotlighthome.path)) + String.EndsWith(Window.Property(menuname),.widgets)">$INFO[Skin.String(spotlighthome.path)]</value>
+		<value condition="!String.IsEmpty(Skin.String(spotlightmyhub.path)) + String.IsEqual(Window.Property(menuname),customhub)">$INFO[Skin.String(spotlightmyhub.path)]</value>
+		<value condition="!String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Window.Property(menuname),moviehub)">$INFO[Skin.String(spotlightmovies.path)]</value>
+		<value condition="!String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Window.Property(menuname),tvshowhub)">$INFO[Skin.String(spotlighttvshows.path)]</value>
+		<value condition="!String.IsEmpty(Skin.String(spotlightnew.path)) + String.IsEqual(Window.Property(menuname),newhub)">$INFO[Skin.String(spotlightnew.path)]</value>
+		<value condition="!String.IsEmpty(Skin.String(spotlightmusic.path)) + String.IsEqual(Window.Property(menuname),musichub)">$INFO[Skin.String(spotlightmusic.path)]</value>
+		<value condition="String.IsEmpty(Skin.String(spotlighthome.path)) + String.EndsWith(Window.Property(menuname),.widgets)">$LOCALIZE[571]</value>
+		<value condition="String.IsEmpty(Skin.String(spotlightmyhub.path)) + String.IsEqual(Window.Property(menuname),customhub)">$LOCALIZE[571]</value>
+		<value condition="String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Window.Property(menuname),moviehub)">$LOCALIZE[571]</value>
+		<value condition="String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Window.Property(menuname),tvshowhub)">$LOCALIZE[571]</value>
+		<value condition="String.IsEmpty(Skin.String(spotlightnew.path)) + String.IsEqual(Window.Property(menuname),newhub)">$LOCALIZE[571]</value>
+		<value condition="String.IsEmpty(Skin.String(spotlightmusic.path)) + String.IsEqual(Window.Property(menuname),musichub)">$LOCALIZE[571]</value>
     </variable>	
 	
 	<!-- change shortcut/widget -->
     <variable name="ChangeShortcutWidget">
-        <value condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(groupname),powermenu) | String.IsEqual(Window.Property(groupname),searchmenu) | String.IsEqual(Window.Property(groupname),tmdbsearchmenu)">$LOCALIZE[31175]</value>
-		<value condition="![String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(groupname),powermenu) | String.IsEqual(Window.Property(groupname),searchmenu) | String.IsEqual(Window.Property(groupname),tmdbsearchmenu)]">$LOCALIZE[31490]</value>
+        <value condition="$EXP[BingieWidgetMenu]">$LOCALIZE[31490]</value>
+        <value>$LOCALIZE[31175]</value>
     </variable>
 	
 	<variable name="IMDb_Trailers">

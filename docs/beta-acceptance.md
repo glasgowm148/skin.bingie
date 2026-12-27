@@ -1,5 +1,7 @@
 # Beta acceptance and rollback
 
+On the Piers branch, start with the [v3 menu and rollback checks](piers.md).
+
 Source checks and CI rendering do not establish Android voice recognition or every helper/provider
 combination. Keep these checks separate from the automated results in the release notes.
 

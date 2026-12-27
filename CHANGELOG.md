@@ -1,5 +1,12 @@
 # Changes
 
+## 2.1.0.1 beta for Kodi 22 Piers
+
+- Replace the v2 menu definitions and templates with Skin Shortcuts 3.0.6. Home rows, hub widgets, library and TMDb search, submenus and the power menu now use v3.
+- Use native v3 controls for widget picking, layout, sort, limits, tags, restore and reset. Keep existing playback guards and optional companion fallbacks.
+- Back up old layouts first. Skin Shortcuts v3 starts with new defaults and stores changes as per-profile JSON. See [Piers testing and rollback](docs/piers.md).
+- Validate generated controls, edit round trips and damaged-file recovery with the official add-on. Run the render workflow on Kodi 22 with real Skin Shortcuts.
+
 ## Unreleased tooling
 
 - Stream large media files and ZIP checksums during packaging.
