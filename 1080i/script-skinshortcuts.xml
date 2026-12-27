@@ -199,7 +199,7 @@
                         <font>Reg24</font>
 						<scrollspeed>160</scrollspeed>
 						<textcolor>$INFO[Skin.String(GeneralTextColor)]</textcolor>
-						<visible>String.EndsWith(Window.Property(menuname),.widgets) | String.IsEqual(Window.Property(menuname),customhub) | String.IsEqual(Window.Property(menuname),moviehub) | String.IsEqual(Window.Property(menuname),tvshowhub) | String.IsEqual(Window.Property(menuname),newhub) | String.IsEqual(Window.Property(menuname),musichub)</visible>
+						<visible>$EXP[BingieSpotlightMenu]</visible>
 					</control>
 					<control type="fadelabel">
 						<left>5</left>
@@ -213,7 +213,7 @@
 						<pauseatend>2500</pauseatend>
 						<orientation>horizontal</orientation>
                         <textcolor>$INFO[Skin.String(GeneralTextColor)]</textcolor>
-						<visible>String.EndsWith(Window.Property(menuname),.widgets) | String.IsEqual(Window.Property(menuname),customhub) | String.IsEqual(Window.Property(menuname),moviehub) | String.IsEqual(Window.Property(menuname),tvshowhub) | String.IsEqual(Window.Property(menuname),newhub) | String.IsEqual(Window.Property(menuname),musichub)</visible>
+						<visible>$EXP[BingieSpotlightMenu]</visible>
 					</control>
 					<!--Widget style label-->
 					<control type="label">
@@ -249,8 +249,7 @@
                         <font>Reg24</font>
 						<scrollspeed>160</scrollspeed>
 						<textcolor>$INFO[Skin.String(GeneralTextColor)]</textcolor>
-						<visible>$EXP[BingieRowOptions] + !String.IsEqual(Window.Property(menuname),somethinghub)</visible>
-					    <visible>$EXP[BingieSearchMenu] | [!String.Contains(Container(211).ListItem.Property(widgetstyle),landscape) + ![String.IsEmpty(Container(211).ListItem.Property(widgetstyle)) + String.Contains(Skin.String(widgetstyle),landscape)] + !String.Contains(Container(211).ListItem.Property(widgetstyle),square) + ![String.IsEmpty(Container(211).ListItem.Property(widgetstyle)) + String.Contains(Skin.String(widgetstyle),square)]]</visible>
+						<visible>$EXP[BingieShowTags]</visible>
 					</control>
 					<control type="fadelabel">
 						<left>5</left>
@@ -264,8 +263,7 @@
 						<pauseatend>2500</pauseatend>
 						<orientation>horizontal</orientation>
                         <textcolor>$INFO[Skin.String(GeneralTextColor)]</textcolor>
-						<visible>$EXP[BingieRowOptions] + !String.IsEqual(Window.Property(menuname),somethinghub)</visible>
-						<visible>$EXP[BingieSearchMenu] | [!String.Contains(Container(211).ListItem.Property(widgetstyle),landscape) + ![String.IsEmpty(Container(211).ListItem.Property(widgetstyle)) + String.Contains(Skin.String(widgetstyle),landscape)] + !String.Contains(Container(211).ListItem.Property(widgetstyle),square) + ![String.IsEmpty(Container(211).ListItem.Property(widgetstyle)) + String.Contains(Skin.String(widgetstyle),square)]]</visible>
+						<visible>$EXP[BingieShowTags]</visible>
 					</control>
 					<!--Widget target label-->
 					<control type="label">
@@ -410,79 +408,26 @@
                     <visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 				</control>
 				
-				<!--Spotlight Home-->
-				<control type="button" id="31371">
-					<width>510</width>
-					<height>58</height>
-					<align>center</align>
-					<label>$LOCALIZE[31379]</label>
-					<onclick>RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlighthome.path)</onclick>
-					<visible>String.EndsWith(Window.Property(menuname),.widgets)</visible>
-					<visible>!Skin.HasSetting(DisableSpotlightContent)</visible>
-				</control>
-				
-				<!--Spotlight Custom Hub-->
-				<control type="button" id="31372">
-					<width>510</width>
-					<height>58</height>
-					<align>center</align>
-					<label>$LOCALIZE[31379]</label>
-					<onclick>RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightmyhub.path)</onclick>
-					<visible>String.IsEqual(Window.Property(menuname),customhub)</visible>
-					<visible>!Skin.HasSetting(DisableSpotlightContent)</visible>
-				</control>
-				
-				<!--Spotlight Movie Hub-->
-				<control type="button" id="31373">
-					<width>510</width>
-					<height>58</height>
-					<align>center</align>
-					<label>$LOCALIZE[31379]</label>
-					<onclick>RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightmovies.path)</onclick>
-					<visible>String.IsEqual(Window.Property(menuname),moviehub)</visible>
-					<visible>!Skin.HasSetting(DisableSpotlightContent)</visible>
-				</control>
-				
-				<!--Spotlight TV Show Hub-->
-				<control type="radiobutton" id="31374">
-					<width>510</width>
-					<height>58</height>
-					<align>center</align>
-					<label>$LOCALIZE[31379]</label>
-					<onclick>RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlighttvshows.path)</onclick>
-					<visible>String.IsEqual(Window.Property(menuname),tvshowhub)</visible>
-					<visible>!Skin.HasSetting(DisableSpotlightContent)</visible>
-				</control>
-				
-				<!--Spotlight New Hub-->
-				<control type="button" id="31375">
-					<width>510</width>
-					<height>58</height>
-					<align>center</align>
-					<label>$LOCALIZE[31379]</label>
-					<onclick>RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightnew.path)</onclick>
-					<visible>String.IsEqual(Window.Property(menuname),newhub)</visible>
-					<visible>!Skin.HasSetting(DisableSpotlightContent)</visible>
-				</control>
-				
-				<!--Spotlight Music Hub-->
-				<control type="button" id="31376">
-					<width>510</width>
-					<height>58</height>
-					<align>center</align>
-					<label>$LOCALIZE[31379]</label>
-					<onclick>RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightmusic.path)</onclick>
-					<visible>String.IsEqual(Window.Property(menuname),musichub)</visible>
-					<visible>!Skin.HasSetting(DisableSpotlightContent)</visible>
-				</control>
-				
+                <control type="button" id="31371">
+                    <width>510</width>
+                    <height>58</height>
+                    <align>center</align>
+                    <label>$LOCALIZE[31379]</label>
+                    <visible>$EXP[BingieSpotlightMenu]</visible>
+                    <onclick condition="String.EndsWith(Window.Property(menuname),.widgets)">RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlighthome.path,skinLabel=spotlighthome.label)</onclick>
+                    <onclick condition="String.IsEqual(Window.Property(menuname),customhub)">RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightmyhub.path,skinLabel=spotlightmyhub.label)</onclick>
+                    <onclick condition="String.IsEqual(Window.Property(menuname),moviehub)">RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightmovies.path,skinLabel=spotlightmovies.label)</onclick>
+                    <onclick condition="String.IsEqual(Window.Property(menuname),tvshowhub)">RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlighttvshows.path,skinLabel=spotlighttvshows.label)</onclick>
+                    <onclick condition="String.IsEqual(Window.Property(menuname),newhub)">RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightnew.path,skinLabel=spotlightnew.label)</onclick>
+                    <onclick condition="String.IsEqual(Window.Property(menuname),musichub)">RunScript(script.skinshortcuts,type=skinstring,skinPath=spotlightmusic.path,skinLabel=spotlightmusic.label)</onclick>
+                </control>
 
                 <control type="button" id="306">
                     <width>510</width>
                     <height>58</height>
                     <align>center</align>
                     <label>$ADDON[script.skinshortcuts 32173]</label>
-                    <visible>!$EXP[BingieWidgetMenu] + !$EXP[BingieSearchMenu]</visible>
+                    <visible>!$EXP[BingieRowOptions]</visible>
                 </control>
 
 				<!--Set Label-->
@@ -572,8 +517,7 @@
 					<height>58</height>
 					<label>$LOCALIZE[31028]</label>
 					<align>center</align>
-					<visible>$EXP[BingieRowOptions] + !String.IsEqual(Window.Property(menuname),somethinghub)</visible>
-					<visible>$EXP[BingieSearchMenu] | [!String.Contains(Container(211).ListItem.Property(widgetstyle),square) + ![String.IsEmpty(Container(211).ListItem.Property(widgetstyle)) + String.Contains(Skin.String(widgetstyle),square)] + !String.Contains(Container(211).ListItem.Property(widgetstyle),landscape) + ![String.IsEmpty(Container(211).ListItem.Property(widgetstyle)) + String.Contains(Skin.String(widgetstyle),landscape)]]</visible>
+					<visible>$EXP[BingieShowTags]</visible>
 			   </control>
 				
 				<!--widget target-->

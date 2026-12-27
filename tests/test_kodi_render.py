@@ -304,10 +304,22 @@ class WorkflowTests(unittest.TestCase):
         for path in sorted((ROOT / '.github/workflows').glob('*.yml')):
             text = path.read_text()
             for ref in re.findall(r'uses:\s*(\S+)', text):
+                if ref.startswith('./'):  # Local workflows run from this same commit.
+                    self.assertRegex(ref, r'^\./\.github/workflows/[\w-]+\.yml$')
+                    self.assertTrue((ROOT / ref).is_file())
+                    continue
                 self.assertRegex(ref, r'^[\w.-]+/[\w.-]+@[0-9a-f]{40}$', path.name)
             self.assertRegex(text, r'\npermissions:\n  contents: read\n', path.name)
             block = re.split(r'\n\S', text.split('\npermissions:', 1)[1], maxsplit=1)[0]
             self.assertNotIn('write', re.sub(r'#.*', '', block), path.name)
+
+    def test_only_the_runtime_job_can_publish_the_beta(self):
+        validate = (ROOT / '.github/workflows/validate.yml').read_text()
+        render = (ROOT / '.github/workflows/render.yml').read_text()
+        self.assertNotIn('name: bingie-piers', validate)
+        self.assertIn('needs: validate', validate)
+        self.assertIn("success() && inputs.publish_beta && steps.render.outcome == 'success'", render)
+        self.assertLess(render.index('check-log'), render.index('name: bingie-piers'))
 
     @unittest.skipUnless(shutil.which('bash'), 'bash is required')
     def test_render_script_parses(self):

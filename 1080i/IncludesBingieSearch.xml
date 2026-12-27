@@ -897,7 +897,7 @@
                         </control>
                         <include content="SearchHiddenWidgetButton">
                             <param name="widgetstyle" value="poster"/>
-                            <param name="widgetid" value="$PARAM[widgetid]"/>
+                            <param name="widgetid" value="$PARAM[id]"/>
                         </include>
                         <control type="button">
                             <visible>false</visible>
@@ -950,7 +950,7 @@
                         </control>
                         <include content="SearchHiddenWidgetButton">
                             <param name="widgetstyle" value="poster"/>
-                            <param name="widgetid" value="$PARAM[widgetid]"/>
+                            <param name="widgetid" value="$PARAM[id]"/>
                         </include>
                         <control type="button">
                             <visible>false</visible>
@@ -1098,13 +1098,14 @@
     </include>
 
     <include name="ThumbsViewBingieTags">
+        <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
         <include>ThumbsTagOverlayBingie</include>
         <include content="$PARAM[widgetTags]">
             <param name="prefix" value="Landscape"/>
         </include>
     </include>
 
-    <include name="SquarePosterPanelTags">
+    <include name="SquarePosterPanelBingieTags">
         <include>SquarePosterTagOverlayBingie</include>
         <include content="$PARAM[widgetTags]">
             <param name="prefix" value="SquarePoster"/>
@@ -1115,7 +1116,14 @@
         <include>PosterTagOverlayBingieNoOverride</include>
     </include>
 
-    <include name="SquarePosterPanelTagsNoOverride">
+    <include name="ThumbsViewBingieTagsNoOverride">
+        <control type="group">
+            <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+            <include>ThumbsTagOverlayBingie</include>
+        </control>
+    </include>
+
+    <include name="SquarePosterPanelBingieTagsNoOverride">
         <include>SquarePosterTagOverlayBingieNoOverride</include>
     </include>
 

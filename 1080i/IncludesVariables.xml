@@ -598,6 +598,7 @@
 	
 	<!-- widget style label -->
     <variable name="widget_style_label">
+        <value condition="String.IsEqual(Window.Property(menuname),musichub) + String.IsEmpty(Container(211).ListItem.Property(widgetStyle))">$LOCALIZE[31554]</value>
         <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetstyleLabel))">$INFO[Container(211).ListItem.Property(widgetstyleLabel)]</value>
 		<value condition="!String.IsEmpty(Container(211).ListItem.Property(layoutLabel))">$INFO[Container(211).ListItem.Property(layoutLabel)]</value>
         <value>$LOCALIZE[571]</value>
@@ -624,10 +625,11 @@
 	<!-- widget limit label -->
     <variable name="widget_limit_label">
         <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLimit))">$INFO[Container(211).ListItem.Property(widgetLimit)]</value>
+        <value condition="String.IsEqual(Window.Property(menuname),somethinghub)">20</value>
         <value>$INFO[Skin.String(WidgetsGlobalLimit)]</value>
     </variable>
-	
-	<!-- widget target label -->
+
+    <!-- widget target label -->
     <variable name="widget_target_label">
         <value condition="String.IsEqual(Container(211).ListItem.Property(widgetTarget),videos)">$LOCALIZE[3]</value>
         <value condition="String.IsEqual(Container(211).ListItem.Property(widgetTarget),music)">$LOCALIZE[2]</value>
@@ -644,18 +646,13 @@
     </variable>
 
     <variable name="spotlight_label">
-        <value condition="!String.IsEmpty(Skin.String(spotlighthome.path)) + String.EndsWith(Window.Property(menuname),.widgets)">$INFO[Skin.String(spotlighthome.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightmyhub.path)) + String.IsEqual(Window.Property(menuname),customhub)">$INFO[Skin.String(spotlightmyhub.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Window.Property(menuname),moviehub)">$INFO[Skin.String(spotlightmovies.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Window.Property(menuname),tvshowhub)">$INFO[Skin.String(spotlighttvshows.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightnew.path)) + String.IsEqual(Window.Property(menuname),newhub)">$INFO[Skin.String(spotlightnew.path)]</value>
-		<value condition="!String.IsEmpty(Skin.String(spotlightmusic.path)) + String.IsEqual(Window.Property(menuname),musichub)">$INFO[Skin.String(spotlightmusic.path)]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlighthome.path)) + String.EndsWith(Window.Property(menuname),.widgets)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightmyhub.path)) + String.IsEqual(Window.Property(menuname),customhub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Window.Property(menuname),moviehub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Window.Property(menuname),tvshowhub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightnew.path)) + String.IsEqual(Window.Property(menuname),newhub)">$LOCALIZE[571]</value>
-		<value condition="String.IsEmpty(Skin.String(spotlightmusic.path)) + String.IsEqual(Window.Property(menuname),musichub)">$LOCALIZE[571]</value>
+        <value condition="String.EndsWith(Window.Property(menuname),.widgets) + !String.IsEmpty(Skin.String(spotlighthome.label))">$INFO[Skin.String(spotlighthome.label)]</value>
+        <value condition="String.IsEqual(Window.Property(menuname),customhub) + !String.IsEmpty(Skin.String(spotlightmyhub.label))">$INFO[Skin.String(spotlightmyhub.label)]</value>
+        <value condition="String.IsEqual(Window.Property(menuname),moviehub) + !String.IsEmpty(Skin.String(spotlightmovies.label))">$INFO[Skin.String(spotlightmovies.label)]</value>
+        <value condition="String.IsEqual(Window.Property(menuname),tvshowhub) + !String.IsEmpty(Skin.String(spotlighttvshows.label))">$INFO[Skin.String(spotlighttvshows.label)]</value>
+        <value condition="String.IsEqual(Window.Property(menuname),newhub) + !String.IsEmpty(Skin.String(spotlightnew.label))">$INFO[Skin.String(spotlightnew.label)]</value>
+        <value condition="String.IsEqual(Window.Property(menuname),musichub) + !String.IsEmpty(Skin.String(spotlightmusic.label))">$INFO[Skin.String(spotlightmusic.label)]</value>
+        <value>$LOCALIZE[571]</value>
     </variable>	
 	
 	<!-- change shortcut/widget -->

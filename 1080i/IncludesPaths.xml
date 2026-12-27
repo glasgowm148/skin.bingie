@@ -132,6 +132,8 @@
     </variable>
 
     <variable name="Path_MyList">
+        <!-- Match the mylist tag written by Bingie Helper in both Kodi video libraries. -->
+        <value condition="!Skin.HasSetting(AddToFavorites) + $EXP[BingieNativeRows]">multipath://videodb%3A%2F%2Fmovies%2Ftitles%2F%3Fxsp%3D%7B%22type%22%3A%22movies%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22mylist%22%5D%7D%5D%7D%7D/videodb%3A%2F%2Ftvshows%2Ftitles%2F%3Fxsp%3D%7B%22type%22%3A%22tvshows%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22mylist%22%5D%7D%5D%7D%7D/</value>
         <value condition="!Skin.HasSetting(AddToFavorites) + [Library.HasContent(Movies) | Library.HasContent(TVShows)]">plugin://script.bingie.widgets/?action=mylist&amp;mediatype=media&amp;limit=100&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="Skin.HasSetting(AddToFavorites) | !Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_watchlist&amp;tmdb_type=both&amp;widget=true&amp;sort_by=added&amp;sort_how=desc&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>

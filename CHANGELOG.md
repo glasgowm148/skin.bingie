@@ -1,5 +1,11 @@
 # Changes
 
+## 2.1.0.5 beta for Kodi 22 Piers
+
+- Fix missing episode and square search overlays, search focus and the limit shown for Play Something. Show the selected Spotlight name.
+- Use the local My List tag with Bingie Widgets 1.0.1. Verify both fullscreen playback preferences.
+- Offer the installable beta only after the Kodi run passes.
+
 ## 2.1.0.4 beta for Kodi 22 Piers
 
 - Use Kodi conditions directly in the Home timer. Keep the menu build deferred while playing or switching profiles.

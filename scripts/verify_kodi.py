@@ -24,8 +24,9 @@ def prepare_library(data):
     media.mkdir()
     with sqlite3.connect(database) as db:
         require(db.execute('SELECT count(*) FROM movie').fetchone() == (0,), 'Expected an empty library')
-        db.execute("INSERT INTO path (strPath, strContent, strScraper, scanRecursive, useFolderNames, "
-                   "noUpdate, exclude) VALUES (?, 'movies', 'metadata.local', 0, 0, 0, 0)", (str(media) + '/',))
+        db.executemany("INSERT INTO path (strPath, strContent, strScraper, scanRecursive, useFolderNames, "
+                       "noUpdate, exclude) VALUES (?, ?, 'metadata.local', 0, 0, 0, 0)",
+                       [(str(media) + '/', 'movies'), (str(profile / 'test-tv') + '/', 'tvshows')])
     # One silent clip, with a hard link per title. No providers, credentials or user media.
     clip = media / (TITLES[0] + '.mkv')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=teal:s=320x180:r=12',
@@ -37,8 +38,17 @@ def prepare_library(data):
         for name, value in [('title', title), ('year', str(2010 + index)), ('genre', 'Drama'),
                             ('plot', 'A local test movie.'), ('rating', '8.6'), ('votes', '2000')]:
             ET.SubElement(movie, name).text = value
+        if index == 0:
+            ET.SubElement(movie, 'tag').text = 'mylist'
         ET.ElementTree(movie).write(media / (title + '.nfo'))
         shutil.copyfile(data / 'addons/skin.bingie/resources/icon.png', media / (title + '-poster.png'))
+    # Leave this source unscanned until after the movies-only restart check.
+    show = profile / 'test-tv' / 'Strait'
+    show.mkdir(parents=True)
+    (show / 'tvshow.nfo').write_text('<tvshow><title>Strait</title><tag>mylist</tag></tvshow>')
+    (show / 'Strait S01E01.mkv').hardlink_to(clip)
+    (show / 'Strait S01E01.nfo').write_text(
+        '<episodedetails><title>Harbour Lights</title><season>1</season><episode>1</episode></episodedetails>')
 
 
 class Session:
@@ -111,7 +121,7 @@ class Session:
     def home(self):
         self.window(10000)
         self.wait('seven generated main menu entries', lambda: self.label('Container(900).NumItems') == '7')
-        self.wait('Bingie recent widget', lambda: self.label('Container(23004).ListItem.Label') in TITLES, 45)
+        self.wait('Recently Added contains a scanned movie', lambda: self.label('Container(23004).ListItem.Label') in TITLES, 45)
         self.shot('01-home')
 
     def editor(self):
@@ -165,18 +175,34 @@ class Session:
 
     def playback(self):
         movie = self.rpc('VideoLibrary.GetMovies')['movies'][0]
-        self.rpc('Player.Open', {'item': {'movieid': movie['movieid']}})
-        self.wait('local video started', lambda: self.visible('Player.HasVideo'))
-        player, = self.rpc('Player.GetActivePlayers')
-        self.rpc('Player.PlayPause', {'playerid': player['playerid'], 'play': False})
-        self.wait('clip paused', lambda: self.visible('Player.Paused'))
+
+        def pause_clip():
+            self.rpc('Player.Open', {'item': {'movieid': movie['movieid']}})
+            self.window(12005)
+            self.wait('local video started', lambda: self.visible('Player.HasVideo'))
+            player, = self.rpc('Player.GetActivePlayers')
+            self.rpc('Player.PlayPause', {'playerid': player['playerid'], 'play': False})
+            self.wait('clip paused', lambda: self.visible('Player.Paused'))
+            return player['playerid']
+
+        # Bingie intentionally stops on leaving fullscreen by default. Check both choices.
+        setting = 'Skin.HasSetting(ForceVideoPlaybackStop)'
+        require(self.visible(setting), 'Unexpected fullscreen stop default')
+        pause_clip()
+        self.rpc('GUI.ActivateWindow', {'window': 'home'})
+        self.wait('stop on exiting fullscreen', lambda: not self.visible('Player.HasMedia'))
+        self.home()
+        eventserver_builtin('Skin.Reset(ForceVideoPlaybackStop)')
+        self.wait('allow background playback', lambda: not self.visible(setting))
+        player_id = pause_clip()
         for window, number in [('home', 10000), ('skinsettings', 10035), ('home', 10000)]:
             self.rpc('GUI.ActivateWindow', {'window': window})
             self.window(number)
             time.sleep(1)
             require(self.visible('Player.Paused'), f'{window} interrupted playback')
-        self.rpc('Player.Stop', {'playerid': player['playerid']})
+        self.rpc('Player.Stop', {'playerid': player_id})
         self.wait('player idle', lambda: not self.visible('Player.HasMedia'))
+        eventserver_builtin('Skin.SetBool(ForceVideoPlaybackStop)')
         self.home()
 
     def home_editor(self):
@@ -191,6 +217,19 @@ class Session:
         self.wait('parent editor', lambda: self.label(MODE) == '')
         self.action('back')
         self.wait('closed menu', lambda: not self.visible('Window.IsVisible(script-skinshortcuts.xml)'))
+
+    def mixed_library(self):
+        self.rpc('VideoLibrary.Scan', {'directory': str(self.media.parent / 'test-tv') + '/', 'showdialogs': False})
+        self.wait('local episode scan', lambda: self.rpc('VideoLibrary.GetEpisodes')['limits']['total'] == 1, 45)
+        eventserver_builtin('ActivateWindow(1114,return)')
+        self.window(11114)
+        self.wait('tagged movie and TV show in My List', lambda: self.label('Container(1520).NumItems') == '2')
+        self.shot('09-my-list')
+        self.rpc('GUI.ActivateWindow', {'window': 'home'})
+        self.window(10000)
+        self.wait('recent movies and series together',
+                  lambda: self.label('Container(23004).NumItems') == str(len(TITLES) + 1))
+        self.shot('10-mixed-library')
 
 
 def main():
@@ -215,6 +254,7 @@ def main():
             session.home()
             check_reordered(session.generated)
             session.shot('06-restart')
+            session.mixed_library()
     except Exception:
         session.shot('failed-' + args.phase)
         raise

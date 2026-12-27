@@ -42,7 +42,10 @@ class PiersTests(unittest.TestCase):
             if call.startswith('type=manage,menu='):
                 menus.append(call.split('menu=')[1])
             elif call.startswith('type=skinstring,skinPath='):
-                strings.append(call.split('skinPath=')[1])
+                target, *label = call.split('skinPath=')[1].split(',')
+                if target.startswith('spotlight'):
+                    self.assertEqual(label, ['skinLabel=' + target[:-5] + '.label'])
+                strings.append(target)
             else:
                 self.assertIn(call, ('type=buildxml', 'type=resetmenus'))
         self.assertCountEqual(menus, [n.get('name') for n in ET.parse(CONFIG / 'menus.xml').findall('menu')])
@@ -90,6 +93,15 @@ class PiersTests(unittest.TestCase):
             items = menus.findall(f"menu[@name='{hub}']/item")
             self.assertEqual(len(items), 1)
             self.assertEqual(items[0].get('required'), 'true')
+
+    def test_search_layouts_have_both_focus_states_and_tag_fallbacks(self):
+        definitions = {node.get('name') for path in SKIN.glob('*.xml') if path.name != check_piers.FILE
+                       for node in ET.parse(path).findall('include') if node.get('name')}
+        layouts = ET.parse(CONFIG / 'properties.xml').findall("property[@name='layout']/options/option")
+        self.assertTrue(layouts)
+        for layout in layouts:
+            for suffix in ('Layout', 'LayoutFocus', 'Tags', 'TagsNoOverride'):
+                self.assertIn(layout.get('value') + suffix, definitions)
 
     def test_picker_coverage(self):
         menus = ET.parse(CONFIG / 'menus.xml')

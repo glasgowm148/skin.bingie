@@ -4,7 +4,7 @@
     <defaultcontrol always="true">77777</defaultcontrol>
     <menucontrol>900</menucontrol>
     <onload condition="!ControlGroup(77777).HasFocus()">SetFocus(101)</onload>
-    <onunload condition="!ControlGroup(77777).HasFocus()">SetFocus(1007, 0)</onunload>
+    <onunload condition="!ControlGroup(77777).HasFocus() + Control.IsVisible(1007) + Integer.IsGreater(Container(1007).NumItems,0)">SetFocus(1007, 0)</onunload>
     <onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + !Player.HasVideo">AlarmClock(loadinfo,Action(Info),00:00,silent)</onunload>
     <onunload condition="!ControlGroup(77777).HasFocus()">SetFocus(101)</onunload>
     <onunload>ClearProperty(KeepSuggestions)</onunload>
