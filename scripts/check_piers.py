@@ -16,15 +16,15 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.parse import unquote
 
-from kodi_render import MIRROR, extract_addon, wait_until
+from kodi_render import MIRROR, PIERS_PACKAGES, extract_addon, wait_until
 
 ROOT = Path(__file__).resolve().parents[1]
 SHORTCUTS = ROOT / 'shortcuts'
 ADDON = 'script.skinshortcuts'
-VERSION = '3.0.6'
-SHA256 = 'abb6e943b089d0d74205a955463c2b3fb298dc2b88d476448b2796a0d4dfa5c0'
+SOURCE, VERSION, SHA256 = json.loads(PIERS_PACKAGES.read_text())[ADDON]
 URL = f'{MIRROR}/piers/{ADDON}/{ADDON}-{VERSION}.zip'
 FILE = 'script-skinshortcuts-includes.xml'
+MAIN_MENU = ['search', 'home', 'new', 'shows', 'movies', 'categories', 'mylist']
 MOVIE_DEFAULTS = ['$VAR[DefMovieHubContent]', '$VAR[DefMovieHub1Content]', '$VAR[DefMovieHub2Content]']
 
 
@@ -84,7 +84,7 @@ def check_defaults(path):
     require(required and required <= output.keys(), f'Missing generated includes {required - output.keys()}')
     main = output['skinshortcuts-mainmenu']
     names = [i.findtext("property[@name='name']") for i in main]
-    require(names == ['search', 'home', 'new', 'shows', 'movies', 'categories', 'mylist'], str(names))
+    require(names == MAIN_MENU, str(names))
     require(all(i.findtext("property[@name='action']") == i.findtext('onclick') and
                 'SetFocus($VAR[MenuEntryOverrideFocus])' in [a.text for a in i.findall('onclick')]
                 for i in main), 'Menu focus action missing')

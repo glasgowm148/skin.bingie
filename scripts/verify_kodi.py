@@ -8,7 +8,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from check_piers import FILE, check_defaults, check_reordered, require
+from check_piers import FILE, MAIN_MENU, check_defaults, check_reordered, require
 from kodi_render import JsonRpc, eventserver_builtin, wait_until
 
 # A single shared test title prefix lets us check actual search results.
@@ -64,12 +64,18 @@ class Session:
     def shot(self, name):
         time.sleep(1.5)
         print(name, self.current(), flush=True)
-        subprocess.run(['import', '-window', 'root', str(self.output / (name + '.png'))],
-                       timeout=15, check=True)
+        path = self.output / (name + '.png')
+        subprocess.run(['import', '-window', 'root', str(path)], timeout=15, check=True)
+        if not name.startswith('failed-'):
+            # Containers report items even under a black startup overlay.
+            contrast = subprocess.check_output(['identify', '-format', '%[fx:standard_deviation]', str(path)],
+                                               timeout=10)
+            require(float(contrast) > 0.01, f'Blank Kodi screenshot: {name}')
 
     def wait(self, description, predicate, timeout=25):
         if not wait_until(predicate, timeout, interval=0.5):
             labels = ['Container(900).NumItems', 'Container(23004).NumItems', 'Container(23004).ListItem.Label',
+                      'Container(900).ListItem.Property(name)', 'Container(4445).NumItems',
                       'Container(211).NumItems', 'Container(211).ListItem.Property(skinshortcuts-disabled)',
                       'Container(6052).NumItems', 'Container(1520).NumItems',
                       'Container(6041).NumItems', 'Container(5041).NumItems', 'VideoPlayer.Title',
@@ -159,14 +165,33 @@ class Session:
         close_editor()
         check_reordered(self.generated)
 
+    def sidebar(self, name):
+        """Use remote actions to exercise the generated menu, including submenu focus."""
+        if not self.visible('Control.HasFocus(900)'):
+            self.action('back')
+        self.wait('sidebar focused', lambda: self.visible('Control.HasFocus(900)'))
+        key = 'Container(900).ListItem.Property(name)'
+        offset = MAIN_MENU.index(name) - MAIN_MENU.index(self.label(key))
+        for _ in range(abs(offset)):
+            self.action('down' if offset > 0 else 'up')
+        self.wait('sidebar item ' + name, lambda: self.label(key) == name)
+        if name == 'movies':
+            self.wait('Movies submenu populated', lambda: self.visible('Integer.IsGreater(Container(4445).NumItems,0)'))
+            self.action('right')
+            self.wait('Movies submenu focused', lambda: self.visible('Control.HasFocus(4444)'))
+            self.shot('01e-submenu')
+            self.action('left')
+            self.wait('returned to Movies', lambda: self.visible('Control.HasFocus(900)') and self.label(key) == name)
+        self.action('select')
+
     def browse(self):
-        eventserver_builtin('ActivateWindow(1111,return)')
+        self.sidebar('movies')
         self.window(11111)
         self.wait('moved Recently Added movies', lambda: self.label('Container(6041).ListItem.Label') in TITLES)
         self.shot('02-movies')
         self.rpc('GUI.ActivateWindow', {'window': 'home'})
         self.window(10000)
-        eventserver_builtin('ActivateWindow(1109,return)')
+        self.sidebar('search')
         self.window(11109)
         eventserver_builtin('Skin.SetString(CustomSearchTerm,Orbit)')
         self.wait('exactly two library matches', lambda: self.label('Container(5041).NumItems') == '2')
@@ -236,7 +261,7 @@ class Session:
     def mixed_library(self):
         self.rpc('VideoLibrary.Scan', {'directory': str(self.media.parent / 'test-tv') + '/', 'showdialogs': False})
         self.wait('local episode scan', lambda: self.rpc('VideoLibrary.GetEpisodes')['limits']['total'] == 1, 45)
-        eventserver_builtin('ActivateWindow(1114,return)')
+        self.sidebar('mylist')
         self.window(11114)
         self.wait('tagged movie and TV show in My List', lambda: self.label('Container(1520).NumItems') == '2')
         self.shot('09-my-list')
@@ -250,7 +275,7 @@ class Session:
         require(actual == ['Strait', *reversed(TITLES)], f'Incorrect Recently Added order: {actual}')
         print('OK newest first across movies and TV shows', actual)
         self.shot('10-mixed-library')
-        eventserver_builtin('ActivateWindow(1110,return)')
+        self.sidebar('shows')
         self.window(11110)
         self.wait('TV hub recently added series', lambda: self.label('Container(6052).ListItem.Label') == 'Strait')
         self.shot('11-shows')

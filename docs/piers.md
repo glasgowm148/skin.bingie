@@ -13,6 +13,12 @@ Use a separate installation when possible. Kodi shares the installed skin and sc
 
 Version 3 saves changes in `special://profile/addon_data/script.skinshortcuts/skin.bingie.userdata.json`. The v2 XML layouts are separate. Recreate custom rows and settings in the editor. The script can preserve damaged JSON as a `.bak` and fall back to defaults. Keep the manual backup for rollback.
 
+## What the automated checks cover
+
+The [validation workflow](../.github/workflows/validate.yml) builds the skin twice and checks menu generation, custom edits, reset and recovery with the official v3 script. The [Kodi test](../scripts/verify_kodi.py) runs the same ZIP offered for download on Linux with a disposable profile, verified add-ons and loopback networking. It scans synthetic media, navigates the skin, edits widgets, checks both fullscreen playback preferences and restarts Kodi. Its screenshots and filtered logs are in the render artifact.
+
+With **Bingie Widgets 1.0.1**, a missing audio or subtitle stream can empty a row. The affected default rows use Kodi's library instead. Top Rated and Watch It Again replace the genre and similar-title suggestions on Home. In mixed libraries, Spotlight on Home and Play Something prefer movies. Custom sources keep their own behavior.
+
 ## CoreELEC checklist
 
 - Confirm the skin, Kodi, CoreELEC and Skin Shortcuts versions. Check for a v2 compatibility warning, an empty menu or a recurring reload.

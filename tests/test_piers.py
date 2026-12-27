@@ -24,6 +24,7 @@ class PiersTests(unittest.TestCase):
     def test_manifest_and_source(self):
         dependencies = dict((i, v) for i, v, optional in kodi_render.requirements(ROOT / 'addon.xml') if not optional)
         self.assertEqual(dependencies['xbmc.gui'], '5.18.0')
+        self.assertEqual(check_piers.SOURCE, 'piers')
         self.assertEqual(dependencies[check_piers.ADDON], check_piers.VERSION)
         self.assertNotIn('script.module.simpleeval', dependencies)
         self.assertEqual({p.name for p in CONFIG.glob('*.xml')},

@@ -376,14 +376,6 @@ def rpc_main(args):
         ok = wait_until(current, args.timeout)
         print('window %s reached' % target if ok else 'window %s not reached; current %s' % (target, state))
         return 0 if ok else 1
-    if args.action == 'wait-label':
-        label, expected = args.value
-
-        def matches():
-            return rpc.call('XBMC.GetInfoLabels', {'labels': [label]}).get(label) == expected
-        ok = wait_until(matches, args.timeout, interval=0.5)
-        print(f'{label} {"reached" if ok else "did not reach"} {expected!r}')
-        return 0 if ok else 1
     if args.action == 'enable':
         failed = 0
         for addon_id in args.value:
@@ -509,7 +501,7 @@ def main(argv=None):
     set_skin.add_argument('--data', required=True)
     set_skin.add_argument('--skin', default='skin.bingie')
     rpc = commands.add_parser('rpc', help='JSON-RPC/EventServer actions on a running Kodi')
-    rpc.add_argument('action', choices=['wait', 'wait-window', 'wait-label', 'enable', 'skin', 'window',
+    rpc.add_argument('action', choices=['wait', 'wait-window', 'enable', 'skin', 'window',
                                         'builtin', 'action', 'quit'])
     rpc.add_argument('value', nargs='*')
     rpc.add_argument('--timeout', type=float, default=120)

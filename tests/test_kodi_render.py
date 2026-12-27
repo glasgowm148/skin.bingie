@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import kodi_render as kr
+import verify_kodi
 
 
 def repo_addon(addon_id, version, imports=()):
@@ -216,13 +217,23 @@ class LogTests(TempDir):
 
 
 class RemoteTests(unittest.TestCase):
-    def test_wait_label_distinguishes_closed_and_unavailable(self):
-        label = 'Window(Home).Property(skinshortcuts-dialog)'
-        with mock.patch.object(kr.JsonRpc, 'call') as rpc, redirect_stdout(io.StringIO()):
-            for reply, expected, result in (({label: 'widgets'}, 'widgets', 0), ({label: ''}, '', 0), ({}, '', 1)):
+    def test_label_distinguishes_closed_and_unavailable(self):
+        label = verify_kodi.MODE
+        with mock.patch.object(kr.JsonRpc, 'call') as rpc:
+            session = verify_kodi.Session(Path('.'), Path('.'))
+            for reply, expected in (({label: 'widgets'}, 'widgets'), ({label: ''}, ''), ({}, None)):
                 rpc.return_value = reply
-                self.assertEqual(kr.main(['rpc', 'wait-label', label, expected, '--timeout', '0']), result)
+                self.assertEqual(session.label(label), expected)
                 rpc.assert_called_with('XBMC.GetInfoLabels', {'labels': [label]})
+
+    def test_blank_screenshot_fails_even_if_home_reports_a_focused_title(self):
+        session = verify_kodi.Session(Path('.'), Path('.'))
+        with mock.patch.object(session, 'current', return_value={'currentcontrol': {'label': 'Beacon'}}), \
+                mock.patch('time.sleep'), mock.patch('subprocess.run'), redirect_stdout(io.StringIO()), \
+                mock.patch('subprocess.check_output', side_effect=[b'0', b'0.13']):
+            with self.assertRaisesRegex(ValueError, 'Blank Kodi screenshot'):
+                session.shot('06-restart')
+            session.shot('01-home')
 
     def test_notifications_cannot_extend_the_response_deadline(self):
         connection = mock.MagicMock()
