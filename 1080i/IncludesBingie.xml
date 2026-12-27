@@ -2283,7 +2283,7 @@
                     <param name="widget" value="Spotlight" />
                 </include>
             </focusedlayout>
-            <content target="videos" limit="1" browse="never" sortby="userpreference">$VAR[BingieHomeSpotlightWidgetContent]</content>
+            <content target="videos" limit="1" browse="never" sortby="$VAR[BingieSpotlightSort]" sortorder="descending">$VAR[BingieHomeSpotlightWidgetContent]</content>
         </control>
     </include>
     <!-- SPOTLIGHT LOADING SPINNER -->
@@ -2402,6 +2402,11 @@
     </variable>
 
     <!-- Bingie Spotlight Content -->
+    <variable name="BingieSpotlightSort">
+        <value condition="Window.IsActive(1112) + String.IsEmpty(Skin.String(spotlightnew.path)) + $EXP[BingieNativeRows]">dateadded</value>
+        <value>userpreference</value>
+    </variable>
+
     <variable name="BingieHomeSpotlightWidgetContent">
         <!-- home -->
         <!-- custom home spotlight -->

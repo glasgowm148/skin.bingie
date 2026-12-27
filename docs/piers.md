@@ -20,7 +20,8 @@ Version 3 saves changes in `special://profile/addon_data/script.skinshortcuts/sk
 - In the main menu editor, highlight Home and choose **Widgets**. Add a library or add-on row, change its title, layout, tags, sort order and limit, then move it. Back out and check the order and presentation. Reopen the editor to disable, restore or reset a test row. Confirm persistence after restarting Kodi.
 - Check the custom hub starting empty, the Music hub's square artwork, My List and Play Something. Try a Spotlight path and a category path. Cancel a picker and verify that the previous path survives.
 - Try both library search and TMDb search where available. Check movie posters and episode thumbnails. Actual results depend on configured libraries and providers.
-- During playback or pause, returning to Home should leave playback alone. Check another profile with its own test layout. Use **Reset all menus** only on disposable data.
+- Bingie enables **Force stop playback on fullscreen exit (except Live TV)** by default. Disable it in Video playback settings to check that playback and pause survive a trip through Home and Settings.
+- Check another profile with its own test layout. Use **Reset all menus** only on disposable data.
 
 If a check fails, report the device model, versions, whether this was a fresh install or upgrade, exact steps, and a short redacted error excerpt on [issue #1](https://github.com/glasgowm148/skin.bingie/issues/1). Remove account details, paths, tokens and private media information.
 

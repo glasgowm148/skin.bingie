@@ -1,8 +1,8 @@
 """Helpers for the headless Kodi render workflow (.github/workflows/render.yml).
 
 Subcommands:
-  deps       install the skin's add-on dependencies from the official Kodi repository, stubbing the rest
-  profile    write a minimal Kodi profile (guisettings, skin settings that skip Bingie's first-run windows)
+  deps       install verified packages with --locked in CI, or generate a mock profile for offline use
+  profile    write minimal Kodi settings, preserving the wizard with --first-run
   set-skin   select a skin in an existing guisettings.xml while Kodi is not running
   rpc        talk to a running Kodi over JSON-RPC (TCP 9090) or the EventServer (UDP 9777)
   check-log  fail on skin XML errors in kodi.log that are not in the recorded baseline

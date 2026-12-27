@@ -463,6 +463,15 @@
          Use Kodi's library for these defaults. Other versions and custom paths stay unchanged. -->
     <expression name="BingieNativeRows">String.IsEqual(System.AddonVersion(script.bingie.widgets),1.0.1) + [Library.HasContent(Movies) | Library.HasContent(TVShows)]</expression>
 
+    <!-- Kodi merges multipath directories alphabetically. Reapply the playlist order
+         after merging, before Kodi limits the row. Leave provider results in source order. -->
+    <variable name="BingieRecentSort">
+        <value condition="$EXP[BingieNativeRows]">dateadded</value>
+    </variable>
+    <variable name="BingieProgressSort">
+        <value condition="$EXP[BingieNativeRows]">lastplayed</value>
+    </variable>
+
     <variable name="BingieRecentlyAdded">
         <value condition="Library.HasContent(Movies) + Library.HasContent(TVShows)">multipath://special%3A%2F%2Fskin%2Fextras%2Fwidgetplaylists%2Frecentlyaddedmovies.xsp/special%3A%2F%2Fskin%2Fextras%2Fwidgetplaylists%2Frecentlyaddedtvshows.xsp/</value>
         <value condition="Library.HasContent(Movies)">special://skin/extras/widgetplaylists/recentlyaddedmovies.xsp</value>

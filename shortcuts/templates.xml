@@ -10,6 +10,12 @@
             <property name="rowTarget">videos</property>
             <property name="rowLimit" condition="widgetLimit" from="widgetLimit" />
             <property name="rowLimit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
+            <property name="rowSort" condition="widgetSortBy" from="widgetSortBy" />
+            <property name="rowSort" condition="widgetPath=$VAR[DefWidget1Content] | widgetPath=$VAR[DefNewHubContent]">$VAR[BingieRecentSort]</property>
+            <property name="rowSort" condition="widgetPath=$VAR[DefWidgetContent]">$VAR[BingieProgressSort]</property>
+            <property name="rowSort" condition="menu=somethinghub">userpreference</property>
+            <property name="rowOrder" condition="widgetSortOrder" from="widgetSortOrder" />
+            <property name="rowOrder" condition="!widgetSortBy + [widgetPath=$VAR[DefWidgetContent] | widgetPath=$VAR[DefWidget1Content] | widgetPath=$VAR[DefNewHubContent]]">descending</property>
             <property name="rowTags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
             <property name="rowTags">WidgetTagOverlayDisable</property>
             <property name="rowStyle" condition="widgetStyle" from="widgetStyle" />
@@ -75,8 +81,8 @@
                 <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
                 <param name="widgetPath" value="$PROPERTY[widgetPath]" />
                 <param name="widgetStyle" value="widget_layout_$PROPERTY[rowStyle]" />
-                <param name="widgetSortBy" value="$PROPERTY[widgetSortBy]" />
-                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetSortBy" value="$PROPERTY[rowSort]" />
+                <param name="widgetSortOrder" value="$PROPERTY[rowOrder]" />
                 <param name="widgetLimit" value="$PROPERTY[rowLimit]" />
             </include>
             <include content="widget_header_multi">
@@ -122,8 +128,8 @@
                 <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
                 <param name="widgetPath" value="$PROPERTY[widgetPath]" />
                 <param name="widgetStyle" value="widget_layout_$PROPERTY[rowStyle]" />
-                <param name="widgetSortBy" value="$PROPERTY[widgetSortBy]" />
-                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetSortBy" value="$PROPERTY[rowSort]" />
+                <param name="widgetSortOrder" value="$PROPERTY[rowOrder]" />
                 <param name="widgetLimit" value="$PROPERTY[rowLimit]" />
             </include>
         </controls>
@@ -196,8 +202,8 @@
                 <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
                 <param name="widgetPath" value="$PROPERTY[widgetPath]" />
                 <param name="widgetStyle" value="widget_layout_$PROPERTY[rowStyle]" />
-                <param name="widgetSortBy" value="$PROPERTY[widgetSortBy]" />
-                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetSortBy" value="$PROPERTY[rowSort]" />
+                <param name="widgetSortOrder" value="$PROPERTY[rowOrder]" />
                 <param name="widgetLimit" value="$PROPERTY[rowLimit]" />
             </include>
         </controls>
@@ -207,8 +213,6 @@
         <condition>widgetPath</condition>
         <property name="rowLimit" condition="widgetLimit" from="widgetLimit" />
         <property name="rowLimit">20</property>
-        <property name="rowSort" condition="widgetSortBy" from="widgetSortBy" />
-        <property name="rowSort">userpreference</property>
         <propertyGroup content="rowDisplay" />
         <controls>
             <include content="Object_Something_Template">
@@ -216,7 +220,7 @@
                 <param name="widgetpath" value="$PROPERTY[widgetPath]" />
                 <param name="label" value="$PROPERTY[label]" />
                 <param name="widgetSortBy" value="$PROPERTY[rowSort]" />
-                <param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]" />
+                <param name="widgetSortOrder" value="$PROPERTY[rowOrder]" />
                 <param name="widgetlimit" value="$PROPERTY[rowLimit]" />
                 <param name="widgetTarget" value="$PROPERTY[rowTarget]" />
             </include>

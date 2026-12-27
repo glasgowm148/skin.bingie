@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Start the Flathub Kodi build under Xvfb with skin.bingie and capture screenshots and kodi.log.
-# Used by .github/workflows/render.yml; needs flatpak + tv.kodi.Kodi, Xvfb, ImageMagick and python3.
+# See .github/workflows/render.yml for installation and package staging.
 #
-#   OUT=<artifact dir> KODI_DATA=<special://home> scripts/render_kodi.sh <skin zip>
+#   OUT=<artifact dir> scripts/render_kodi.sh <skin zip> <verified packages>
 #
 # Register packages in Estuary, complete Bingie's first-run screens, then restart Kodi to
 # check persistence. This script is only for disposable profiles on isolated Xvfb displays.
@@ -11,8 +11,8 @@ set -euo pipefail
 ZIP=${1:?skin zip}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${OUT:?artifact directory}
-KODI_DATA=${KODI_DATA:-$HOME/.var/app/tv.kodi.Kodi/data}   # XDG_DATA_HOME inside the Flathub sandbox
-APP=${KODI_FLATPAK:-tv.kodi.Kodi}
+APP=tv.kodi.Kodi
+PROFILE_DIR="$HOME/.var/app/$APP/data"
 export DISPLAY=${DISPLAY:-:99}
 HELPER=(python3 "$ROOT/scripts/kodi_render.py")
 KODI_PID=
@@ -62,45 +62,45 @@ stop_kodi() {  # $1 = phase name; polite quit, then kill, then keep its log
   fi
   wait "$KODI_PID" 2>/dev/null || true
   KODI_PID=
-  cp "$KODI_DATA/temp/kodi.log" "$OUT/$1-kodi.log" 2>/dev/null || log "$1: no kodi.log in $KODI_DATA/temp"
+  cp "$PROFILE_DIR/temp/kodi.log" "$OUT/$1-kodi.log" 2>/dev/null || log "$1: no kodi.log in $PROFILE_DIR/temp"
 }
 
-if [[ -e "$KODI_DATA/userdata" || -e "$KODI_DATA/addons" ]]; then
+# Flatpak chooses the profile itself. An alternate helper path does not isolate a running Kodi.
+if [[ "${KODI_DATA:-$PROFILE_DIR}" != "$PROFILE_DIR" || -e "$PROFILE_DIR/userdata" || -e "$PROFILE_DIR/addons" ]]; then
   log "The render test edits widgets. Use an empty, disposable Kodi data directory."
   exit 1
 fi
-mkdir -p "$OUT" "$KODI_DATA"
-touch "$KODI_DATA/.bingie-render"
-if [[ -n "${2:-}" ]]; then
-  mv "$2" "$KODI_DATA/addons"
-else
-  "${HELPER[@]}" deps --locked --dest "$KODI_DATA/addons" --manifest "$OUT/dependencies.json"
+if [[ ! -r /proc/net/dev || $(awk -F: 'NR>2 {gsub(/ /,"",$1); print $1}' /proc/net/dev) != lo ]]; then
+  log "Run this test in an isolated Linux network namespace with loopback only."
+  exit 1
 fi
+[[ -d "${2:?verified packages}" && -s "$OUT/dependencies.json" && -f "$ZIP" ]]
+mkdir -p "$PROFILE_DIR"
+touch "$PROFILE_DIR/.bingie-render"
+mv "$2" "$PROFILE_DIR/addons"
 VERIFY=(python3 -u "$ROOT/scripts/verify_kodi.py")
 trap cleanup EXIT
-if [[ -n "${2:-}" ]]; then
-  # Keep the test sink and PulseAudio daemon separate from any user session.
-  RENDER_RUNTIME=$(mktemp -d)
-  export XDG_RUNTIME_DIR="$RENDER_RUNTIME"
-  pulseaudio --start --exit-idle-time=-1 --load="module-null-sink sink_name=render"
-fi
+# Keep the test sink and PulseAudio daemon separate from any user session.
+RENDER_RUNTIME=$(mktemp -d)
+export XDG_RUNTIME_DIR="$RENDER_RUNTIME"
+pulseaudio --start --exit-idle-time=-1 --load="module-null-sink sink_name=render"
 start_xvfb
-python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$ZIP" "$KODI_DATA/addons"
-"${HELPER[@]}" profile --first-run --data "$KODI_DATA"
+python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$ZIP" "$PROFILE_DIR/addons"
+"${HELPER[@]}" profile --first-run --data "$PROFILE_DIR"
 mapfile -t ADDONS < <(python3 -c 'import json, sys; print("\n".join(json.load(open(sys.argv[1]))))' "$OUT/dependencies.json")
 
 start_kodi phase1
 "${HELPER[@]}" rpc wait --timeout 180 || { stop_kodi phase1; exit 1; }
 "${HELPER[@]}" rpc enable "${ADDONS[@]}" skin.bingie || { stop_kodi phase1; exit 1; }
 stop_kodi phase1
-"${VERIFY[@]}" prepare "$KODI_DATA" "$OUT"
-"${HELPER[@]}" set-skin --data "$KODI_DATA" --skin skin.bingie
+"${VERIFY[@]}" prepare "$PROFILE_DIR" "$OUT"
+"${HELPER[@]}" set-skin --data "$PROFILE_DIR" --skin skin.bingie
 
 test_session() {
   local phase="$1" scenario="$2" rc=0
   start_kodi "$phase"
   if "${HELPER[@]}" rpc wait --timeout 180 && "${HELPER[@]}" rpc skin skin.bingie; then
-    "${VERIFY[@]}" "$scenario" "$KODI_DATA" "$OUT" || rc=1
+    "${VERIFY[@]}" "$scenario" "$PROFILE_DIR" "$OUT" || rc=1
   else
     rc=1
   fi

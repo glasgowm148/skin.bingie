@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.6 beta for Kodi 22 Piers
+
+- Keep mixed movie and TV rows in date order when using the local library. Preserve custom sorting.
+- Check live widget toggles, the TV hub, native command choices and Recently Added order in the Piers tests.
+
 ## 2.1.0.5 beta for Kodi 22 Piers
 
 - Fix missing episode and square search overlays, search focus and the limit shown for Play Something. Show the selected Spotlight name.

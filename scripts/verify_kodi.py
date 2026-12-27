@@ -17,7 +17,7 @@ MODE = 'Window(Home).Property(skinshortcuts-dialog)'
 
 
 def prepare_library(data):
-    """Register a local-NFO source with Kodi stopped. Kodi itself scans and creates every movie."""
+    """Register local sources with Kodi stopped. Kodi scans the NFO files itself."""
     profile = data / 'userdata'
     database, = (profile / 'Database').glob('MyVideos*.db')
     media = profile / 'test-movies'
@@ -70,6 +70,8 @@ class Session:
     def wait(self, description, predicate, timeout=25):
         if not wait_until(predicate, timeout, interval=0.5):
             labels = ['Container(900).NumItems', 'Container(23004).NumItems', 'Container(23004).ListItem.Label',
+                      'Container(211).NumItems', 'Container(211).ListItem.Property(skinshortcuts-disabled)',
+                      'Container(6052).NumItems', 'Container(1520).NumItems',
                       'Container(6041).NumItems', 'Container(5041).NumItems', 'VideoPlayer.Title',
                       'Window(Home).Property(StartupMask)', 'Skin.String(widgetstyle)', MODE]
             print(self.rpc('XBMC.GetInfoLabels', {'labels': labels}))
@@ -109,6 +111,11 @@ class Session:
         self.window(11101)
         self.shot('00a-first-run')
         self.wait('local movie scan', lambda: self.rpc('VideoLibrary.GetMovies')['limits']['total'] == len(TITLES), 50)
+        # Hard links share timestamps. Give each title a distinct date so an alphabetical
+        # or unsorted combined directory cannot pass the Recently Added check.
+        for movie in self.rpc('VideoLibrary.GetMovies')['movies']:
+            year = 2010 + TITLES.index(movie['label'])
+            self.rpc('VideoLibrary.SetMovieDetails', {'movieid': movie['movieid'], 'dateadded': f'{year}-01-01 12:00:00'})
         self.click(102)
         self.window(11102)
         self.shot('00b-first-run')
@@ -117,12 +124,14 @@ class Session:
         self.wait('first menu build', self.generated.is_file)
         check_defaults(self.generated)
         self.home()
+        self.shot('01-home')
 
     def home(self):
         self.window(10000)
         self.wait('seven generated main menu entries', lambda: self.label('Container(900).NumItems') == '7')
         self.wait('Recently Added contains a scanned movie', lambda: self.label('Container(23004).ListItem.Label') in TITLES, 45)
-        self.shot('01-home')
+        self.wait('startup overlay cleared', lambda: not self.visible('Window.IsVisible(1103)')
+                  and not self.visible('Player.HasMedia'))
 
     def editor(self):
         def open_editor():
@@ -209,10 +218,16 @@ class Session:
         eventserver_builtin('RunScript(script.skinshortcuts,type=manage,menu=mainmenu)')
         self.wait('main menu editor', lambda: self.visible('Window.IsVisible(script-skinshortcuts.xml)'))
         eventserver_builtin('SetFocus(211,1,absolute)')
+        self.wait('Home selected', lambda: self.label('Container(211).ListItem.Label') == 'Home')
         self.shot('07-main-menu')
         self.click(406)
         self.wait('nested Home widget editor', lambda: self.label(MODE) == 'customwidget')
+        self.wait('six editable Home rows', lambda: self.label('Container(211).NumItems') == '6')
         self.shot('08-home-widgets')
+        disabled = 'Container(211).ListItem.Property(skinshortcuts-disabled)'
+        for state in ('True', 'False'):
+            self.click(313)
+            self.wait('live disabled state ' + state, lambda: self.label(disabled) == state)
         self.action('back')
         self.wait('parent editor', lambda: self.label(MODE) == '')
         self.action('back')
@@ -229,7 +244,16 @@ class Session:
         self.window(10000)
         self.wait('recent movies and series together',
                   lambda: self.label('Container(23004).NumItems') == str(len(TITLES) + 1))
+        labels = [f'Container(23004).ListItemAbsolute({i}).Label' for i in range(len(TITLES) + 1)]
+        items = self.rpc('XBMC.GetInfoLabels', {'labels': labels})
+        actual = [items[key] for key in labels]
+        require(actual == ['Strait', *reversed(TITLES)], f'Incorrect Recently Added order: {actual}')
+        print('OK newest first across movies and TV shows', actual)
         self.shot('10-mixed-library')
+        eventserver_builtin('ActivateWindow(1110,return)')
+        self.window(11110)
+        self.wait('TV hub recently added series', lambda: self.label('Container(6052).ListItem.Label') == 'Strait')
+        self.shot('11-shows')
 
 
 def main():

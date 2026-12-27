@@ -328,12 +328,16 @@ class WorkflowTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('bash'), 'bash is required')
     def test_render_refuses_existing_kodi_data(self):
         with tempfile.TemporaryDirectory() as folder:
-            (Path(folder) / 'userdata').mkdir()
-            run = subprocess.run(['bash', str(ROOT / 'scripts/render_kodi.sh'), 'unused.zip'],
-                                 env={'OUT': folder, 'KODI_DATA': folder}, capture_output=True, text=True)
-            self.assertNotEqual(run.returncode, 0)
-            self.assertIn('empty, disposable', run.stdout)
-            self.assertFalse((Path(folder) / 'addons').exists())
+            profile = Path(folder) / '.var/app/tv.kodi.Kodi/data'
+            for env in ({'KODI_DATA': folder}, {}):
+                if not env:
+                    (profile / 'userdata').mkdir(parents=True)
+                run = subprocess.run(['bash', str(ROOT / 'scripts/render_kodi.sh'), 'unused.zip'],
+                                     env={'OUT': folder, 'HOME': folder, **env}, capture_output=True, text=True)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn('empty, disposable', run.stdout)
+                self.assertFalse((profile / '.bingie-render').exists())
+                self.assertFalse((Path(folder) / '.bingie-render').exists())
 
 
 if __name__ == '__main__':

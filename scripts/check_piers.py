@@ -93,6 +93,11 @@ def check_defaults(path):
                                        for i in submenu), 'Wrong submenu visibility or defaults')
     require(len(output['skinshortcuts-powermenu']) == 6, 'Power menu missing')
     require(movie_order(output) == MOVIE_DEFAULTS, 'Unexpected Movies row order')
+    progress, recent = rows(output, 'Widgets')[:2]
+    for item, method in [(progress, 'BingieProgressSort'), (recent, 'BingieRecentSort'),
+                         (rows(output, 'newhub')[0], 'BingieRecentSort')]:
+        require(item['widgetSortBy'] == f'$VAR[{method}]' and item['widgetSortOrder'] == 'descending',
+                f'Wrong default sort for {item["widgetPath"]}')
     for name, first, count in [('Widgets', 23003, 6), ('moviehub', 6041, 3), ('tvshowhub', 6051, 3),
                                ('newhub', 6051, 4), ('musichub', 6061, 3), ('customhub', 6071, 0)]:
         items = rows(output, name)
@@ -128,6 +133,7 @@ def exercise_editor(folder):
     with patch.dict(sys.modules, xbmc=SimpleNamespace(getSkinDir=lambda: 'skin.bingie'),
                     xbmcvfs=SimpleNamespace(listdir=lambda path: ([], []))):
         from resources.lib.skinshortcuts.manager import MenuManager
+        from resources.lib.skinshortcuts.providers.content import ContentProvider
     from resources.lib.skinshortcuts.models.menu import MenuItem
 
     xml = folder / FILE
@@ -143,6 +149,12 @@ def exercise_editor(folder):
     require(config.widget_groupings and config.get_widget('home-widgets-row-1'), 'Widget picker empty')
     for name in ('mainmenu', 'powermenu', 'searchmenu', 'tmdbsearchmenu'):
         require(load_groupings(SHORTCUTS / 'menus.xml', name), f'Empty picker for {name}')
+    groups = load_groupings(SHORTCUTS / 'menus.xml', 'mainmenu')
+    commands = next(g for g in groups if g.name == 'commands')
+    provider = ContentProvider()
+    actions = {s.action for item in commands.items if getattr(item, 'source', None) == 'commands'
+               for s in provider.resolve(item)}
+    require({'RestartApp()', 'ReloadSkin()'} <= actions, 'Native system actions missing from picker')
 
     # Use the same edit, save and reload path as the v3 dialog, with synthetic data only.
     manager = MenuManager(SHORTCUTS, str(profile))
@@ -150,9 +162,11 @@ def exercise_editor(folder):
     manager.move_item('moviehub', 'row-1', 1)
     manager.move_item('home.widgets', 'row-2', -1)
     manager.set_disabled('home.widgets', 'row-3', True)
+    manager.set_custom_property('home.widgets', 'row-1', 'widgetSortBy', 'label')
+    manager.set_custom_property('home.widgets', 'row-1', 'widgetSortOrder', 'ascending')
     manager.set_label('home.widgets', 'row-2', 'A & B')
     changes = {'widgetPath': 'videodb://movies/titles/', 'widgetLimit': '25', 'widgetStyle': 'landscape',
-               'widgetTags': 'enable', 'widgetSortBy': 'dateadded', 'widgetSortOrder': 'descending'}
+               'widgetTags': 'enable', 'widgetSortBy': 'label', 'widgetSortOrder': 'ascending'}
     for name, value in changes.items():
         manager.set_custom_property('home.widgets', 'row-2', name, value)
     manager.add_item('customhub', item=MenuItem(name='test', label='Test',
@@ -171,6 +185,8 @@ def exercise_editor(folder):
     expected = dict(changes, widgetName='A & B', widgetStyle='widget_layout_landscape',
                     widgetTags='WidgetTagOverlayEnable')
     require(expected.items() <= home[0].items(), f'Edited row did not round-trip {home[0]}')
+    require((home[1]['widgetSortBy'], home[1]['widgetSortOrder']) == ('label', 'ascending'),
+            'Default library ordering overrode a custom sort')
     custom, = rows(edited, 'customhub')
     require(custom['widgetid'] == '6071' and custom['widgetTarget'] == 'music', 'Adding a custom row')
     search = search_rows(edited)
@@ -191,7 +207,7 @@ def exercise_editor(folder):
     SkinConfig.load(SHORTCUTS, userdata_path=str(profile)).build_includes(xml)
     require(xml.read_bytes() == defaults and Path(str(profile) + '.bak').read_text() == '{broken',
             'Corrupt data did not fall back to defaults with a backup')
-    print('Verified widget changes, reorder, disable, delete, save, reload, reset and damaged JSON recovery.')
+    print('Verified native commands, widget changes, reorder, disable, delete, save, reload, reset and damaged JSON recovery.')
 
 
 def main():
