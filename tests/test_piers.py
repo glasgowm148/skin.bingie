@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_skin
 import check_piers
+import check_skin
 import kodi_render
 
 CONFIG = ROOT / 'shortcuts'
@@ -69,6 +70,19 @@ class PiersTests(unittest.TestCase):
         self.assertEqual(by_name['skinshortcuts-mainmenu'].findtext('item/onclick'), 'ActivateWindow(home,return)')
         self.assertEqual(by_name['skinshortcuts-mainmenu'].findtext('include'), 'BingieStartupSettings')
         self.assertEqual(by_name['BingieStartupSettings'].findtext('item/onclick'), 'ActivateWindow(Settings)')
+
+    def test_generated_templates_are_checked_against_source_and_runtime_logs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            skin = Path(folder) / '1080i'
+            skin.mkdir()
+            (skin / 'Home.xml').write_text('<includes><include>skinshortcuts-template-moviehub</include>'
+                                           '<include>skinshortcuts-template-typo</include></includes>')
+            config = skin.parent / 'shortcuts'
+            config.mkdir()
+            (config / 'templates.xml').write_text('<templates><template include="moviehub"/></templates>')
+            self.assertEqual(check_skin.unresolved(skin), {'skinshortcuts-template-typo'})
+        known = kodi_render.read_baseline(ROOT / 'tests/render-known-log-errors.txt')
+        self.assertFalse(any('invalid include: skinshortcuts-' in message for message in known))
 
     def test_dialog_uses_v3_controls_and_properties(self):
         dialog = ET.parse(SKIN / 'script-skinshortcuts.xml')

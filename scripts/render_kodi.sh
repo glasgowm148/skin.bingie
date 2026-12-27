@@ -109,3 +109,11 @@ test_session() {
 }
 test_session phase2 exercise
 test_session phase3 restart
+
+# Kodi has stopped. Save the test edit and replace it with a damaged file in this
+# disposable profile. A normal launch must back it up and restore the default rows.
+MENU="$PROFILE_DIR/userdata/addon_data/script.skinshortcuts/skin.bingie.userdata.json"
+[[ -s "$MENU" && ! -e "$MENU.bak" && ! -e "$MENU.test-original" ]]
+mv "$MENU" "$MENU.test-original"
+printf '{broken' > "$MENU"
+test_session phase4 recovery

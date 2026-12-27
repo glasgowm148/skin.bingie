@@ -15,7 +15,7 @@ Version 3 saves changes in `special://profile/addon_data/script.skinshortcuts/sk
 
 ## What the automated checks cover
 
-The [validation workflow](../.github/workflows/validate.yml) builds the skin twice and checks menu generation, custom edits, reset and recovery with the official v3 script. The [Kodi test](../scripts/verify_kodi.py) runs the same ZIP offered for download on Linux with a disposable profile, verified add-ons and loopback networking. It scans synthetic media, navigates the skin, edits widgets, checks both fullscreen playback preferences and restarts Kodi. Its screenshots and filtered logs are in the render artifact.
+The [validation workflow](../.github/workflows/validate.yml) builds the skin twice and checks menu generation, custom edits, reset and recovery with the official v3 script. The [Kodi test](../scripts/verify_kodi.py) runs the same ZIP offered for download on Linux with a disposable profile, verified add-ons and loopback networking. It scans synthetic media, navigates the sidebar with remote actions, edits widgets and checks both fullscreen playback preferences. One restart checks the saved edit. A second checks whether v3 backs up damaged JSON and restores the default Movies rows. Screenshots and filtered logs are in the render artifact.
 
 With **Bingie Widgets 1.0.1**, a missing audio or subtitle stream can empty a row. The affected default rows use Kodi's library instead. Top Rated and Watch It Again replace the genre and similar-title suggestions on Home. In mixed libraries, Spotlight on Home and Play Something prefer movies. Custom sources keep their own behavior.
 

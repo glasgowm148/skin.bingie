@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def unresolved(folder):
     definitions, references = set(), set()
+    # The v3 script emits these includes at runtime. Recognise only declared templates,
+    # so a typo fails the source check and an absent generated include still fails in Kodi.
+    templates = folder.parent / 'shortcuts/templates.xml'
+    if templates.is_file():
+        for template in ET.parse(templates).findall('template[@include]'):
+            definitions.add('skinshortcuts-template-' + template.get('include'))
     for path in folder.glob('*.xml'):
         tree = ET.parse(path)
         for node in tree.iter('include'):

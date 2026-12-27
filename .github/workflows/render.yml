@@ -83,16 +83,17 @@ jobs:
         if: always() && steps.kodi.outputs.available == 'true' && steps.build.outcome == 'success'
         shell: bash
         run: |
-          for log in "$OUT"/phase{1,2,3}-kodi.log; do
+          for log in "$OUT"/phase{1,2,3,4}-kodi.log; do
             if [[ -f "$log" ]]; then
               grep -E 'Starting Kodi|skinshortcuts:|[Ee]rror |[Ee]xception|invalid include|Traceback|\.py", line |AttributeError|skin timer|[Pp]layback (started|ended)' "$log" \
                 | grep -Eiv '://|[?&=]|password|token|apikey|access_key|authorization' > "$log.txt" || true
             fi
           done
           python3 scripts/kodi_render.py check-log --log "$OUT/phase2-kodi.log"
-          if [[ -f "$OUT/phase3-kodi.log" ]]; then
-            python3 scripts/kodi_render.py check-log --log "$OUT/phase3-kodi.log"
-          fi
+          # A missing generated menu is expected only on first launch.
+          for log in "$OUT"/phase{3,4}-kodi.log; do
+            python3 scripts/kodi_render.py check-log --log "$log" --baseline /dev/null
+          done
 
       - name: Save the tested beta and its checksum
         if: success() && inputs.publish_beta && steps.render.outcome == 'success'

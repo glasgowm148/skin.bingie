@@ -3,16 +3,7 @@
     "Header_Align_Left",
     "Header_Time_Left",
     "More_Details_Awards",
-    "WidgetTagOverlayDefault",
-    "skinshortcuts-template-customhub",
-    "skinshortcuts-template-moviehub",
-    "skinshortcuts-template-musichub",
-    "skinshortcuts-template-mylisthub",
-    "skinshortcuts-template-newhub",
-    "skinshortcuts-template-search",
-    "skinshortcuts-template-somethinghub",
-    "skinshortcuts-template-tmdbsearch",
-    "skinshortcuts-template-tvshowhub"
+    "WidgetTagOverlayDefault"
   ],
   "textures": [
     "calibrate/debuggrid1080.png",

@@ -8,7 +8,8 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from check_piers import FILE, MAIN_MENU, check_defaults, check_reordered, require
+from check_piers import (FILE, MAIN_MENU, MOVIE_DEFAULTS, check_defaults, check_reordered,
+                         includes, movie_order, require)
 from kodi_render import JsonRpc, eventserver_builtin, wait_until
 
 # A single shared test title prefix lets us check actual search results.
@@ -135,7 +136,8 @@ class Session:
     def home(self):
         self.window(10000)
         self.wait('seven generated main menu entries', lambda: self.label('Container(900).NumItems') == '7')
-        self.wait('Recently Added contains a scanned movie', lambda: self.label('Container(23004).ListItem.Label') in TITLES, 45)
+        self.wait('Recently Added contains a scanned title',
+                  lambda: self.label('Container(23004).ListItem.Label') in [*TITLES, 'Strait'], 45)
         self.wait('startup overlay cleared', lambda: not self.visible('Window.IsVisible(1103)')
                   and not self.visible('Player.HasMedia'))
 
@@ -280,10 +282,23 @@ class Session:
         self.wait('TV hub recently added series', lambda: self.label('Container(6052).ListItem.Label') == 'Strait')
         self.shot('11-shows')
 
+    def recovery(self):
+        backup = self.media.parent / 'addon_data/script.skinshortcuts/skin.bingie.userdata.json.bak'
+        self.wait('v3 preserved damaged menu in .bak', lambda: backup.read_bytes() == b'{broken', 60)
+        self.wait('default Movies row order regenerated',
+                  lambda: movie_order(includes(self.generated)) == MOVIE_DEFAULTS)
+        check_defaults(self.generated)
+        self.home()
+        eventserver_builtin('ActivateWindow(1111,return)')
+        self.window(11111)
+        self.wait('Recently Added back in the second Movies row',
+                  lambda: self.label('Container(6042).ListItem.Label') in TITLES)
+        self.shot('12-recovered-movies')
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=['prepare', 'exercise', 'restart'])
+    parser.add_argument('phase', choices=['prepare', 'exercise', 'restart', 'recovery'])
     parser.add_argument('data', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
@@ -299,11 +314,13 @@ def main():
             session.browse()
             session.playback()
             session.home_editor()
-        else:
+        elif args.phase == 'restart':
             session.home()
             check_reordered(session.generated)
             session.shot('06-restart')
             session.mixed_library()
+        else:
+            session.recovery()
     except Exception:
         session.shot('failed-' + args.phase)
         raise
