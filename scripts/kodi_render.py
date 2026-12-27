@@ -12,6 +12,7 @@ Only the standard library is used so the module runs on any runner Python and in
 import argparse
 import codecs
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -33,6 +34,12 @@ BRANCHES = ('piers', 'omega', 'nexus', 'matrix')
 # ABI/core add-ons ship with Kodi itself.
 CORE_PREFIXES = ('xbmc.', 'kodi.')
 HOME_WINDOW = 10000
+PIERS_PACKAGES = ROOT / 'tests' / 'piers-packages.json'
+PACKAGE_ROOTS = {
+    'piers': MIRROR + '/piers',
+    'bingie': 'https://raw.githubusercontent.com/matke-84/repository.bingie/'
+              '17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega',
+}
 
 
 # ---------------------------------------------------------------- dependencies
@@ -174,6 +181,46 @@ def install_dependencies(addon_xml, dest, index, fetch=None, mirror=MIRROR):
     return installed
 
 
+def fetch_package(url):
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=90) as response:
+                return response.read(80 * 1024 * 1024)
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def install_locked(addon_xml, dest, fetch=fetch_package):
+    """Check actual package manifests and return dependencies in enable order. Kodi ships PIL."""
+    packages = json.loads(PIERS_PACKAGES.read_text())
+    installed = {}
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+
+    def visit(manifest):
+        for key, minimum, optional in requirements(manifest):
+            if optional or key.startswith(CORE_PREFIXES) or key == 'script.module.pil':
+                continue
+            if key not in packages or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', key):
+                raise ValueError(f'Missing or invalid package pin for {key}')
+            source, version, digest = packages[key]
+            if version_key(version) < version_key(minimum):
+                raise ValueError(f'{key} {version} cannot satisfy {minimum}')
+            if key in installed:
+                continue
+            data = fetch(f'{PACKAGE_ROOTS[source]}/{key}/{key}-{version}.zip')
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f'{key} checksum mismatch')
+            extract_addon(data, dest, key, version)
+            del data
+            visit(dest / key / 'addon.xml')
+            installed[key] = (version, source)
+    visit(addon_xml)
+    return installed
+
+
 # ---------------------------------------------------------------- profile
 
 GUI_SETTINGS = {
@@ -217,12 +264,12 @@ def write_settings(path, values, skin=None):
     ET.ElementTree(root).write(str(path), encoding='utf-8', xml_declaration=True)
 
 
-def write_profile(data_dir, skin_id='skin.bingie'):
+def write_profile(data_dir, skin_id='skin.bingie', first_run=False):
     """Write userdata files for a fresh Kodi data directory (special://home)."""
     userdata = Path(data_dir) / 'userdata'
     write_settings(userdata / 'guisettings.xml', GUI_SETTINGS)
     root = ET.Element('settings', version='1')
-    for key, (kind, value) in SKIN_SETTINGS.items():
+    for key, (kind, value) in (() if first_run else SKIN_SETTINGS.items()):
         ET.SubElement(root, 'setting', id=key, type=kind).text = value
     target = userdata / 'addon_data' / skin_id / 'settings.xml'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -448,7 +495,9 @@ def main(argv=None):
     deps.add_argument('--manifest', help='write {id: [version, source]} JSON here')
     deps.add_argument('--require-shortcuts', action='store_true', help='fail unless real Skin Shortcuts v3 is installed')
     deps.add_argument('--offline', action='store_true', help='stub everything without contacting the mirror')
+    deps.add_argument('--locked', action='store_true', help='require every pinned Piers and Bingie package')
     profile = commands.add_parser('profile', help='write a fresh Kodi profile')
+    profile.add_argument('--first-run', action='store_true', help='exercise the Bingie wizard')
     profile.add_argument('--data', required=True, help='Kodi data directory (special://home)')
     set_skin = commands.add_parser('set-skin', help='select a skin in guisettings.xml (Kodi must be stopped)')
     set_skin.add_argument('--data', required=True)
@@ -466,20 +515,25 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.command == 'deps':
-        index = {} if args.offline else load_repository()
-        installed = install_dependencies(args.addon_xml, args.dest, index)
+        if args.locked:
+            if args.offline:
+                parser.error('--locked cannot use offline stubs')
+            installed = install_locked(args.addon_xml, args.dest)
+        else:
+            index = {} if args.offline else load_repository()
+            installed = install_dependencies(args.addon_xml, args.dest, index)
         for addon_id, (version, source) in sorted(installed.items()):
             print('%-40s %-16s %s' % (addon_id, version, source))
         if args.manifest:
-            Path(args.manifest).write_text(json.dumps(installed, indent=2, sort_keys=True) + '\n')
+            Path(args.manifest).write_text(json.dumps(installed, indent=2) + '\n')
         if args.require_shortcuts:
             version, source = installed.get('script.skinshortcuts', ('', 'missing'))
-            if source != 'official' or not version.startswith('3.'):
+            if source not in ('official', 'piers') or not version.startswith('3.'):
                 print('::error::Piers render requires the official Skin Shortcuts v3 add-on')
                 return 1
         return 0
     if args.command == 'profile':
-        write_profile(args.data)
+        write_profile(args.data, first_run=args.first_run)
         return 0
     if args.command == 'set-skin':
         write_settings(Path(args.data) / 'userdata' / 'guisettings.xml', {}, skin=args.skin)

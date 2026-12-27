@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import re
@@ -39,6 +40,23 @@ class TempDir(unittest.TestCase):
 
 
 class DependencyTests(TempDir):
+    def test_locked_packages_fail_closed_and_use_downloaded_manifest(self):
+        skin = repo_addon('skin.x', '1', [('script.a', '1.0.0', False)])
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, 'w') as z:
+            z.writestr('script.a/addon.xml', ET.tostring(repo_addon('script.a', '1.0.0', [
+                ('script.nested', '1.0.0', False), ('script.module.pil', '1', False)])))
+        data = {'script.a': archive.getvalue(), 'script.nested': addon_zip('script.nested')}
+        lock = self.tmp / 'packages.json'
+        lock.write_text(json.dumps({key: ['piers', '1.0.0', hashlib.sha256(blob).hexdigest()]
+                                    for key, blob in data.items()}))
+        with mock.patch.object(kr, 'PIERS_PACKAGES', lock):
+            with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+                kr.install_locked(skin, self.tmp, lambda url: b'broken')
+            self.assertFalse((self.tmp / 'script.a').exists())
+            result = kr.install_locked(skin, self.tmp, lambda url: data[url.split('/')[-2]])
+            self.assertEqual(list(result), ['script.nested', 'script.a'])
+
     def test_missing_or_mismatched_manifest_falls_back_without_partial_files(self):
         skin = repo_addon('skin.x', '1', [('script.a', '1', False)])
         index = {'script.a': [('1', 'omega', repo_addon('script.a', '1'))]}
@@ -116,6 +134,11 @@ class DependencyTests(TempDir):
 
 
 class ProfileTests(TempDir):
+    def test_wizard_is_not_skipped_in_acceptance_profile(self):
+        kr.write_profile(self.tmp, first_run=True)
+        skin = ET.parse(self.tmp / 'userdata/addon_data/skin.bingie/settings.xml')
+        self.assertFalse(skin.findall('setting'))
+
     def test_profile_skips_first_run_and_selects_skin_later(self):
         kr.write_profile(self.tmp)
         gui = self.tmp / 'userdata/guisettings.xml'

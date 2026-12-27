@@ -12,6 +12,8 @@ on:
       - 'scripts/check_piers.py'
       - 'scripts/kodi_render.py'
       - 'scripts/render_kodi.sh'
+      - 'scripts/verify_kodi.py'
+      - 'tests/piers-packages.json'
       - '.github/workflows/render.yml'
 permissions:
   contents: read
@@ -37,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
-            flatpak xvfb x11-utils x11-apps imagemagick libgl1-mesa-dri dbus
+            flatpak xvfb x11-utils imagemagick libgl1-mesa-dri dbus ffmpeg
           # Bubblewrap needs unprivileged user namespaces on the disposable Ubuntu runner.
           sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -64,18 +66,38 @@ jobs:
           zip=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from build_skin import build; print(build(sys.argv[1]))' "$RUNNER_TEMP/dist")
           echo "zip=$zip" >> "$GITHUB_OUTPUT"
 
-      - name: Run Kodi and take screenshots
+      - name: Verify and stage pinned Piers and Bingie packages
+        run: |
+          mkdir -p "$OUT"
+          python3 scripts/kodi_render.py deps --locked --require-shortcuts \
+            --dest "$RUNNER_TEMP/packages" --manifest "$OUT/dependencies.json"
+
+      - name: Run Kodi with local media and loopback networking only
         if: steps.kodi.outputs.available == 'true'
         id: render
         shell: bash
         env:
           ZIP: ${{ steps.build.outputs.zip }}
-        run: scripts/render_kodi.sh "$ZIP"
+        run: |
+          # No provider requests. Only the namespace setup runs as root.
+          sudo unshare --net -- bash -ec '
+            ip link set lo up
+            exec sudo -Hu "$1" -- env OUT="$2" KODI_BRANCH="$3" DISPLAY=:99 \
+              scripts/render_kodi.sh "$4" "$5"
+          ' -- "$(id -un)" "$OUT" "$KODI_BRANCH" "$ZIP" "$RUNNER_TEMP/packages"
 
       - name: Check kodi.log for skin errors
         if: always() && steps.kodi.outputs.available == 'true' && steps.build.outcome == 'success'
         shell: bash
-        run: python3 scripts/kodi_render.py check-log --log "$OUT/phase2-kodi.log"
+        run: |
+          for log in "$OUT"/phase{1,2,3}-kodi.log; do
+            if [[ -f "$log" ]]; then
+              grep -E 'Starting Kodi|skinshortcuts:|[Ee]rror |[Ee]xception|invalid include|Traceback' "$log" \
+                | grep -Eiv '://|[?&=]|password|token|apikey|access_key|authorization' > "$log.txt" || true
+            fi
+          done
+          python3 scripts/kodi_render.py check-log --log "$OUT/phase2-kodi.log"
+          python3 scripts/kodi_render.py check-log --log "$OUT/phase3-kodi.log"
 
       - name: Summarise
         if: always() && steps.kodi.outputs.available == 'true'
@@ -88,7 +110,7 @@ jobs:
             echo
             echo "- Bingie/Home: $RENDER"
             if [ -f "$OUT/dependencies.json" ]; then
-              echo "- Dependencies (official repository or stub):"
+              echo "- Verified add-on packages:"
               python3 -c 'import json, sys; [print("  - `%s` %s (%s)" % (k, *v)) for k, v in sorted(json.load(open(sys.argv[1])).items())]' "$OUT/dependencies.json"
             fi
             echo "- Screenshots: $(cd "$OUT" 2>/dev/null && ls *.png 2>/dev/null | tr '\n' ' ')"
@@ -98,6 +120,9 @@ jobs:
         if: always() && steps.kodi.outputs.available == 'true'
         with:
           name: render-${{ github.run_number }}
-          path: render-output/
+          path: |
+            render-output/*.png
+            render-output/dependencies.json
+            render-output/*.log.txt
           if-no-files-found: warn
           retention-days: 14
