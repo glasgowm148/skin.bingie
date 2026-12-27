@@ -441,6 +441,12 @@ def skin_errors(log_text):
         # as special://skin/<path>.
         message = re.sub(r'\S*/addons/skin\.bingie/', 'special://skin/', message)
         skin = SKIN_ERROR.search(message) and SKIN_CONTEXT.search(message) or CONDITION_ERROR.search(message)
+        # A third-party widget can catch a Python exception and return an empty directory.
+        # Report the component, without copying media paths or provider URLs into CI output.
+        if 'script.bingie.widgets --> Exception in ' in message:
+            skin, message = True, 'Bingie Widgets failed to build a directory'
+        elif 'PythonToCppException' in message or 'Error in management dialog:' in message:
+            skin, message = True, 'Kodi add-on raised a Python exception'
         if skin and message not in found:
             found.append(message)
     return found

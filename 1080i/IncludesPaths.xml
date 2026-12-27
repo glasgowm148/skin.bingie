@@ -457,7 +457,25 @@
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=discover&amp;sort_by=popularity.desc&amp;tmdb_id=None&amp;tmdb_type=tv&amp;with_genres=9648&amp;with_id=True&amp;with_separator=AND&amp;without_genres=16&amp;vote_count.gte=50&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]$VAR[Path_Param_Limit]</value>
     </variable>
 
+    <!-- Bingie Widgets 1.0.1 drops videos with missing audio or subtitle tracks on Piers.
+         Use Kodi's library for these defaults. Other versions and custom paths stay unchanged. -->
+    <expression name="BingieNativeRows">String.IsEqual(System.AddonVersion(script.bingie.widgets),1.0.1) + [Library.HasContent(Movies) | Library.HasContent(TVShows)]</expression>
+
+    <variable name="BingieRecentlyAdded">
+        <value condition="Library.HasContent(Movies) + Library.HasContent(TVShows)">multipath://special%3A%2F%2Fskin%2Fextras%2Fwidgetplaylists%2Frecentlyaddedmovies.xsp/special%3A%2F%2Fskin%2Fextras%2Fwidgetplaylists%2Frecentlyaddedtvshows.xsp/</value>
+        <value condition="Library.HasContent(Movies)">special://skin/extras/widgetplaylists/recentlyaddedmovies.xsp</value>
+        <value>special://skin/extras/widgetplaylists/recentlyaddedtvshows.xsp</value>
+    </variable>
+
+    <variable name="BingieInProgress">
+        <value condition="Library.HasContent(Movies) + Library.HasContent(TVShows)">multipath://special%3A%2F%2Fskin%2Fextras%2Fwidgetplaylists%2Finprogressmovies.xsp/special%3A%2F%2Fskin%2Fextras%2Fwidgetplaylists%2Finprogresstvshows.xsp/</value>
+        <value condition="Library.HasContent(Movies)">special://skin/extras/widgetplaylists/inprogressmovies.xsp</value>
+        <value>special://skin/extras/widgetplaylists/inprogresstvshows.xsp</value>
+    </variable>
+
     <variable name="DefSpotlightWidgetContent">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">special://skin/extras/widgetplaylists/randommovies.xsp</value>
+        <value condition="$EXP[BingieNativeRows]">special://skin/extras/widgetplaylists/randomtvshows.xsp</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=random&amp;mediatype=media&amp;limit=5</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=random_popular&amp;tmdb_type=both&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
@@ -473,11 +491,13 @@
     </variable>
 
     <variable name="DefSpotlightNewHubContent">
+        <value condition="$EXP[BingieNativeRows]">$VAR[BingieRecentlyAdded]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=newrelease&amp;mediatype=media&amp;limit=5</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=random_trending&amp;tmdb_type=both&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidgetContent">
+        <value condition="$EXP[BingieNativeRows]">$VAR[BingieInProgress]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=inprogressnextepisode&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_trending&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
@@ -488,6 +508,7 @@
     </variable>
 
     <variable name="DefWidget1Content">
+        <value condition="$EXP[BingieNativeRows]">$VAR[BingieRecentlyAdded]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=recent&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_trending&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
@@ -508,11 +529,15 @@
     </variable>
 
     <variable name="DefWidget3Content">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">special://skin/extras/widgetplaylists/topratedmovies.xsp</value>
+        <value condition="$EXP[BingieNativeRows]">special://skin/extras/widgetplaylists/topratedtvshows.xsp</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=forgenre&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_popular&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidget3Name">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">$LOCALIZE[31339]</value>
+        <value condition="$EXP[BingieNativeRows]">$LOCALIZE[31340]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[515]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31319]</value>
     </variable>
@@ -528,11 +553,15 @@
     </variable>
 
     <variable name="DefWidget5Content">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">special://skin/extras/widgetplaylists/watchitagainmovies.xsp</value>
+        <value condition="$EXP[BingieNativeRows]">special://skin/extras/widgetplaylists/watchitagaintvshows.xsp</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=similar&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=IMDB:+Top+Rated+TV+Shows&amp;list_slug=imdb-top-rated-tv-shows&amp;user_slug=justin&amp;plugin_category=IMDB:+Top+Rated+TV+Shows&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidget5Name">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">$LOCALIZE[31300]</value>
+        <value condition="$EXP[BingieNativeRows]">$LOCALIZE[31556]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$ADDON[script.bingie.widgets 32011]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31443]</value>
     </variable>
@@ -568,6 +597,7 @@
     </variable>
 
     <variable name="DefTVShowHubContent">
+        <value condition="$EXP[BingieNativeRows]">special://skin/extras/widgetplaylists/inprogresstvshows.xsp</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=inprogress&amp;mediatype=episodes&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_trending&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
@@ -598,6 +628,7 @@
     </variable>
 
     <variable name="DefNewHubContent">
+        <value condition="$EXP[BingieNativeRows]">$VAR[BingieRecentlyAdded]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=recent&amp;mediatype=media&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=Latest+Releases&amp;list_slug=latest-releases&amp;user_slug=giladg&amp;plugin_category=Latest+Releases&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
@@ -608,11 +639,15 @@
     </variable>
 
     <variable name="DefNewHub1Content">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">special://skin/extras/widgetplaylists/topratedmovies.xsp</value>
+        <value condition="$EXP[BingieNativeRows]">special://skin/extras/widgetplaylists/topratedtvshows.xsp</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=popular&amp;mediatype=media&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=Latest+TV+Shows&amp;list_slug=latest-tv-shows&amp;user_slug=garycrawfordgc&amp;plugin_category=Latest+TV+Shows&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefNewHub1Name">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">$LOCALIZE[31339]</value>
+        <value condition="$EXP[BingieNativeRows]">$LOCALIZE[31340]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[31563]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31196]</value>
     </variable>
@@ -638,6 +673,8 @@
     </variable>
 
     <variable name="DefSomethingHubContent">
+        <value condition="$EXP[BingieNativeRows] + Library.HasContent(Movies)">special://skin/extras/widgetplaylists/randommovies.xsp</value>
+        <value condition="$EXP[BingieNativeRows]">special://skin/extras/widgetplaylists/randomtvshows.xsp</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=random&amp;mediatype=media&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=random_popular&amp;tmdb_type=both&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>

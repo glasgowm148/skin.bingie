@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.4 beta for Kodi 22 Piers
+
+- Use Kodi conditions directly in the Home timer. Keep the menu build deferred while playing or switching profiles.
+- Use native library rows with Bingie Widgets 1.0.1. Missing audio and subtitle streams could leave the default rows empty. Top rated and Watch it again replace the genre and similar suggestions on this version.
+
 ## 2.1.0.3 beta for Kodi 22 Piers
 
 - Keep the intro off the setup screens. Run the menu check once Home becomes idle, even if playback was active on entry. Leaving settings no longer starts a second rebuild.

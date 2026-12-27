@@ -181,7 +181,9 @@ class SkinTests(unittest.TestCase):
         self.assertEqual(timer.findtext('stop'), '!Window.IsActive(Home)')
         terms = top_level_and_terms(timer.findtext('start'))
         self.assertIn('Window.IsActive(Home)', terms)
-        self.assertIn('!$EXP[IsFirstRun]', terms)
+        self.assertIn('Skin.HasSetting(BingieFirstStartupDone)', terms)
+        self.assertIn('Skin.HasSetting(BingieSecondStartupDone)', terms)
+        self.assertNotIn('$EXP[', timer.findtext('start'))
         self.assertIn('!Player.HasMedia', terms)
         self.assertIn('!System.HasAlarm(KodiNavigationSwitch)', terms)
 

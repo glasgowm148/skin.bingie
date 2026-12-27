@@ -179,6 +179,19 @@ class Session:
         self.wait('player idle', lambda: not self.visible('Player.HasMedia'))
         self.home()
 
+    def home_editor(self):
+        eventserver_builtin('RunScript(script.skinshortcuts,type=manage,menu=mainmenu)')
+        self.wait('main menu editor', lambda: self.visible('Window.IsVisible(script-skinshortcuts.xml)'))
+        eventserver_builtin('SetFocus(211,1,absolute)')
+        self.shot('07-main-menu')
+        self.click(406)
+        self.wait('nested Home widget editor', lambda: self.label(MODE) == 'customwidget')
+        self.shot('08-home-widgets')
+        self.action('back')
+        self.wait('parent editor', lambda: self.label(MODE) == '')
+        self.action('back')
+        self.wait('closed menu', lambda: not self.visible('Window.IsVisible(script-skinshortcuts.xml)'))
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -197,6 +210,7 @@ def main():
             session.editor()
             session.browse()
             session.playback()
+            session.home_editor()
         else:
             session.home()
             check_reordered(session.generated)
