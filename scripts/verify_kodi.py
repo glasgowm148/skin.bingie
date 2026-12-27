@@ -59,6 +59,14 @@ class Session:
 
     def wait(self, description, predicate, timeout=25):
         if not wait_until(predicate, timeout, interval=0.5):
+            labels = ['Container(900).NumItems', 'Container(23004).NumItems', 'Container(23004).ListItem.Label',
+                      'Container(6041).NumItems', 'Container(5041).NumItems', 'VideoPlayer.Title',
+                      'Window(Home).Property(StartupMask)', 'Skin.String(widgetstyle)', MODE]
+            print(self.rpc('XBMC.GetInfoLabels', {'labels': labels}))
+            checks = ['Player.HasMedia', 'Window.IsVisible(1103)', 'Library.HasContent(Movies)',
+                      'Skin.TimerIsRunning(BingieHomeMenus)', 'Skin.HasSetting(BingieFirstStartupDone)',
+                      'Skin.HasSetting(BingieSecondStartupDone)']
+            print(self.rpc('XBMC.GetInfoBooleans', {'booleans': checks}))
             raise RuntimeError(f'Timed out waiting for {description}: {self.current()}')
         print('OK', description, flush=True)
 
@@ -155,6 +163,22 @@ class Session:
         self.rpc('GUI.ActivateWindow', {'window': 'home'})
         self.home()
 
+    def playback(self):
+        movie = self.rpc('VideoLibrary.GetMovies')['movies'][0]
+        self.rpc('Player.Open', {'item': {'movieid': movie['movieid']}})
+        self.wait('local video started', lambda: self.visible('Player.HasVideo'))
+        player, = self.rpc('Player.GetActivePlayers')
+        self.rpc('Player.PlayPause', {'playerid': player['playerid'], 'play': False})
+        self.wait('clip paused', lambda: self.visible('Player.Paused'))
+        for window, number in [('home', 10000), ('skinsettings', 10035), ('home', 10000)]:
+            self.rpc('GUI.ActivateWindow', {'window': window})
+            self.window(number)
+            time.sleep(1)
+            require(self.visible('Player.Paused'), f'{window} interrupted playback')
+        self.rpc('Player.Stop', {'playerid': player['playerid']})
+        self.wait('player idle', lambda: not self.visible('Player.HasMedia'))
+        self.home()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -172,6 +196,7 @@ def main():
             session.first_run()
             session.editor()
             session.browse()
+            session.playback()
         else:
             session.home()
             check_reordered(session.generated)

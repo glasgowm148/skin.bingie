@@ -35,7 +35,7 @@ class PiersTests(unittest.TestCase):
         text = '\n'.join(p.read_text() for p in SKIN.glob('*.xml'))
         calls = re.findall(r'RunScript\(script\.skinshortcuts,([^)]*)\)', text)
         self.assertNotRegex(text, r'Window\.Property\(groupname\)|skinshortcutsproperty|Property\(TranslatedPath\)')
-        self.assertEqual(calls.count('type=buildxml'), 2)
+        self.assertEqual(calls.count('type=buildxml'), 1)
         self.assertEqual(calls.count('type=resetmenus'), 1)
         menus, strings = [], []
         for call in calls:

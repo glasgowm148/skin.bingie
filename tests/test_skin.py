@@ -176,12 +176,22 @@ class SkinTests(unittest.TestCase):
 
     def test_home_menu_rebuild_waits_for_idle_player(self):
         # Skin Shortcuts may rebuild and reload the skin; Home must not start that over playback.
-        builds = [n for n in ET.parse(ROOT / '1080i/Home.xml').getroot().findall('onload')
-                  if 'script.skinshortcuts,type=buildxml' in (n.text or '')]
-        self.assertEqual(len(builds), 1)
-        terms = top_level_and_terms(builds[0].get('condition') or '')
+        timer = ET.parse(ROOT / '1080i/Timers.xml').find("timer[name='BingieHomeMenus']")
+        self.assertEqual(timer.findtext('onstart'), 'RunScript(script.skinshortcuts,type=buildxml)')
+        self.assertEqual(timer.findtext('stop'), '!Window.IsActive(Home)')
+        terms = top_level_and_terms(timer.findtext('start'))
+        self.assertIn('Window.IsActive(Home)', terms)
+        self.assertIn('!$EXP[IsFirstRun]', terms)
         self.assertIn('!Player.HasMedia', terms)
         self.assertIn('!System.HasAlarm(KodiNavigationSwitch)', terms)
+
+    def test_wizard_and_user_playback_are_not_covered_by_an_intro(self):
+        startup = ET.parse(ROOT / '1080i/Startup.xml')
+        mask, = [n for n in startup.findall('onload') if 'SetProperty(StartupMask' in n.text]
+        terms = top_level_and_terms(mask.get('condition'))
+        self.assertIn('!$EXP[IsFirstRun]', terms)
+        self.assertIn('!Player.HasMedia', terms)
+        self.assertFalse(any('PlayerControl(Stop)' in n.text for n in startup.findall('onunload')))
 
     def test_automatic_stop_and_play_require_guards(self):
         stop, play = 'PlayerControl(Stop)', 'PlayMedia(x,1)'

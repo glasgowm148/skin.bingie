@@ -90,8 +90,6 @@ STOP_ALLOWED = {
     # Leaving the information dialog's trailer viewer stops the trailer, never library or live video.
     ('Includes.xml', 'onunfocus', '70011'): '$EXP[KM_UnrecognizedVideo]',
     ('Includes.xml', 'onback', '70011'): '$EXP[KM_UnrecognizedVideo]',
-    # Boot window: Kodi has already stopped playback before it loads a profile.
-    ('Startup.xml', 'onunload', None): 'Player.HasVideo',
 }
 
 

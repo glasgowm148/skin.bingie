@@ -13,8 +13,7 @@
     <onload condition="!Skin.HasSetting(EnableRatings)">Skin.SetBool(TMDbBingieHelper.DisableRatings)</onload>
     <onload condition="Skin.HasSetting(EnableRatings)">Skin.Reset(TMDbBingieHelper.DisableRatings)</onload>
 
-    <!-- Build Menu (deferred while anything plays; the next idle Home load rebuilds) -->
-    <onload condition="!System.HasAlarm(KodiNavigationSwitch) + !Player.HasMedia">RunScript(script.skinshortcuts,type=buildxml)</onload>
+    <!-- Timers.xml checks the menus once per Home visit, including after the intro finishes. -->
     <onload condition="String.IsEmpty(Window(Home).Property(widgetstyle))">SetProperty(widgetstyle,$INFO[Skin.String(widgetstyle)])</onload>
     <onload>Skin.TimerStart(spotlightanimation)</onload>
 

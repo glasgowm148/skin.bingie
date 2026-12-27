@@ -17,6 +17,7 @@ export DISPLAY=${DISPLAY:-:99}
 HELPER=(python3 "$ROOT/scripts/kodi_render.py")
 KODI_PID=
 XVFB_PID=
+RENDER_RUNTIME=
 
 cleanup() {
   if [ -n "$KODI_PID" ] && kill -0 "$KODI_PID" 2>/dev/null; then
@@ -25,6 +26,9 @@ cleanup() {
   if [ -n "$XVFB_PID" ]; then
     kill "$XVFB_PID" 2>/dev/null || true
     wait "$XVFB_PID" 2>/dev/null || true
+  fi
+  if [[ -n "$RENDER_RUNTIME" ]]; then
+    pulseaudio --kill || true
   fi
 }
 
@@ -74,6 +78,12 @@ else
 fi
 VERIFY=(python3 -u "$ROOT/scripts/verify_kodi.py")
 trap cleanup EXIT
+if [[ -n "${2:-}" ]]; then
+  # Keep the test sink and PulseAudio daemon separate from any user session.
+  RENDER_RUNTIME=$(mktemp -d)
+  export XDG_RUNTIME_DIR="$RENDER_RUNTIME"
+  pulseaudio --start --exit-idle-time=-1 --load="module-null-sink sink_name=render"
+fi
 start_xvfb
 python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$ZIP" "$KODI_DATA/addons"
 "${HELPER[@]}" profile --first-run --data "$KODI_DATA"

@@ -3,7 +3,6 @@
 <window>
     <defaultcontrol always="true">100</defaultcontrol>
     <include>DefaultSkinSettings</include>
-	<onunload>RunScript(script.skinshortcuts,type=buildxml)</onunload>
 	<onunload condition="!Skin.HasSetting(EnableRatings)">Skin.SetBool(TMDbBingieHelper.DisableRatings)</onunload>
     <onunload condition="Skin.HasSetting(EnableRatings)">Skin.Reset(TMDbBingieHelper.DisableRatings)</onunload>
     <controls>

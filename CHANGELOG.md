@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.3 beta for Kodi 22 Piers
+
+- Keep the intro off the setup screens. Run the menu check once Home becomes idle, even if playback was active on entry. Leaving settings no longer starts a second rebuild.
+- Exercise the full set of dependencies, setup wizard, local library, paused playback and restart in an isolated Kodi 22 test.
+
 ## 2.1.0.2 beta for Kodi 22 Piers
 
 - Keep Home and Settings available while the first menu builds. Show readable widget and search labels in the editor and correct the video OSD timeout label.
