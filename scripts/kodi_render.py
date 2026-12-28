@@ -433,6 +433,9 @@ def skin_errors(log_text):
         # as special://skin/<path>.
         message = re.sub(r'\S*/addons/skin\.bingie/', 'special://skin/', message)
         skin = SKIN_ERROR.search(message) and SKIN_CONTEXT.search(message) or CONDITION_ERROR.search(message)
+        # A hidden artwork list used to open the second argument of ActivateWindow as a directory.
+        if message == 'GetDirectory - Error getting return':
+            skin = True
         # A third-party widget can catch a Python exception and return an empty directory.
         # Report the component, without copying media paths or provider URLs into CI output.
         if 'script.bingie.widgets --> Exception in ' in message:

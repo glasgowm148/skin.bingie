@@ -4,7 +4,7 @@ An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, 
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
 
-**Version 2.1.0.7 beta** · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
+**Version 2.1.0.8 beta** · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
 
 Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, stay on [main](https://github.com/glasgowm148/skin.bingie/tree/main).
 
@@ -49,7 +49,7 @@ This fork uses the existing **`skin.bingie`** ID and replaces another Bingie ver
 
 1. Use a separate test installation if possible. Back up the current skin, skin settings and Skin Shortcuts data for every profile. Keep the previous skin ZIP and its compatible Skin Shortcuts version.
 2. Install Skin Shortcuts v3 from the official Kodi Piers repository. Configure the repositories supplying Bingie's other dependencies. [Matke's Bingie repository](https://github.com/matke-84/repository.bingie) is the upstream starting point. [addon.xml](addon.xml) lists required versions of Bingie Helper, Toolbox, Widgets, TMDb Bingie Helper, Skin Shortcuts, studio artwork and Autocompletion.
-3. Download the **bingie-piers** artifact from a green [Piers validation run](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) and extract the outer archive. Install the inner `skin.bingie-2.1.0.7.zip`. You can also build the ZIP from this branch using the commands below.
+3. Download the **bingie-piers** artifact from a green [Piers validation run](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) and extract the outer archive. Install the inner `skin.bingie-2.1.0.8.zip`. You can also build the ZIP from this branch using the commands below.
 4. In Kodi, allow installation from unknown sources if prompted, then use **Settings → Add-ons → Install from zip file**. Select Bingie Experience under **Settings → Interface → Skin**.
 5. Check Home, Movies, Shows, episode/season views, the guide and playback. Enable supported integrations under **Configure Skin → Experience options**. Settings are per profile; use Apply while playback is idle to reload the skin.
 
@@ -64,7 +64,7 @@ To roll back, switch to Estuary, restore the compatible skin and Skin Shortcuts 
 - This branch requires the Kodi 22 Piers skin API (xbmc.gui 5.18.0) to keep this build off Omega installations. The new menu integration requires Skin Shortcuts v3.
 - CI checks references, playback guards, stock fallbacks, reproducible ZIPs and menu generation with the official v3 add-on. The Kodi 22 render job runs the setup wizard, local media, widget edits and a restart in a disposable Linux profile. It verifies the real Piers and Bingie packages against [pinned checksums](tests/piers-packages.json) and blocks external network requests during playback.
 - The [CoreELEC checklist](docs/piers.md) covers the remote, menu editing, playback and real content. [Beta acceptance](docs/beta-acceptance.md) covers voice, integrations and rollback.
-- Previous NVIDIA Shield and Kodi 21 results on the Omega branch only cover the old v2 layout. A Piers build needs its own device testing.
+- On NVIDIA Shield TV with Kodi 22 RC1 and Skin Shortcuts 3.0.6, the 2.1.0.7 beta passed setup, Android D-pad navigation, live widget editing, restart, local playback and damaged-menu recovery in an isolated installation. We verified the category artwork fix separately on the same device. CoreELEC and live providers still need testing.
 - Family mode is enabled per profile. Choose suitable PVR groups for that profile. Missing configurations remain empty. This UI filter does not replace profile locks or backend access controls.
 
 Both tracked upstream `omega` branches were fully merged on 2026-10-12: Matke `9f1c6eb` and BigMoco `c960cbb`. [UPSTREAM_BASE](UPSTREAM_BASE) records revisions; [upstream maintenance](docs/upstream.md) describes future reviews.
@@ -83,7 +83,7 @@ To run the additional integration check with Python 3.12, use `python scripts/ch
 
 The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.1.0.7.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.1.0.8.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
 
 Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
 

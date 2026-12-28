@@ -346,6 +346,8 @@
     </variable>
 
     <variable name="ItemArtContentRandomizer">
+        <!-- Hidden lists still fetch content. A v3 menu path can be the navigation flag "return". -->
+        <value condition="!String.IsEqual(ListItem.Property(DBTYPE),category)" />
         <value condition="!String.IsEmpty(ListItem.Property(path2)) + Integer.IsGreater(Window(Home).Property(Random),30)">$INFO[ListItem.Property(path2)]</value>
         <value>$INFO[ListItem.Property(path)]</value>
     </variable>

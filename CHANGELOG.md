@@ -1,5 +1,9 @@
 # Changes
 
+## 2.1.0.8 beta for Kodi 22 Piers
+
+- Only look up category artwork for category items. Returning from Movies to Home could make the hidden artwork list open the navigation flag `return` as a directory.
+
 ## 2.1.0.7 beta for Kodi 22 Piers
 
 - Show headings above the matching rows in Movies, Shows, New & Popular, Music and custom hubs. Previously the first heading appeared below its posters.

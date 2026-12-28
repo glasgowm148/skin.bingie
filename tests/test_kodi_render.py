@@ -173,6 +173,11 @@ class LogTests(TempDir):
             'Skin has invalid include: Header_Align_Left', 'Skin has invalid include: Brand_New',
             'Error loading skin file Custom_9.xml at 0x?'])
 
+    def test_navigation_flag_is_not_a_directory(self):
+        error = 'GetDirectory - Error getting return'
+        log = '2026-10-11 10:00:01.800 T:124   error <general>: ' + error
+        self.assertEqual(kr.skin_errors(log + '\n' + error + '/other'), [error])
+
     def test_swallowed_widget_exceptions_do_not_pass_or_expose_paths(self):
         failed = "script.bingie.widgets --> Exception in helpers.kodidb ! --> 'list' object has no attribute 'items'"
         self.assertEqual(kr.skin_errors(failed + '\n' + failed + '\nPythonToCppException: private'),
