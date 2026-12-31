@@ -21,7 +21,11 @@ Use the repository for a fresh install or automatic updates. The skin ZIP alone 
 
 ## What we've added
 
-**[2.0.2.23 for Kodi 21](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.23)** adds multiple rows to [My List](docs/getting-started.md#my-list). With one widget you keep the original grid. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**. [Full changelog](CHANGELOG.md)
+**Version 2.0.2.24 beta** is an unpublished test build (`skin.bingie-2.0.2.24.zip`). The install links still point to the previous release.
+
+**[Sort the poster grid](docs/getting-started.md#sort-a-poster-grid)** — Open **View more** on a movie or TV row and press **Up** from the first row. Choose title, year, rating or the original ranking on Popular. Your Home rows stay in their usual order.
+
+[My List](docs/getting-started.md#my-list) keeps the grid for a single widget. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**. [Full changelog](CHANGELOG.md)
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.

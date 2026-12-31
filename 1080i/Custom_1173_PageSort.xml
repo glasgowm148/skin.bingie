@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="dialog" modality="modal" id="1173">
+    <defaultcontrol always="true">5263</defaultcontrol>
+    <onload condition="Window.IsActive(Videos)">SetFocus(5263,0,absolute)</onload>
+    <onload condition="Window.IsActive(1172)">SetFocus(5263,$INFO[Window(1172).Property(GridIndex)],absolute)</onload>
+    <controls>
+        <control type="group">
+            <left>1371</left>
+            <top>132</top>
+            <control type="image">
+                <width>420</width><height>408</height>
+                <texture border="10" colordiffuse="FA202020">diffuse/panel.png</texture>
+            </control>
+            <control type="list" id="5263">
+                <left>8</left><top>8</top>
+                <width>404</width><height>392</height>
+                <orientation>vertical</orientation>
+                <scrolltime>100</scrolltime>
+                <onup>5263</onup><ondown>5263</ondown>
+                <onleft>Dialog.Close(1173)</onleft>
+                <onright>Dialog.Close(1173)</onright>
+                <onclick>RunScript(special://skin/extras/grid_sort.py,sort,$INFO[Container(5263).CurrentItem])</onclick>
+                <onclick>Dialog.Close(1173,true)</onclick>
+                <itemlayout width="404" height="56">
+                    <control type="label">
+                        <left>16</left><width>372</width><height>56</height>
+                        <font>Reg28</font><label>$INFO[ListItem.Label]</label><textcolor>FFFFFFFF</textcolor>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="404" height="56">
+                    <control type="image">
+                        <width>404</width><height>56</height>
+                        <texture border="10" colordiffuse="FFFFFFFF">diffuse/panel.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>16</left><width>372</width><height>56</height>
+                        <font>Bold28</font><label>$INFO[ListItem.Label]</label><textcolor>FF151515</textcolor>
+                    </control>
+                </focusedlayout>
+                <content>
+                    <item><label>31588</label></item>
+                    <item><label>31589</label></item>
+                    <item><label>31590</label></item>
+                    <item><label>31591</label></item>
+                    <item><label>31592</label></item>
+                    <item><label>31593</label></item>
+                    <item><label>31594</label></item>
+                </content>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -2,6 +2,8 @@
 <!-- BINGIE -->
 <includes>
     <include name="View_526_Bingie_Main_Poster">
+        <param name="sorted" default="false" />
+        <definition>
         <control type="group">
             <include>FullscreenDimensions</include>
             <visible>Control.IsVisible(526)</visible>
@@ -20,22 +22,23 @@
                 <width>1660</width>
                 <!-- Content Header -->
                 <control type="label">
-                    <include condition="Skin.HasSetting(EnableRatings)">FooterON</include>
-					<include condition="!Skin.HasSetting(EnableRatings)">FooterOFF</include>
+                    <width>1010</width>
                     <height>40</height>
 					<posx>8</posx>
 					<top>-36</top>
                     <font>Bold31</font>
                     <align>left</align>
                     <textcolor>$INFO[Skin.String(BingieHeaderTextColor)]</textcolor>
-                    <label>$VAR[BingieMainContentHeader]</label>
+                    <label>$VAR[PosterGridHeading]</label>
                     <visible>Integer.IsGreater(Container(526).NumItems,0)</visible>
 					<visible>!Container.Content(episodes) + !Container.Content(seasons)</visible>
 					<visible>!Skin.HasSetting(View526_HideHeader)</visible>
                 </control>				
 				<include content="Bingie_Main_Poster_View">
                     <param name="containerType" value="panel" />
+                    <param name="sorted" value="$PARAM[sorted]" />
                 </include>
+                <include>PosterGridSort</include>
             </control>			
 			
             <!-- scrollbar -->
@@ -46,7 +49,7 @@
 					<texturesliderbarfocus colordiffuse="$INFO[Skin.String(ScrollbarFocusedColor)]" border="5">scrollbar/texturesliderbar_small.png</texturesliderbarfocus>
 					<textureslidernib colordiffuse="$INFO[Skin.String(ScrollbarUnfocusedColor)]">scrollbar/texturesliderbar_nib.png</textureslidernib>
 					<textureslidernibfocus colordiffuse="$INFO[Skin.String(ScrollbarFocusedColor)]">scrollbar/texturesliderbar_nib.png</textureslidernibfocus>
-                    <visible>Control.IsVisible(526) + Integer.IsGreater(Container.NumItems,0)</visible>
+                    <visible>Control.IsVisible(526) + Integer.IsGreater(Container(526).NumItems,0)</visible>
                     <width>10</width>
 					<height>466</height>
                     <right>0</right>
@@ -58,13 +61,15 @@
                 </control>
             </control>
         </control>
+        </definition>
     </include>
 
     <!-- Container -->
     <include name="Bingie_Main_Poster_View">
         <control type="$PARAM[containerType]" id="526">
+            <include condition="$PARAM[sorted]">SortedGridItems</include>
             <viewtype label="31027">Bingie Poster</viewtype>
-            <include content="View_Forced">
+            <include content="View_Forced" condition="!$PARAM[sorted]">
                 <param name="viewtype" value="$LOCALIZE[31027]" />
             </include>
             <top>6</top>
@@ -76,8 +81,11 @@
             <preloaditems>4</preloaditems>
             <pagecontrol>60</pagecontrol>
             <onright>60</onright>
-			<onleft>9000</onleft>
-            <onup>526</onup>
+			<onleft condition="!Window.IsActive(1172)">9000</onleft>
+            <onleft condition="Window.IsActive(1172)">ActivateWindow(1173)</onleft>
+            <onup condition="$EXP[GridPageSort]">ActivateWindow(1173)</onup>
+            <onup condition="$EXP[GridNativeSort]">5261</onup>
+            <onup condition="!$EXP[GridPageSort] + !$EXP[GridNativeSort]">526</onup>
             <ondown>526</ondown>
 			<onback>CancelAlarm(preview_delay,silent)</onback>
 			<onback condition="!Player.HasAudio + $EXP[KM_PreviewPlaying] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Skin.HasSetting(View526_DetailsAutoTrailer)">PlayerControl(Stop)</onback>
@@ -88,7 +96,7 @@
                     <height>340</height>
                     <include>PosterPanelBingieLayout</include>
 					<include>PosterTagOverlayBingieNoOverride</include>
-					<include>PosterTagOverlayBingie</include>
+					<include condition="!$PARAM[sorted] | Skin.String(Views_DisplayTags,enable)">PosterTagOverlayBingie</include>
                 </control>
             </itemlayout>
             <focusedlayout height="339" width="239">
@@ -97,13 +105,87 @@
                     <height>340</height>
                     <include>PosterPanelBingieLayoutFocus</include>
 					<include>PosterTagOverlayBingieNoOverride</include>
-					<include>PosterTagOverlayBingie</include>
+					<include condition="!$PARAM[sorted] | Skin.String(Views_DisplayTags,enable)">PosterTagOverlayBingie</include>
                     <include>LibraryAutoTrailerStopButton</include>
 						<include content="LibraryAutoTrailerStartButton" condition="Skin.HasSetting(View526_DetailsAutoTrailer)">
 							<param name="interval" value="$INFO[Skin.String(details_auto_trailer_interval)]" />
 						</include>
                 </control>
             </focusedlayout>
+        </control>
+    </include>
+    <include name="SortedGridItems">
+        <onclick condition="ListItem.IsFolder + String.IsEmpty(ListItem.DBType) + String.IsEmpty(ListItem.Title) + [String.Contains(ListItem.FolderPath,&amp;page=) | String.Contains(ListItem.FolderPath,?page=) | String.Contains(ListItem.FolderPath,&amp;new_page=) | String.Contains(ListItem.FolderPath,?new_page=)]">RunScript(special://skin/extras/grid_sort.py,next)</onclick>
+        <!-- Back also needs a focus target, otherwise Kodi closes the window before the script runs. -->
+        <onback condition="!String.IsEmpty(Window.Property(GridHistory))">5261</onback>
+        <onback condition="!String.IsEmpty(Window.Property(GridHistory))">RunScript(special://skin/extras/grid_sort.py,back)</onback>
+        <content target="videos" browse="never" sortby="$INFO[Window.Property(GridSort)]" sortorder="$INFO[Window.Property(GridOrder)]">$INFO[Window.Property(GridPath)]</content>
+    </include>
+    <variable name="PosterGridHeading">
+        <value condition="Window.IsActive(1172)">$INFO[Window(1172).Property(GridHeading)]</value>
+        <value>$VAR[BingieMainContentHeader]</value>
+    </variable>
+    <expression name="GridSortable">Window.IsActive(Videos) + Control.IsVisible(526) + Integer.IsGreater(Container(526).NumItems,1) + [Container.Content(movies) | Container.Content(tvshows)]</expression>
+    <expression name="GridPageSort">Window.IsActive(1172) | [$EXP[GridSortable] + !Control.IsEnabled(3) + String.StartsWith(Container.FolderPath,plugin://)]</expression>
+    <expression name="GridNativeSort">$EXP[GridSortable] + Control.IsEnabled(3)</expression>
+    <variable name="GridSortLabel">
+        <value condition="Window.IsActive(1172)">$LOCALIZE[31587] · $INFO[Window(1172).Property(GridLabel)]</value>
+        <value condition="$EXP[GridPageSort]">$LOCALIZE[31587] · $LOCALIZE[31588]</value>
+        <value>$INFO[Control.GetLabel(3)]</value>
+    </variable>
+    <variable name="GridSortArrowColor">
+        <value condition="Control.HasFocus(5261)">FF151515</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="GridSortDirection">
+        <value condition="Container.SortDirection(Ascending)">$LOCALIZE[584]</value>
+        <value>$LOCALIZE[585]</value>
+    </variable>
+    <include name="GridSortButton">
+        <height>50</height>
+        <top>-52</top>
+        <font>Bold25</font>
+        <texturefocus border="10" colordiffuse="FFFFFFFF">diffuse/panel.png</texturefocus>
+        <texturenofocus border="10" colordiffuse="EA292929">diffuse/panel.png</texturenofocus>
+        <textcolor>FFFFFFFF</textcolor>
+        <focusedcolor>FF151515</focusedcolor>
+        <ondown>526</ondown>
+        <onback>526</onback>
+    </include>
+    <include name="PosterGridSort">
+        <control type="group">
+            <visible>$EXP[GridPageSort] | $EXP[GridNativeSort]</visible>
+            <control type="group">
+                <left>1240</left>
+                <animation effect="slide" end="-196,0" time="0" condition="$EXP[GridNativeSort] + Control.IsEnabled(4)">Conditional</animation>
+                <control type="button" id="5261">
+                    <include>GridSortButton</include>
+                    <width>420</width>
+                    <align>left</align>
+                    <textoffsetx>22</textoffsetx>
+                    <label>$VAR[GridSortLabel]</label>
+                    <onleft condition="Window.IsActive(Videos)">9000</onleft>
+                    <onright condition="$EXP[GridNativeSort] + Control.IsEnabled(4)">5262</onright>
+                    <onclick condition="!$EXP[GridPageSort]">SendClick(3)</onclick>
+                    <onclick condition="$EXP[GridPageSort]">ActivateWindow(1173)</onclick>
+                </control>
+                <control type="image">
+                    <left>370</left><top>-39</top><width>27</width><height>24</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="$VAR[GridSortArrowColor]">home/home_arrow_up.png</texture>
+                </control>
+            </control>
+            <control type="button" id="5262">
+                <visible>$EXP[GridNativeSort] + Control.IsEnabled(4)</visible>
+                <include>GridSortButton</include>
+                <align>center</align>
+                <textoffsetx>0</textoffsetx>
+                <left>1474</left>
+                <width>186</width>
+                <label>$VAR[GridSortDirection]</label>
+                <onleft>5261</onleft>
+                <onclick>SendClick(4)</onclick>
+            </control>
         </control>
     </include>
 </includes>

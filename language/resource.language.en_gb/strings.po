@@ -2405,3 +2405,35 @@ msgstr ""
 msgctxt "#31586"
 msgid "Set up voice search"
 msgstr ""
+
+msgctxt "#31587"
+msgid "Sort page"
+msgstr ""
+
+msgctxt "#31588"
+msgid "Original order"
+msgstr ""
+
+msgctxt "#31589"
+msgid "Title A–Z"
+msgstr ""
+
+msgctxt "#31590"
+msgid "Title Z–A"
+msgstr ""
+
+msgctxt "#31591"
+msgid "Newest first"
+msgstr ""
+
+msgctxt "#31592"
+msgid "Oldest first"
+msgstr ""
+
+msgctxt "#31593"
+msgid "Highest rated"
+msgstr ""
+
+msgctxt "#31594"
+msgid "Lowest rated"
+msgstr ""
