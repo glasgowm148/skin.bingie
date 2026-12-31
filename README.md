@@ -12,14 +12,14 @@ https://glasgowm148.github.io/skin.bingie/
 
 | Kodi version | Choose in File Manager | Original GitHub ZIP |
 | --- | --- | --- |
-| 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.21 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.21/skin.bingie-2.0.2.21.zip) |
-| 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.9 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.9/skin.bingie-2.1.0.9.zip) |
+| 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.22 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.22/skin.bingie-2.0.2.22.zip) |
+| 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.10 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.10/skin.bingie-2.1.0.10.zip) |
 
 Use the repository for a fresh install or automatic updates. The skin ZIP alone requires the Bingie helpers to be installed or available from a repository. GitHub’s **Source code** ZIP is for developers. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
 
 ## What we've added
 
-**[2.0.2.21 for Kodi 21](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.21)** fixes a blank Home screen after setup, recovers from a stalled intro and accepts Kodi’s official Studio Icons and AutoCompletion packages. [Full changelog](CHANGELOG.md)
+**[2.0.2.22 for Kodi 21](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.22)** fixes a remote navigation problem in Search settings on Android. With Companion enabled, the selection could get stuck between voice setup and keyboard options. [Full changelog](CHANGELOG.md)
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.
@@ -98,7 +98,7 @@ python scripts/build_skin.py
 
 The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.21.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.22.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
 
 Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
 

@@ -1,5 +1,9 @@
 # Changes
 
+## 2.0.2.22 — 2026-12-31
+
+- Fix remote navigation in **Skin settings → Home screen layout → Search**. With Bingie Companion enabled on Android, focus could get stuck between **Set up voice search** and **Enable option for a complete keyboard**.
+
 ## 2.0.2.21 — 2026-12-31
 
 - Let Home open if a missing audio output prevents the ten-second intro from ending. A 16-second timeout checks the exact bundled video path before stopping it.
