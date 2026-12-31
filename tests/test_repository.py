@@ -20,12 +20,12 @@ def release(version, preview=False, draft=False):
             'assets': [{'name': name + suffix, 'state': 'uploaded'} for suffix in ('', '.sha256')]}
 
 
-def package(version, gui, key='skin.bingie'):
+def package(version, gui, key='skin.bingie', dependencies=''):
     output = io.BytesIO()
     with ZipFile(output, 'w') as archive:
         archive.writestr('skin.bingie/addon.xml', f"""
             <addon id="{key}" version="{version}">
-              <requires><import addon="xbmc.gui" version="{gui}"/></requires>
+              <requires><import addon="xbmc.gui" version="{gui}"/>{dependencies}</requires>
               <extension point="xbmc.gui.skin"/>
             </addon>""")
         for name in ('icon.png', 'fanart.jpg'):
@@ -40,7 +40,7 @@ class RepositoryTest(unittest.TestCase):
         self.base = Path(temp.name)
         self.releases = [release('2.0.2.9'), release('2.1.0.8', preview=True),
                          release('2.0.2.11', preview=True), release('2.0.2.12', draft=True)]
-        helpers = sorted(repo.HELPERS | {'skin.bingie', 'repository.bingie', 'screensaver.bingie'})
+        helpers = sorted(repo.HELPERS | set(repo.OFFICIAL) | {'skin.bingie', 'repository.bingie', 'screensaver.bingie'})
         xml = ('<addons>' + ''.join(f'<addon id="{key}"/>' for key in helpers) + '</addons>').encode()
         self.files = {repo.UPSTREAM + 'addons.xml': xml}
         digest = patch.object(repo, 'UPSTREAM_SHA256', hashlib.sha256(xml).hexdigest())
@@ -108,6 +108,37 @@ class RepositoryTest(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                                  path.with_suffix('.zip.sha256').read_text().split()[0])
             self.assertEqual((data / channel.repo_id / name).read_bytes(), installer.read_bytes())
+
+    def test_repository_revision_only_changes_official_minimums(self):
+        data = package('2.0.2.9', '5.17.0', dependencies=(
+            '<import addon="plugin.program.autocompletion" version="2.1.3"/>'
+            '<import addon="resource.images.studios.coloured" version="1.0.0"/>'
+            '<import addon="script.skinshortcuts" version="2.0.3"/>'))
+        self.add_skin('2.0.2.9', data)
+        site = self.base / 'revision'
+        repo.build(self.releases, site, self.fetch)
+        folder = site / 'omega' / 'skin.bingie'
+        self.assertEqual((folder / 'skin.bingie-2.0.2.9.zip').read_bytes(), data)
+        index = ET.parse(folder.parent / 'addons.xml').find("addon[@id='skin.bingie']")
+        self.assertEqual(index.get('version'), '2.0.2.9+repo.1')
+        revision = folder / 'skin.bingie-2.0.2.9+repo.1.zip'
+        self.assertEqual(hashlib.sha256(revision.read_bytes()).hexdigest(),
+                         revision.with_suffix('.zip.sha256').read_text().strip())
+        with ZipFile(io.BytesIO(data)) as original, ZipFile(revision) as updated:
+            self.assertEqual(original.namelist(), updated.namelist())
+            for name in original.namelist():
+                if name != 'skin.bingie/addon.xml':
+                    self.assertEqual(original.read(name), updated.read(name))
+            manifest = ET.fromstring(updated.read('skin.bingie/addon.xml'))
+            self.assertEqual(ET.tostring(manifest), ET.tostring(index))
+        imports = {i.get('addon'): i.get('version') for i in index.findall('requires/import')}
+        self.assertEqual(imports, {'xbmc.gui': '5.17.0', 'plugin.program.autocompletion': '2.1.2',
+                                   'resource.images.studios.coloured': '0.0.24',
+                                   'script.skinshortcuts': '2.0.3'})
+        self.assertFalse(repo.HELPERS.intersection(repo.OFFICIAL))
+        index.find("requires/import[@addon='plugin.program.autocompletion']").set('version', '3.0.0')
+        with self.assertRaisesRegex(ValueError, 'Review'):
+            repo.for_kodi(folder, index)
 
     def test_invalid_packages_fail_publication(self):
         for data in (package('2.0.2.8', '5.17.0'), package('2.0.2.9', '5.18.0'),

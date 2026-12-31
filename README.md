@@ -10,12 +10,12 @@ Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco'
 https://glasgowm148.github.io/skin.bingie/
 ```
 
-| Kodi version | Choose in File Manager | Manual skin download |
+| Kodi version | Choose in File Manager | Original GitHub ZIP |
 | --- | --- | --- |
 | 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.6 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.6/skin.bingie-2.0.2.6.zip) |
 | 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.8 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip) |
 
-Install the repository for automatic updates. A manual skin ZIP alone does not subscribe you to this repository. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
+Choose the repository for a fresh install or automatic updates. The original ZIPs require Matke’s studio icons and autocomplete packages and do not subscribe you to updates. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
 
 ## What we've added
 
@@ -60,7 +60,9 @@ This fork shares the `skin.bingie` ID with Matke's and BigMoco's versions. Insta
 4. Choose **Install from repository → Bingie Experience Repository** (or **Bingie Experience Beta Repository** on Kodi 22) **→ Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies. If prompted to switch skins, confirm.
 5. If you already have Bingie, use **Versions** on its add-on information screen to choose the build from the new repository. Keep **Auto-update** enabled for the skin and allow automatic updates under **Settings → System → Add-ons**. Kodi checks periodically. The Omega repository skips prereleases.
 
-Keep Kodi's official repository enabled for Skin Shortcuts and other dependencies. The repository also lists the required helpers from [Matke's Bingie repository](https://github.com/matke-84/repository.bingie). Kodi fetches those packages directly from Matke. No second File Manager source is needed.
+Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and AutoCompletion. The other Bingie helpers download directly from [Matke's repository](https://github.com/matke-84/repository.bingie). No second File Manager source is needed.
+
+**Why does the version end in `+repo.1`?** The repository build accepts Kodi’s official Studio Icons and AutoCompletion versions. Only the version number and those two requirements in `addon.xml` change. Existing newer versions still work.
 
 You can select the skin under **Settings → Interface → Skin**. Kodi Manager and the companion add-ons are optional. The skin does not configure accounts, playlists, EPG services, providers or personal layouts.
 

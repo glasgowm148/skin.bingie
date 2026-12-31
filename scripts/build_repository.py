@@ -19,8 +19,7 @@ UPSTREAM = ('https://raw.githubusercontent.com/matke-84/repository.bingie/'
             '17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega/')
 UPSTREAM_SHA256 = 'cd4269a1cf1e1cc0240152996c662f72a2b0b697d6d7ea5dcb11e714419fa541'
 HELPERS = {
-    'plugin.program.autocompletion', 'plugin.video.tmdb.bingie.helper',
-    'resource.images.studios.coloured', 'script.bingie.helper', 'script.bingie.toolbox',
+    'plugin.video.tmdb.bingie.helper', 'script.bingie.helper', 'script.bingie.toolbox',
     'script.bingie.widgets', 'script.module.bingie',
 }
 
@@ -120,6 +119,44 @@ def skin(release, channel, folder, fetch):
         return manifest
 
 
+# With the default update policy Kodi prefers official packages, even if a
+# third-party repository offers a higher version. Both official packages
+# already implement the resource and autocomplete interfaces Bingie uses.
+OFFICIAL = {
+    'resource.images.studios.coloured': ('1.0.0', '0.0.24'),
+    'plugin.program.autocompletion': ('2.1.3', '2.1.2'),
+}
+
+
+def for_kodi(folder, manifest):
+    """Give a changed manifest its own version. Preserve all release files."""
+    version = manifest.get('version')
+    changed = False
+    for key, (custom, official) in OFFICIAL.items():
+        dependency = manifest.find(f"./requires/import[@addon='{key}']")
+        if dependency is None or dependency.get('version') == official:
+            continue
+        if dependency.get('version') != custom:
+            raise ValueError(f'Review the new {key} requirement before publishing')
+        dependency.set('version', official)
+        changed = True
+    if not changed:
+        return manifest
+
+    revision = version + '+repo.1'
+    manifest.set('version', revision)
+    package = folder / f'skin.bingie-{revision}.zip'
+    with ZipFile(folder / f'skin.bingie-{version}.zip') as source, ZipFile(package, 'w') as target:
+        for entry in source.infolist():
+            if entry.filename == 'skin.bingie/addon.xml':
+                target.writestr(entry, ET.tostring(manifest, encoding='utf-8', xml_declaration=True))
+            else:
+                with source.open(entry) as src, target.open(entry, 'w') as dst:
+                    shutil.copyfileobj(src, dst, length=1024 * 1024)
+    write_hash(package)
+    return manifest
+
+
 def installer(channel, site):
     template = (ROOT / 'repository/addon.xml.in').read_text(encoding='utf-8')
     xml = template.format(site=SITE, upstream=UPSTREAM, **vars(channel)).encode('utf-8')
@@ -148,9 +185,8 @@ def build(releases, site, fetch=download):
         folder = feed / 'skin.bingie'
         folder.mkdir(parents=True)
         selected = versions(releases, channel)
-        current = skin(selected[0], channel, folder, fetch)
-        for previous in selected[1:]:
-            skin(previous, channel, folder, fetch)
+        packages = [for_kodi(folder, skin(release, channel, folder, fetch)) for release in selected]
+        current = packages[0]
         version = current.get('version')
         with ZipFile(folder / f'skin.bingie-{version}.zip') as archive:
             for art in ('resources/icon.png', 'resources/fanart.jpg'):

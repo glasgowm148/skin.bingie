@@ -16,12 +16,18 @@
 
 Drafts and branch builds stay out of both feeds. Versions are ordered numerically. Each feed advertises one skin version and keeps the preceding ZIP available for cached indexes. Use a new version for fixes. Replacing a ZIP in place or removing a newer release will not downgrade an installed skin.
 
+## Repository builds
+
+Kodi prefers its official versions of Studio Icons and AutoCompletion. The original Bingie manifests require newer packages from Matke, so a clean Kodi installation rejects the skin. The publisher verifies the release ZIP first, then writes a separate `+repo.1` ZIP with the minimums set to `0.0.24` and `2.1.2` respectively. Kodi sees the same manifest in the package and the index. No other files in the skin change.
+
+The original ZIP and checksum remain intact. If a future release already uses the official minimums, the publisher serves that release unchanged. An unfamiliar requirement fails publication for review. Change the repository revision suffix if you change the package recipe for an existing release.
+
 ## Maintain the source
 
 - Pages uses GitHub Actions. The `github-pages` environment allows `main` and release tags matching `v2.0.*` and `v2.1.*`. Keep the publishing workflow on both release branches so tagged versions can trigger it. The builder and templates live on `main`.
 - `repository/addon.xml.in` defines both installers. If installer contents change, bump its version and update the linked filenames. Ordinary skin releases only change the repository index and packages.
 - Kodi selects directories by `xbmc.addon` API version. For example, Kodi 22 RC1 reports 21.90.901. Keep the two ranges separate.
-- The helper index selects seven dependencies from a pinned [Matke snapshot](https://github.com/matke-84/repository.bingie/tree/17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega). The original ZIPs stay upstream. The fork's own skin and repository ZIPs use SHA-256 sidecars. All three indexes have SHA-256 checksums.
+- The helper index selects five dependencies from a pinned [Matke snapshot](https://github.com/matke-84/repository.bingie/tree/17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega). The original ZIPs stay upstream. The fork's own skin and repository ZIPs use SHA-256 sidecars. All three indexes have SHA-256 checksums.
 - [Kodi reads directory listings](https://github.com/xbmc/xbmc/blob/Omega/xbmc/filesystem/HTTPDirectory.cpp) without JavaScript. Keep relative links and their displayed filenames identical. Test the root ZIP and the beta folder through **Install from zip file**.
 
 To reproduce a Pages build from the root of a clean checkout, choose a new output directory and run the commands below.
