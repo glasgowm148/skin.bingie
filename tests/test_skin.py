@@ -82,11 +82,17 @@ class SkinTests(unittest.TestCase):
     def test_release_documentation_matches_the_packaged_version(self):
         version = ET.parse(ROOT / 'addon.xml').getroot().get('version')
         readme = (ROOT / 'README.md').read_text()
-        self.assertIn('**Version %s beta**' % version, readme)
-        self.assertIn('`skin.bingie-%s.zip`' % version, readme)
+        tag = '/releases/tag/v' + version
+        download = f'/releases/download/v{version}/skin.bingie-{version}.zip'
         if 'unpublished' in readme:
-            self.assertNotIn('/releases/tag/v' + version, readme)
+            self.assertIn('**Version %s beta**' % version, readme)
+            self.assertIn('`skin.bingie-%s.zip`' % version, readme)
+            self.assertNotIn(tag, readme)
             self.assertNotIn('/releases/download/v' + version + '/', readme)
+        else:
+            self.assertIn(f'[{version} stable]', readme)
+            self.assertIn(tag + ')', readme)
+            self.assertIn(download + ')', readme)
 
     def test_manual_downloads_match_their_release_tags(self):
         readme = (ROOT / 'README.md').read_text()
@@ -228,6 +234,28 @@ class SkinTests(unittest.TestCase):
         self.assertIn('!Player.HasMedia', terms)
         self.assertFalse(any('PlayerControl(Stop)' in n.text for n in startup.findall('onunload')))
 
+    def test_intro_deadline_can_only_stop_the_bundled_clip(self):
+        dialog = ET.parse(ROOT / '1080i/Custom_1103_StartUpMask.xml')
+        deadline, = [node for node in dialog.findall('onload') if 'BingieIntroDeadline' in node.text]
+        start, = [node for node in dialog.findall('onload') if 'PlayMedia(' in node.text]
+        self.assertEqual(deadline.get('condition'), start.get('condition'))
+        self.assertIn('!Player.HasMedia', top_level_and_terms(start.get('condition')))
+        self.assertIn('SetProperty(StartupMask,expired,Home)', deadline.text)
+        self.assertNotIn('PlayerControl', deadline.text)
+        actions = dialog.findall('onunload')
+        self.assertTrue(any('CancelAlarm(BingieIntroDeadline,silent)' in node.text for node in actions))
+        stop, = [node for node in actions if 'PlayerControl(Stop)' in node.text]
+        self.assertEqual(stop.get('condition'), '$EXP[BingieExpiredIntro]')
+        includes = ET.parse(ROOT / '1080i/Includes.xml')
+        guard = includes.findtext("./expression[@name='BingieExpiredIntro']")
+        expired, video, clips = top_level_and_terms(guard)
+        self.assertEqual(expired, 'String.IsEqual(Window(Home).Property(StartupMask),expired)')
+        self.assertEqual(video, 'Player.HasVideo')
+        self.assertEqual(set(clips.strip('[]').split(' | ')), {
+            'String.IsEqual(Player.FileNameAndPath,special://skin/extras/media/bingie_intro_1080p.mp4)',
+            'String.IsEqual(Player.FileNameAndPath,special://skin/extras/media/bingie_intro_2160p.mp4)',
+        })
+
     def test_automatic_stop_and_play_require_guards(self):
         stop, play = 'PlayerControl(Stop)', 'PlayMedia(x,1)'
         cases = [  # (file, xml, flagged)
@@ -236,6 +264,8 @@ class SkinTests(unittest.TestCase):
             ('View.xml', '<onunfocus condition="$EXP[KM_PreviewPlaying] | A">%s</onunfocus>' % stop, True),
             ('View.xml', '<onfocus condition="!$EXP[KM_PreviewPlaying]">%s</onfocus>' % stop, True),
             ('View.xml', '<onback condition="Player.HasVideo">Stop</onback>', True),
+            ('View.xml', '<onunload condition="$EXP[BingieExpiredIntro]">%s</onunload>' % stop, True),
+            ('Custom_1103_StartUpMask.xml', '<onunload condition="Player.HasVideo">%s</onunload>' % stop, True),
             ('View.xml', '<onunload>AlarmClock(StopPlayback,PlayerControl(Stop),00:00,silent)</onunload>', True),
             ('View.xml', '<onunload>CancelAlarm(StopPlayback,silent)</onunload>', False),
             ('View.xml', '<onclick>%s</onclick>' % stop, False),

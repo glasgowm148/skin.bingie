@@ -19,7 +19,7 @@ Choose the repository for a fresh install or automatic updates. The original ZIP
 
 ## What we've added
 
-**Version 2.0.2.20 beta** is an unpublished development build. Building this branch produces `skin.bingie-2.0.2.20.zip`. Some features below are newer than the published Omega skin. See the [changelog](CHANGELOG.md) for version details.
+**Version 2.0.2.21 beta** is an unpublished candidate. Building this branch produces `skin.bingie-2.0.2.21.zip`. The table above links to the current releases. [Changelog](CHANGELOG.md)
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.
@@ -58,13 +58,16 @@ This fork shares the `skin.bingie` ID with Matke's and BigMoco's versions. Insta
 2. Open **Add-ons → Install from zip file → Bingie**. If prompted, enable **Unknown sources** for this step. You can turn it off once the repository is installed.
 3. On **Kodi 21**, select `repository.bingie.experience-1.0.0.zip`. On **Kodi 22**, open `kodi-22-beta` and select `repository.bingie.experience.beta-1.0.0.zip`. Wait for the repository notification.
 4. Choose **Install from repository → Bingie Experience Repository** (or **Bingie Experience Beta Repository** on Kodi 22) **→ Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies. If prompted to switch skins, confirm.
-5. If you already have Bingie, use **Versions** on its add-on information screen to choose the build from the new repository. Keep **Auto-update** enabled for the skin and allow automatic updates under **Settings → System → Add-ons**. Kodi checks periodically. The Omega repository skips prereleases.
+5. If Kodi stays on the old skin, choose **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**. To keep your settings and skip adding a library, choose **Keep my current settings**, then **Get started with Bingie**.
+6. If you already have Bingie, use **Versions** on its add-on information screen to choose the build from the new repository. Keep **Auto-update** enabled for the skin and allow automatic updates under **Settings → System → Add-ons**. Kodi checks periodically. The Omega repository skips prereleases.
 
-Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and AutoCompletion. The other Bingie helpers download directly from [Matke's repository](https://github.com/matke-84/repository.bingie). No second File Manager source is needed.
+Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and AutoCompletion. The other Bingie helpers download directly from [Matke's repository](https://github.com/matke-84/repository.bingie). No second File Manager source is needed. If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
 
-**Why does the version end in `+repo.1`?** The repository build accepts Kodi’s official Studio Icons and AutoCompletion versions. Only the version number and those two requirements in `addon.xml` change. Existing newer versions still work.
+**Why do some versions end in `+repo.1`?** Older repository builds lowered two minimum dependency versions to accept Kodi’s official packages. The next Omega and Piers builds already accept them.
 
-You can select the skin under **Settings → Interface → Skin**. Kodi Manager and the companion add-ons are optional. The skin does not configure accounts, playlists, EPG services, providers or personal layouts.
+**Optional extras.** Choose **Program add-ons → Bingie Companion** in the same repository for guide controls and profile-local widgets. [Android voice search](https://github.com/glasgowm148/bingie-companion#voice-search) also needs the separate Android app and Kodi Manager. Typed search works without them.
+
+The skin does not configure accounts, playlists, EPG services, providers or personal layouts.
 
 To roll back, switch to Estuary, reinstall the previous Bingie ZIP and restore backed-up skin/Skin Shortcuts settings if needed. Reinstalling the skin alone does not restore a saved layout.
 
@@ -95,7 +98,7 @@ python scripts/build_skin.py
 
 The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.20.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.21.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
 
 Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
 

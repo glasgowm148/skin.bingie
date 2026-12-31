@@ -16,11 +16,19 @@
 
 Drafts and branch builds stay out of both feeds. Versions are ordered numerically. Each feed advertises one skin version and keeps the preceding ZIP available for cached indexes. Use a new version for fixes. Replacing a ZIP in place or removing a newer release will not downgrade an installed skin.
 
+## Check a live release
+
+In [Validate skin](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml), choose **Run workflow** on `main` and enable **Live install from File Manager on Kodi 21 and 22**. Run it after Pages deploys. It uses fresh Linux profiles with the real public sources, follows the ZIP picker, checks dependencies and origins, activates Bingie, completes both welcome screens and verifies Home before and after a restart. It also checks Kodi Manager sign-in and read-only defaults. It never connects to your TV. The separate render job uses a prepared profile and can use helper stubs.
+
 ## Repository builds
 
 Kodi prefers its official versions of Studio Icons and AutoCompletion. The original Bingie manifests require newer packages from Matke, so a clean Kodi installation rejects the skin. The publisher verifies the release ZIP first, then writes a separate `+repo.1` ZIP with the minimums set to `0.0.24` and `2.1.2` respectively. Kodi sees the same manifest in the package and the index. No other files in the skin change.
 
-The original ZIP and checksum remain intact. If a future release already uses the official minimums, the publisher serves that release unchanged. An unfamiliar requirement fails publication for review. Change the repository revision suffix if you change the package recipe for an existing release.
+GitHub retains the original ZIP and checksum. The repository serves the original ZIP when the manifest already uses the official minimums, as in Omega 2.0.2.21 and Piers 2.1.0.9. Its SHA-256 endpoint returns only the digest. An unfamiliar requirement fails publication for review. Change the repository revision suffix if you change the package recipe for an existing release.
+
+## Update the optional companion
+
+Both channels offer the Kodi add-on from [Bingie Companion releases](https://github.com/glasgowm148/bingie-companion/releases). It installs separately from the skin. Review the release, then update `COMPANION_VERSION` and `COMPANION_SHA256` in `scripts/build_repository.py`. The publisher checks the ZIP digest, add-on ID, version and video plug-in entry. The Android app and advanced profile coordinator stay on GitHub.
 
 ## Maintain the source
 

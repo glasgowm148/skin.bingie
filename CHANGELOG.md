@@ -1,6 +1,10 @@
 # Changes
 
-## 2.0.2.20 — 2026-12-31
+## 2.0.2.21 — 2026-12-31
+
+- Let Home open if a missing audio output prevents the ten-second intro from ending. A 16-second timeout checks the exact bundled video path before stopping it.
+
+## 2.0.2.20 beta candidate — 2026-12-31
 
 - Fix an empty Home screen after setup. Wait for the two welcome screens, active playback and any profile switch to finish, then build the Skin Shortcuts v2 menus on the same visit to Home. Previously the intro could prevent the first build until the next restart.
 - Keep the intro off the welcome screens. Leaving startup no longer stops a viewer's video.

@@ -49,6 +49,17 @@ class RepositoryTest(unittest.TestCase):
         self.add_skin('2.0.2.9', package('2.0.2.9', '5.17.0'))
         self.add_skin('2.1.0.8', package('2.1.0.8', '5.18.0'))
 
+        companion = io.BytesIO()
+        with ZipFile(companion, 'w') as archive:
+            archive.writestr(f'{repo.COMPANION_ID}/addon.xml', f"""
+                <addon id="{repo.COMPANION_ID}" version="{repo.COMPANION_VERSION}">
+                  <extension point="xbmc.python.pluginsource"><provides>video</provides></extension>
+                </addon>""")
+        self.files[repo.COMPANION_URL] = companion.getvalue()
+        pin = patch.object(repo, 'COMPANION_SHA256', hashlib.sha256(companion.getvalue()).hexdigest())
+        pin.start()
+        self.addCleanup(pin.stop)
+
     def add_skin(self, version, data):
         name = f'skin.bingie-{version}.zip'
         url = f'{repo.RELEASES}v{version}/{name}'
@@ -81,6 +92,7 @@ class RepositoryTest(unittest.TestCase):
         for channel, version in ((repo.OMEGA, '2.0.2.10'), (repo.PIERS, '2.1.0.8')):
             # Kodi requires a literal relative filename as both the href and the visible label.
             listing = (site / channel.folder / 'index.html').read_text()
+            self.assertIn('Program add-ons → Bingie Companion', listing)
             name, = re.findall(r'<a href="([^"/]+\.zip)">\1</a>.+', listing)
             installer = site / channel.folder / name
             self.assertEqual(installer.read_bytes(), (old / channel.folder / name).read_bytes())
@@ -100,13 +112,15 @@ class RepositoryTest(unittest.TestCase):
             self.assertEqual(dirs[0].findtext('hashes'), 'sha256')
             data = site / dirs[0].findtext('datadir').removeprefix(repo.SITE)
             addons = ET.parse(data / 'addons.xml').getroot()
-            self.assertEqual([a.get('id') for a in addons], [channel.repo_id, 'skin.bingie'])
+            self.assertEqual([a.get('id') for a in addons], [channel.repo_id, 'skin.bingie', repo.COMPANION_ID])
+            self.assertEqual(addons[2].get('version'), repo.COMPANION_VERSION)
+            self.assertIsNone(addons[1].find(f"requires/import[@addon='{repo.COMPANION_ID}']"))
             self.assertEqual(addons[1].get('version'), version)
             for addon in addons:
                 key = addon.get('id')
                 path = data / key / f"{key}-{addon.get('version')}.zip"
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
-                                 path.with_suffix('.zip.sha256').read_text().split()[0])
+                                 path.with_suffix('.zip.sha256').read_text().strip())
             self.assertEqual((data / channel.repo_id / name).read_bytes(), installer.read_bytes())
 
     def test_repository_revision_only_changes_official_minimums(self):
@@ -139,6 +153,16 @@ class RepositoryTest(unittest.TestCase):
         index.find("requires/import[@addon='plugin.program.autocompletion']").set('version', '3.0.0')
         with self.assertRaisesRegex(ValueError, 'Review'):
             repo.for_kodi(folder, index)
+
+    def test_rejects_changed_or_misidentified_companion(self):
+        with patch.object(repo, 'COMPANION_VERSION', '2.0.0'):
+            with self.assertRaisesRegex(ValueError, 'Companion manifest'):
+                repo.companion(self.base, self.fetch)
+        self.files[repo.COMPANION_URL] += b'changed'
+        other = self.base / 'other'
+        other.mkdir()
+        with self.assertRaisesRegex(ValueError, 'Companion checksum'):
+            repo.companion(other, self.fetch)
 
     def test_invalid_packages_fail_publication(self):
         for data in (package('2.0.2.8', '5.17.0'), package('2.0.2.9', '5.18.0'),

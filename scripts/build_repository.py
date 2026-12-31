@@ -17,6 +17,11 @@ SITE = 'https://glasgowm148.github.io/skin.bingie/'
 RELEASES = 'https://github.com/glasgowm148/skin.bingie/releases/download/'
 UPSTREAM = ('https://raw.githubusercontent.com/matke-84/repository.bingie/'
             '17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega/')
+COMPANION_ID = 'script.bingie.companion'
+COMPANION_VERSION = '0.1.4'
+COMPANION_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
+                 f'v{COMPANION_VERSION}/{COMPANION_ID}-{COMPANION_VERSION}.zip')
+COMPANION_SHA256 = '5fa8fb93484fd757105d06dd904018e4006b8c868563b03676427283e92e0cd5'
 UPSTREAM_SHA256 = 'cd4269a1cf1e1cc0240152996c662f72a2b0b697d6d7ea5dcb11e714419fa541'
 HELPERS = {
     'plugin.video.tmdb.bingie.helper', 'script.bingie.helper', 'script.bingie.toolbox',
@@ -108,6 +113,8 @@ def skin(release, channel, folder, fetch):
             raise ValueError(f'GitHub digest mismatch for {path.name}')
     if sidecar.read_text(encoding='ascii').split() != [checksum(package), package.name]:
         raise ValueError(f'Invalid release checksum for {package.name}')
+    # Kodi's hashes endpoint serves the digest alone, even for an unmodified ZIP.
+    write_hash(package)
 
     with ZipFile(package) as archive:
         manifest = ET.fromstring(archive.read('skin.bingie/addon.xml'))
@@ -157,6 +164,23 @@ def for_kodi(folder, manifest):
     return manifest
 
 
+def companion(feed, fetch):
+    """Offer the reviewed Kodi helper separately. Never install it with the skin."""
+    folder = feed / COMPANION_ID
+    folder.mkdir()
+    package = folder / f'{COMPANION_ID}-{COMPANION_VERSION}.zip'
+    fetch(COMPANION_URL, package)
+    if checksum(package) != COMPANION_SHA256:
+        raise ValueError('Unexpected Bingie Companion checksum')
+    with ZipFile(package) as archive:
+        manifest = ET.fromstring(archive.read(f'{COMPANION_ID}/addon.xml'))
+        if (manifest.get('id') != COMPANION_ID or manifest.get('version') != COMPANION_VERSION
+                or manifest.findtext("./extension[@point='xbmc.python.pluginsource']/provides") != 'video'):
+            raise ValueError('Unexpected Bingie Companion manifest')
+    write_hash(package)
+    return manifest
+
+
 def installer(channel, site):
     template = (ROOT / 'repository/addon.xml.in').read_text(encoding='utf-8')
     xml = template.format(site=SITE, upstream=UPSTREAM, **vars(channel)).encode('utf-8')
@@ -194,7 +218,7 @@ def build(releases, site, fetch=download):
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(archive.read('skin.bingie/' + art))
         repo, filename = installer(channel, site)
-        write_index(feed, [repo, current])
+        write_index(feed, [repo, current, companion(feed, fetch)])
         page = template.substitute(
             FILE=filename, VERSION=version, NAME=channel.name, TARGET=channel.target,
             FOLDER=f'Open <strong>{channel.folder}</strong>. ' if channel.folder else '',
