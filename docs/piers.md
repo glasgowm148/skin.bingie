@@ -7,8 +7,8 @@ This beta targets Kodi 22, including CoreELEC 22. It uses the [Piers Skin Shortc
 Use a separate installation when possible. Kodi shares the installed skin and script between profiles. A new profile alone does not isolate an upgrade.
 
 1. Switch to Estuary and close Kodi before copying data. Save the previous skin and Skin Shortcuts ZIPs, plus each profile's `addon_data/skin.bingie` and `addon_data/script.skinshortcuts` folders.
-2. Install the Piers version of Skin Shortcuts from Kodi's official repository. Enable the [Bingie repository](https://github.com/matke-84/repository.bingie) for the other dependencies. This skin needs no legacy Skin Shortcuts or simpleeval sideload.
-3. From a successful [Piers build](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers), extract the **bingie-piers** artifact once. Use Kodi's **Install from zip file** on the inner skin ZIP and enable Bingie.
+2. Keep Kodi's official Piers repository enabled for Skin Shortcuts v3. No legacy Skin Shortcuts or simpleeval sideload is needed.
+3. [Install the beta repository and skin](../README.md#install) to follow published Piers updates. To check an unreleased build, download **bingie-piers** from a [successful validation run](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers), extract it once and install the inner skin ZIP.
 4. Return to Home with no playback. The first menu build can reload the skin. Allow it to finish before editing.
 
 Version 3 saves changes in `special://profile/addon_data/script.skinshortcuts/skin.bingie.userdata.json`. The v2 XML layouts are separate. Recreate custom rows and settings in the editor. The script can preserve damaged JSON as a `.bak` and fall back to defaults. Keep the manual backup for rollback.

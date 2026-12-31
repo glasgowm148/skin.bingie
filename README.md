@@ -4,7 +4,7 @@ An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, 
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
 
-**Version 2.1.0.8 beta** · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
+**[Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [2.1.0.8 beta](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.8)** · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
 
 Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, stay on [main](https://github.com/glasgowm148/skin.bingie/tree/main).
 
@@ -45,17 +45,16 @@ Companion actions **default off** and preserve standard controls when integratio
 
 ## Install
 
-This fork uses the existing **`skin.bingie`** ID and replaces another Bingie version.
+The Piers repository is opt-in and includes prereleases. Its skin replaces any existing `skin.bingie` installation. [Back up each profile](docs/piers.md#before-installing) before installing it.
 
-1. Use a separate test installation if possible. Back up the current skin, skin settings and Skin Shortcuts data for every profile. Keep the previous skin ZIP and its compatible Skin Shortcuts version.
-2. Install Skin Shortcuts v3 from the official Kodi Piers repository. Configure the repositories supplying Bingie's other dependencies. [Matke's Bingie repository](https://github.com/matke-84/repository.bingie) is the upstream starting point. [addon.xml](addon.xml) lists required versions of Bingie Helper, Toolbox, Widgets, TMDb Bingie Helper, Skin Shortcuts, studio artwork and Autocompletion.
-3. Download the **bingie-piers** artifact from a green [Piers validation run](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) and extract the outer archive. Install the inner `skin.bingie-2.1.0.8.zip`. You can also build the ZIP from this branch using the commands below.
-4. In Kodi, allow installation from unknown sources if prompted, then use **Settings → Add-ons → Install from zip file**. Select Bingie Experience under **Settings → Interface → Skin**.
-5. Check Home, Movies, Shows, episode/season views, the guide and playback. Enable supported integrations under **Configure Skin → Experience options**. Settings are per profile; use Apply while playback is idle to reload the skin.
+1. Open **Settings → File manager → Add source → None**. Enter `https://glasgowm148.github.io/skin.bingie/` and name it **Bingie**.
+2. Open **Add-ons → Install from zip file → Bingie → kodi-22-beta**. Choose [repository.bingie.experience.beta-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/repository.bingie.experience.beta-1.0.0.zip). If prompted, enable **Unknown sources** for this step.
+3. Choose **Install from repository → Bingie Experience Beta Repository → Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies and let the first menu build finish.
+4. For an existing Bingie installation, open **Versions** on the skin's add-on screen and select the beta repository. Leave **Auto-update** enabled and allow automatic updates in Kodi's add-on settings.
 
-Kodi Manager is optional. The package contains skin files and the license; it does not configure accounts, playlists, EPG services, providers or personal layouts.
+Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. The required Bingie helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). Kodi Manager and the companion add-ons are optional.
 
-For future updates, install the next release ZIP using the same steps. This GitHub project does not supply a Kodi automatic-update repository. See Kodi's [official ZIP installation guide](https://kodi.wiki/view/Add-on_manager#How_to_install_from_a_ZIP_file) for the installation screens.
+For a manual install, use [skin.bingie-2.1.0.8.zip](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip). Installing just the skin ZIP does not subscribe you to the beta repository.
 
 To roll back, switch to Estuary, restore the compatible skin and Skin Shortcuts versions, then restore each saved layout. See the [rollback steps](docs/piers.md#rollback).
 
