@@ -5,11 +5,11 @@
     <onload condition="Window.IsActive(1172)">SetFocus(5263,$INFO[Window(1172).Property(GridIndex)],absolute)</onload>
     <controls>
         <control type="group">
-            <left>1371</left>
-            <top>132</top>
+            <left>139</left>
+            <top>606</top>
             <control type="image">
                 <width>420</width><height>408</height>
-                <texture border="10" colordiffuse="FA202020">diffuse/panel.png</texture>
+                <texture border="10" colordiffuse="FF202020">diffuse/panel.png</texture>
             </control>
             <control type="list" id="5263">
                 <left>8</left><top>8</top>
