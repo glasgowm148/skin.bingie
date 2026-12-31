@@ -4,7 +4,7 @@ An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, 
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
 
-**Version 2.1.0.11 beta** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.11) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
+**Kodi 22 Piers** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.11) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
 
 Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, stay on [main](https://github.com/glasgowm148/skin.bingie/tree/main).
 
@@ -14,7 +14,11 @@ Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x seri
 
 ## What we've added
 
-**2.1.0.11** adds multiple rows to [My List](docs/piers.md#my-list). With one widget you keep the original grid. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**.
+**Version 2.1.0.12 beta** is an unpublished test build (`skin.bingie-2.1.0.12.zip`). The install links still point to the previous release.
+
+**[Sort the poster grid](docs/piers.md#sort-a-poster-grid)** — Open **View more** on a movie or TV row and press **Up** from the first row. Choose title, year, rating or the original ranking on Popular. Your Home rows stay in their usual order.
+
+[My List](docs/piers.md#my-list) keeps the grid for a single widget. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**.
 
 These improvements work with the normal Bingie dependencies:
 

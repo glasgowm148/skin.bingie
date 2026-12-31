@@ -55,12 +55,21 @@
                     <label>$LOCALIZE[20367]</label>
                 </control>
 
-               <control type="button" id="3">
+                <control type="button" id="5264">
+                    <visible>$EXP[GridPageSort]</visible>
+                    <include>SideBladeMenuButton</include>
+                    <label>$LOCALIZE[31587]</label>
+                    <onclick>SetFocus(526)</onclick>
+                    <onclick>ActivateWindow(1173)</onclick>
+                </control>
+                <control type="button" id="3">
+                    <visible>!$EXP[GridPageSort]</visible>
 					<description>Sort by button</description>
 					<include>SideBladeMenuButton</include>
 					<label>$LOCALIZE[103]</label>
 				</control>
 				<control type="togglebutton" id="4">
+                    <visible>!$EXP[GridPageSort]</visible>
 					<description>Sort asc</description>
 					<include>SideBladeMenuButton</include>
 					<alttexturefocus border="10" colordiffuse="$INFO[Skin.String(ButtonFocusColor)]">diffuse/panel.png</alttexturefocus>

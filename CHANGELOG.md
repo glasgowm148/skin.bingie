@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.12 beta for Kodi 22 Piers
+
+- Choose an order above the movie or TV posters. Press **Up** from the first row. Kodi libraries keep their usual sort methods and direction control.
+- For add-ons that send a ranked page without sort choices, use **Sort page** to order the current results by title, year or rating. **Original order** restores the ranking. Popular keeps the chosen order as you go forward and back through the pages. Home rows and default views stay as configured.
+
 ## 2.1.0.11 beta for Kodi 22 Piers
 
 - My List keeps its original grid with one widget. Add a second widget for separate horizontal rows. You can rename, reorder and delete rows in **Skin settings → Configure shortcuts → Customize my list hub**.

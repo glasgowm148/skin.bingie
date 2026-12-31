@@ -27,6 +27,15 @@ To remove a row from the skin, highlight it and scroll down the right column to 
 
 This works without Bingie Companion or Kodi Manager. Your video add-on may need a sign-in for its own watchlists.
 
+## Sort a poster grid
+
+Open **View more** on a movie or TV row in **Bingie Poster**. Press **Up** from the top row to reach the selector above the posters.
+
+- **Sort page** opens on add-on folders such as Popular that only supply a ranked list. Choose **Title A–Z**, **Title Z–A**, **Newest first**, **Oldest first**, **Highest rated**, **Lowest rated** or **Original order**. You can also reach **Sort page** from the left menu before sorting.
+- **Sort by** opens Kodi’s own choices for your library and folders with multiple sort methods. Move right to reverse the direction when available.
+
+Page sorting uses the titles and metadata the add-on returns for that page. On Popular, **Next page** keeps your choice and **Back** takes you to the previous page. Each page is sorted separately. The Home row and your preferred view stay as they were.
+
 ## What the automated checks cover
 
 The [validation workflow](../.github/workflows/validate.yml) builds the skin twice and checks menu generation, custom edits, reset and recovery with the official v3 script. The [Kodi test](../scripts/verify_kodi.py) runs the same ZIP offered for download on Linux with a disposable profile, verified add-ons and loopback networking. It scans synthetic media, navigates the sidebar with remote actions, edits widgets and checks both fullscreen playback preferences. One restart checks the saved edit. A second checks whether v3 backs up damaged JSON and restores the default Movies rows. Screenshots and filtered logs are in the render artifact.

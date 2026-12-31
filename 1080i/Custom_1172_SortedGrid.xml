@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window id="1172">
+    <defaultcontrol always="true">526</defaultcontrol>
+    <include>CustomBingieWinProps</include>
+    <controls>
+        <include>GlobalBackground</include>
+        <include content="View_526_Bingie_Main_Poster">
+            <param name="sorted" value="true" />
+        </include>
+        <include content="Busy_Spinner">
+            <param name="centerleft" value="50%"/>
+            <param name="centertop" value="70%"/>
+            <param name="visibility" value="Container(526).IsUpdating"/>
+            <param name="size" value="80"/>
+        </include>
+    </controls>
+</window>
