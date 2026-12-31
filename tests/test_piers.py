@@ -76,10 +76,12 @@ class PiersTests(unittest.TestCase):
             skin = Path(folder) / '1080i'
             skin.mkdir()
             (skin / 'Home.xml').write_text('<includes><include>skinshortcuts-template-moviehub</include>'
+                                           '<include content="skinshortcuts-template-mylistview"/>'
                                            '<include>skinshortcuts-template-typo</include></includes>')
             config = skin.parent / 'shortcuts'
             config.mkdir()
-            (config / 'templates.xml').write_text('<templates><template include="moviehub"/></templates>')
+            (config / 'templates.xml').write_text('<templates><template include="moviehub"/>'
+                                                  '<submenu include="template-mylistview"/></templates>')
             self.assertEqual(check_skin.unresolved(skin), {'skinshortcuts-template-typo'})
         known = kodi_render.read_baseline(ROOT / 'tests/render-known-log-errors.txt')
         self.assertFalse(any('invalid include: skinshortcuts-' in message for message in known))
@@ -107,7 +109,18 @@ class PiersTests(unittest.TestCase):
         for hub in ('mylisthub', 'somethinghub'):
             items = menus.findall(f"menu[@name='{hub}']/item")
             self.assertEqual(len(items), 1)
-            self.assertEqual(items[0].get('required'), 'true')
+            self.assertEqual(items[0].get('required') == 'true', hub == 'somethinghub')
+
+    def test_my_list_can_add_rows_but_keeps_the_last_widget(self):
+        rules = ET.parse(SKIN / 'Includes.xml')
+        self.assertNotIn('mylisthub', rules.findtext("expression[@name='BingieSingleRow']"))
+        allowed = rules.findtext("expression[@name='BingieCanMoveOrDelete']")
+        self.assertIn('mylisthub', allowed)
+        self.assertIn('Integer.IsGreater(Container(211).NumItems,1)', allowed)
+        dialog = ET.parse(SKIN / 'script-skinshortcuts.xml')
+        self.assertNotIn('mylisthub', dialog.findtext(".//control[@id='301']/visible"))
+        for number in (302, 303, 304):
+            self.assertEqual(dialog.findtext(f".//control[@id='{number}']/visible"), '$EXP[BingieCanMoveOrDelete]')
 
     def test_search_layouts_have_both_focus_states_and_tag_fallbacks(self):
         definitions = {node.get('name') for path in SKIN.glob('*.xml') if path.name != check_piers.FILE

@@ -186,6 +186,60 @@
         </controls>
     </template>
 
+    <!-- Clearing a source leaves a gap in the editor. Kodi keeps the first
+         value of a repeated parameter, so mark the first configured slot as
+         the grid and let any other configured slot request rows. -->
+    <template items="myListSources" filter="widgetPath">
+        <controls>
+            <param name="first" value="$PROPERTY[index]" />
+            <param name="source$PROPERTY[index]" value="$PARAM[ref][slot$PROPERTY[index]]" />
+        </controls>
+    </template>
+
+    <template items="myListSlots" filter="widgetPath">
+        <controls>
+            <param name="slot$PROPERTY[index]" value="rows" />
+        </controls>
+    </template>
+
+    <template items="myListLayout" filter="widgetPath">
+        <controls>
+            <param name="$PARAM[ref][source$PROPERTY[index]]" value="skinshortcuts-template-mylistrows" />
+        </controls>
+    </template>
+
+    <submenu include="template-mylistview" name="mylisthub">
+        <controls>
+            <include content="MyListParameters">
+                <skinshortcuts insert="myListSources" />
+                <include content="MyListParameters">
+                    <param name="slot$PARAM[ref][first]" value="grid" />
+                    <skinshortcuts insert="myListSlots" />
+                    <include content="MyListView">
+                        <skinshortcuts insert="myListLayout" />
+                    </include>
+                </include>
+            </include>
+        </controls>
+    </submenu>
+
+    <!-- Kodi combines the visible conditions on the empty label with AND. -->
+    <template include="mylistidle" menu="mylisthub">
+        <condition>widgetPath</condition>
+        <controls>
+            <visible>!Container($MATH[6080 + index]).IsUpdating</visible>
+        </controls>
+    </template>
+
+    <template include="mylistrows" menu="mylisthub">
+        <condition>widgetPath</condition>
+        <property name="base">6080</property>
+        <propertyGroup content="rowDisplay" />
+        <controls>
+            <skinshortcuts include="hubRow" />
+        </controls>
+    </template>
+
     <template include="mylisthub" menu="mylisthub">
         <condition>widgetPath</condition>
         <propertyGroup content="rowDisplay" />

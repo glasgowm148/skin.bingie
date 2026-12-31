@@ -15,6 +15,18 @@ Use a separate installation when possible. Kodi shares the installed skin and sc
 
 Version 3 saves changes in `special://profile/addon_data/script.skinshortcuts/skin.bingie.userdata.json`. The v2 XML layouts are separate. Recreate custom rows and settings in the editor. The script can preserve damaged JSON as a `.bak` and fall back to defaults. Keep the manual backup for rollback.
 
+## My List
+
+One widget uses the original grid. For separate **Movie watchlist** and **TV watchlist** rows, open **Skin settings → Configure shortcuts → Customize my list hub**.
+
+1. Highlight the existing widget and choose **Change widget** to point it at your movie watchlist. You can also leave the existing widget alone.
+2. Choose **Add**, browse to your TV watchlist and select **Create menu item to here**. Use **Set label** to name each row.
+3. Use **Move up** or **Move down** to put the rows in order. Press **Back** to save, then open **My List** from the sidebar.
+
+Use **Delete** to remove a row from the skin. Once there’s one widget left, it fills the grid again. Your add-on’s watchlist stays intact. Choosing **None** clears a source but leaves its slot in the editor.
+
+This works without Bingie Companion or Kodi Manager. Your video add-on may need a sign-in for its own watchlists.
+
 ## What the automated checks cover
 
 The [validation workflow](../.github/workflows/validate.yml) builds the skin twice and checks menu generation, custom edits, reset and recovery with the official v3 script. The [Kodi test](../scripts/verify_kodi.py) runs the same ZIP offered for download on Linux with a disposable profile, verified add-ons and loopback networking. It scans synthetic media, navigates the sidebar with remote actions, edits widgets and checks both fullscreen playback preferences. One restart checks the saved edit. A second checks whether v3 backs up damaged JSON and restores the default Movies rows. Screenshots and filtered logs are in the render artifact.

@@ -444,7 +444,7 @@
 					<height>58</height>
 					<align>center</align>
 					<label>$LOCALIZE[13332]</label>
-					<visible>!$EXP[BingieSingleRow]</visible>
+					<visible>$EXP[BingieCanMoveOrDelete]</visible>
 				</control>
 				
 				<!--Move Down-->
@@ -453,7 +453,7 @@
 					<height>58</height>
 					<align>center</align>
 					<label>$LOCALIZE[13333]</label>
-					<visible>!$EXP[BingieSingleRow]</visible>
+					<visible>$EXP[BingieCanMoveOrDelete]</visible>
 				</control>
 				
 				<!--change shortcut-->
@@ -581,7 +581,7 @@
 					<textwidth>300</textwidth>
                     <label>$LOCALIZE[31392]</label>
                     <selected>String.Contains(Container(211).ListItem.Property(skinshortcuts-disabled),true)</selected>
-					<visible>!$EXP[BingieSingleRow]</visible>
+					<visible>!$EXP[BingieSingleRow] + !String.IsEqual(Window.Property(menuname),mylisthub)</visible>
 				</control>
 				
 				<!--Delete-->				
@@ -590,7 +590,7 @@
 					<height>58</height>
 					<align>center</align>
 					<label>$LOCALIZE[117]</label>
-					<visible>!$EXP[BingieSingleRow]</visible>
+					<visible>$EXP[BingieCanMoveOrDelete]</visible>
 				</control>
                 
                 <!--close button-->

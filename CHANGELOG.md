@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.11 beta for Kodi 22 Piers
+
+- My List keeps its original grid with one widget. Add a second widget for separate horizontal rows. You can rename, reorder and delete rows in **Skin settings → Configure shortcuts → Customize my list hub**.
+- Removing a row keeps the remaining widget’s source and display settings. Empty folders don’t block navigation to other rows. Choosing **None** clears the source and leaves the slot available in the editor.
+
 ## 2.1.0.10 beta for Kodi 22 Piers
 
 - Fix remote navigation in **Skin settings → Home screen layout → Search**. With Bingie Companion enabled on Android, focus could get stuck between **Set up voice search** and **Enable option for a complete keyboard**.

@@ -155,7 +155,8 @@
     <!-- Skin Shortcuts v3 keeps complete commands in action. Its path is only the content argument. -->
     <expression name="BingieWidgetMenu">String.IsEqual(Window.Property(skinshortcuts-menutype),widgets) | String.EndsWith(Window.Property(menuname),.widgets)</expression>
     <expression name="BingieSearchMenu">String.IsEqual(Window.Property(menuname),searchmenu) | String.IsEqual(Window.Property(menuname),tmdbsearchmenu)</expression>
-    <expression name="BingieSingleRow">String.IsEqual(Window.Property(menuname),somethinghub) | String.IsEqual(Window.Property(menuname),mylisthub)</expression>
+    <expression name="BingieSingleRow">String.IsEqual(Window.Property(menuname),somethinghub)</expression>
+    <expression name="BingieCanMoveOrDelete">!$EXP[BingieSingleRow] + [!String.IsEqual(Window.Property(menuname),mylisthub) | Integer.IsGreater(Container(211).NumItems,1)]</expression>
     <expression name="BingieRowOptions">$EXP[BingieWidgetMenu] | $EXP[BingieSearchMenu]</expression>
 
     <expression name="BingieSpotlightMenu">!Skin.HasSetting(DisableSpotlightContent) + [String.EndsWith(Window.Property(menuname),.widgets) | String.IsEqual(Window.Property(menuname),customhub) | String.IsEqual(Window.Property(menuname),moviehub) | String.IsEqual(Window.Property(menuname),tvshowhub) | String.IsEqual(Window.Property(menuname),newhub) | String.IsEqual(Window.Property(menuname),musichub)]</expression>

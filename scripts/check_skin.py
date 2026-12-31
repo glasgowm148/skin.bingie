@@ -14,8 +14,11 @@ def unresolved(folder):
     # so a typo fails the source check and an absent generated include still fails in Kodi.
     templates = folder.parent / 'shortcuts/templates.xml'
     if templates.is_file():
-        for template in ET.parse(templates).findall('template[@include]'):
+        schema = ET.parse(templates)
+        for template in schema.findall('template[@include]'):
             definitions.add('skinshortcuts-template-' + template.get('include'))
+        for submenu in schema.findall('submenu[@include]'):
+            definitions.add('skinshortcuts-' + submenu.get('include'))
     for path in folder.glob('*.xml'):
         tree = ET.parse(path)
         for node in tree.iter('include'):

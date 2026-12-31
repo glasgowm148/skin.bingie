@@ -4,6 +4,7 @@ Run with --download, a local --archive, or --generated to inspect a clean render
 Only import the verified upstream archive. Never write generated XML into the skin.
 """
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import re
@@ -47,6 +48,28 @@ def rows(output, name, content='widget_base'):
     template = output['skinshortcuts-template-' + name]
     return [{p.get('name'): p.get('value') for p in row.findall('param')}
             for row in template.findall(f"include[@content='{content}']")]
+
+
+def my_list_layout(output):
+    """Follow the generated parameter scopes, where Kodi keeps the first value per name."""
+    skin = ROOT / '1080i'
+    call = ET.parse(skin / 'IncludesHomeBingie.xml').find(
+        ".//include[@content='skinshortcuts-template-mylistview']")
+    # Each scope expands references in the entire subtree in one pass.
+    node = deepcopy(output[call.get('content')])
+    for layer in ('MyListParameters', 'MyListParameters', 'MyListView'):
+        params = {}
+        for p in call.findall('param'):
+            params.setdefault(p.get('name'), p.get('value'))
+        node = node.find(f"include[@content='{layer}']")
+        for p in node.iter('param'):
+            for key, value in p.items():
+                p.set(key, re.sub(r'\$PARAM\[([^]]+)\]', lambda m: params.get(m[1], ''), value))
+        call = node
+    params = {p.get('name'): p.get('value') for p in node.findall('param')}
+    selector = ET.parse(skin / 'IncludesHomeWidgets.xml').find("include[@name='MyListView']")
+    require(selector.findtext('definition/include') == '$PARAM[rows]', 'My List selector missing')
+    return params.get('rows', selector.find("param[@name='rows']").get('default'))
 
 
 def search_rows(output, name='search'):
@@ -113,6 +136,7 @@ def check_defaults(path):
             music = name == 'musichub'
             require(item['widgetTarget'] == ('music' if music else 'videos'), name)
             require(item['widgetStyle'] == ('widget_layout_square' if music else 'widget_layout_default'), name)
+    require(my_list_layout(output) == 'skinshortcuts-template-mylisthub', 'Default My List must be a grid')
     mylist, = rows(output, 'mylisthub')
     require((mylist['widgetid'], mylist['container'], mylist['widgetPath']) ==
             ('1520', 'panel', '$VAR[Path_MyList]'), 'My List panel missing')
@@ -203,6 +227,44 @@ def exercise_editor(folder):
     require(manager.save(), 'Saving reset failed')
     SkinConfig.load(SHORTCUTS, userdata_path=str(profile)).build_includes(xml)
     require(xml.read_bytes() == defaults, 'Reset did not reproduce default layout')
+
+    # None clears a source but keeps its position. The editor can also delete the original row.
+    def check_my_list(expected):
+        require(manager.save(), 'Saving My List failed')
+        SkinConfig.load(SHORTCUTS, userdata_path=str(profile)).build_includes(xml)
+        result = includes(xml)
+        layout = 'mylistrows' if len(expected) > 1 else 'mylisthub'
+        require(my_list_layout(result) == 'skinshortcuts-template-' + layout, 'Wrong My List layout')
+        widgets = rows(result, layout)
+        require([(r['widgetName'], r['widgetPath']) for r in widgets] == expected, 'My List order or source')
+        if len(expected) == 1:
+            require(widgets[0]['widgetid'] == '1520' and widgets[0]['container'] == 'panel', 'Lost grid')
+        else:
+            headers = rows(result, layout, 'widget_header_multi')
+            ids = [r['widgetid'] for r in widgets]
+            require(len(set(ids)) == len(expected) and ids == [h['widgetid'] for h in headers], 'My List IDs')
+            require([h['widgetName'] for h in headers] == [h for h, _ in expected], 'My List labels')
+            idle = result['skinshortcuts-template-mylistidle']
+            require([n.text for n in idle] == [f'!Container({i}).IsUpdating' for i in ids], 'Loading checks')
+
+    movie = ('Movies', 'videodb://movies/titles/')
+    tv = ('Shows', 'videodb://tvshows/titles/')
+    manager.set_label('mylisthub', 'row-1', movie[0])
+    manager.set_custom_property('mylisthub', 'row-1', 'widgetPath', movie[1])
+    manager.add_item('mylisthub', item=MenuItem(name='tv', label=tv[0], properties={'widgetPath': tv[1]}))
+    check_my_list([movie, tv])
+    manager.move_item('mylisthub', 'tv', -1)
+    manager.add_item('mylisthub', after_index=0, item=MenuItem(name='blank', label='No source'))
+    check_my_list([tv, movie])
+    manager.remove_item('mylisthub', 'tv')
+    check_my_list([movie])
+    manager.remove_item('mylisthub', 'row-1')
+    manager.set_custom_property('mylisthub', 'blank', 'widgetPath', tv[1])
+    check_my_list([('No source', tv[1])])
+    manager.reset_menu('mylisthub')
+    require(manager.save(), 'Resetting My List failed')
+    SkinConfig.load(SHORTCUTS, userdata_path=str(profile)).build_includes(xml)
+    require(xml.read_bytes() == defaults, 'My List did not reset to the original panel')
 
     # Exercise recovery only in the disposable profile. v3 owns the backup and fallback.
     profile.write_text('{broken', encoding='utf-8')

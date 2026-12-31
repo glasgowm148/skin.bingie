@@ -749,7 +749,7 @@
             <control type="grouplist" id="77777">
                 <animation time="300" effect="fade" start="100" end="70" reversible="true" easing="inout" condition="$EXP[IsMainMenuOpened] + !$EXP[IsPlayingRecognizedContent]">Conditional</animation>
                 <animation effect="slide" end="0,38" time="300" condition="$EXP[IsCurrentWidgetSpotlight]">Conditional</animation>
-                <animation effect="slide" end="0,42" time="0" condition="Window.IsActive(1114)">Conditional</animation>
+                <animation effect="slide" end="0,42" time="0" condition="Window.IsActive(1114) + Control.IsVisible(1520)">Conditional</animation>
                 <usecontrolcoords>true</usecontrolcoords>
                 <top>564</top>
                 <include condition="Window.IsActive(Home) | $EXP[IsBingieHubsActive]">Fixed_Focus_Bottom</include>
@@ -771,7 +771,10 @@
                 <include condition="Window.IsActive(1111)">skinshortcuts-template-moviehub</include>
                 <include condition="Window.IsActive(1112)">skinshortcuts-template-newhub</include>
                 <include condition="Window.IsActive(1113)">skinshortcuts-template-customhub</include>
-                <include condition="Window.IsActive(1114)">skinshortcuts-template-mylisthub</include>
+                <!-- Keep nested references intact until the generated layout receives its parameters. -->
+                <include condition="Window.IsActive(1114)" content="skinshortcuts-template-mylistview">
+                    <param name="ref" value="$PARAM" />
+                </include>
                 <include condition="Window.IsActive(1120)">skinshortcuts-template-musichub</include>
             </control>
 

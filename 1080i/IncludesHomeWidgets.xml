@@ -602,6 +602,23 @@
         <width>100%</width>
     </include>
 
+    <!-- Resolve the source and slot parameters before choosing a single
+         layout. The unused layout never starts any widget requests. -->
+    <include name="MyListParameters">
+        <include content="MyListContents">
+            <nested />
+        </include>
+    </include>
+    <include name="MyListContents">
+        <nested />
+    </include>
+    <include name="MyListView">
+        <param name="rows" default="skinshortcuts-template-mylisthub" />
+        <definition>
+            <include>$PARAM[rows]</include>
+        </definition>
+    </include>
+
     <include name="widget_header_multi">
         <control type="group" id="20$PARAM[widgetid]">
             <visible>Container($PARAM[widgetid]).IsUpdating + Control.IsVisible($PARAM[widgetid]) | Integer.IsGreater(Container($PARAM[widgetid]).NumItems,0)</visible>

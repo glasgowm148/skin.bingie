@@ -346,7 +346,7 @@
 
     <menu name="mylisthub" type="widgets">
         <allow widgets="true" backgrounds="false" submenus="false" />
-        <item name="row-1" required="true">
+        <item name="row-1">
             <label>$LOCALIZE[31534]</label>
             <property name="widgetPath">$VAR[Path_MyList]</property>
             <property name="widgetTarget">videos</property>
