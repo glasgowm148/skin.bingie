@@ -123,6 +123,25 @@ class RepositoryTest(unittest.TestCase):
                                  path.with_suffix('.zip.sha256').read_text().strip())
             self.assertEqual((data / channel.repo_id / name).read_bytes(), installer.read_bytes())
 
+    def test_repository_previews_match_their_channel_and_are_not_duplicated(self):
+        for channel in (repo.OMEGA, repo.PIERS):
+            folder = self.base / channel.feed
+            folder.mkdir()
+            manifest = ET.fromstring("""<addon id="skin.bingie">
+              <extension point="xbmc.addon.metadata"><assets><icon>resources/icon.png</icon></assets></extension>
+            </addon>""")
+            repo.add_previews(manifest, channel, folder)
+            assets = manifest.find('extension/assets')
+            self.assertEqual(assets.findtext('icon'), 'resources/icon.png')
+            paths = [e.text for e in assets.findall('screenshot')]
+            self.assertEqual(paths, [f'resources/{channel.feed}-home.jpg',
+                                     f'resources/{channel.feed}-menu.jpg',
+                                     'resources/experience-options.png'])
+            for filename in paths:
+                self.assertTrue((folder / filename).is_file())
+            repo.add_previews(manifest, channel, folder)
+            self.assertEqual([e.text for e in assets.findall('screenshot')], paths)
+
     def test_repository_revision_only_changes_official_minimums(self):
         data = package('2.0.2.9', '5.17.0', dependencies=(
             '<import addon="plugin.program.autocompletion" version="2.1.3"/>'

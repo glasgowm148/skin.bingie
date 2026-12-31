@@ -199,6 +199,21 @@ def installer(channel, site):
     return addon, package.name
 
 
+def add_previews(manifest, channel, folder):
+    """Serve previews on the repository information screen without changing the ZIP."""
+    assets = manifest.find("./extension[@point='xbmc.addon.metadata']/assets")
+    if assets is None or assets.find('screenshot') is not None:
+        return
+    sources = (ROOT / 'repository/previews' / f'{channel.feed}-home.jpg',
+               ROOT / 'repository/previews' / f'{channel.feed}-menu.jpg',
+               ROOT / 'docs/screenshots/experience-options.png')
+    dest = folder / 'resources'
+    dest.mkdir(exist_ok=True)
+    for source in sources:
+        shutil.copyfile(source, dest / source.name)
+        ET.SubElement(assets, 'screenshot').text = 'resources/' + source.name
+
+
 def build(releases, site, fetch=download):
     # Never package an old build, the checkout, or a directory of cached downloads.
     site.mkdir(parents=True, exist_ok=False)
@@ -217,6 +232,7 @@ def build(releases, site, fetch=download):
                 path = folder / art
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(archive.read('skin.bingie/' + art))
+        add_previews(current, channel, folder)
         repo, filename = installer(channel, site)
         write_index(feed, [repo, current, companion(feed, fetch)])
         page = template.substitute(

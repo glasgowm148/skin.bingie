@@ -22,9 +22,13 @@ In [Validate skin](https://github.com/glasgowm148/skin.bingie/actions/workflows/
 
 ## Repository builds
 
-Kodi prefers its official versions of Studio Icons and AutoCompletion. The original Bingie manifests require newer packages from Matke, so a clean Kodi installation rejects the skin. The publisher verifies the release ZIP first, then writes a separate `+repo.1` ZIP with the minimums set to `0.0.24` and `2.1.2` respectively. Kodi sees the same manifest in the package and the index. No other files in the skin change.
+Kodi prefers its official versions of Studio Icons and AutoCompletion. The original Bingie manifests require newer packages from Matke, so a clean Kodi installation rejects the skin. The publisher verifies the release ZIP first, then writes a separate `+repo.1` ZIP with the minimums set to `0.0.24` and `2.1.2` respectively. The version and requirements in the index match the ZIP. No other files in the skin change.
 
 GitHub retains the original ZIP and checksum. The repository serves the original ZIP when the manifest already uses the official minimums, as in Omega 2.0.2.21 and Piers 2.1.0.9. Its SHA-256 endpoint returns only the digest. An unfamiliar requirement fails publication for review. Change the repository revision suffix if you change the package recipe for an existing release.
+
+## Repository previews
+
+Kodi shows the screenshots listed in the catalogue before installation. The publisher adds two [clean-profile screenshots](https://github.com/glasgowm148/skin.bingie/actions/runs/52947730592) per channel from `repository/previews` and the generic Experience options screenshot from `docs/screenshots`. These catalogue images do not change the skin ZIP or its version. Use only disposable profiles with no household data when refreshing them.
 
 ## Update the optional companion
 
