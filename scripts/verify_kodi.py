@@ -225,9 +225,18 @@ class Session:
             self.window(12005)
             self.wait('local video started', lambda: self.visible('Player.HasVideo'))
             player, = self.rpc('Player.GetActivePlayers')
-            self.rpc('Player.PlayPause', {'playerid': player['playerid'], 'play': False})
+            player_id = player['playerid']
+
+            def playing():
+                state = self.rpc('Player.GetProperties', {'playerid': player_id, 'properties': ['time', 'speed']})
+                return state['speed'] == 1 and state['time']['seconds'] >= 2
+
+            # HasVideo can precede the first frame. Exiting immediately can stop the
+            # clip while TMDb Bingie Helper still handles the initial AV callbacks.
+            self.wait('two seconds of local playback before pausing', playing)
+            self.rpc('Player.PlayPause', {'playerid': player_id, 'play': False})
             self.wait('clip paused', lambda: self.visible('Player.Paused'))
-            return player['playerid']
+            return player_id
 
         # Bingie intentionally stops on leaving fullscreen by default. Check both choices.
         setting = 'Skin.HasSetting(ForceVideoPlaybackStop)'
