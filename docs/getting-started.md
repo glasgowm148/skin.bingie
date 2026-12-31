@@ -1,0 +1,97 @@
+# Set up Bingie with your video add-on
+
+Already installed? [Replace a Home row](#build-home) · [Search your add-on](#search) · [Keep your progress](#watch-history) · [Let an agent help](#use-an-agent)
+
+A **widget** is a row on Home. It shows the contents of a folder in your add-on or Kodi library. Start with one folder you can play from. You only need your remote. Trakt, Kodi Manager and Bingie Companion are optional.
+
+## Install Bingie
+
+**Coming from Matke or BigMoco?** This fork uses the same skin ID and replaces that installation. Keep your old ZIP and back up each profile’s skin settings and Skin Shortcuts data. Kodi 22 starts with fresh menus. [Back up before switching to Kodi 22](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
+
+1. In **Settings → File manager → Add source**, enter `https://glasgowm148.github.io/skin.bingie/` and name it **Bingie**.
+2. Open **Add-ons → Install from zip file → Bingie**. If prompted, allow **Unknown sources** for this install. Choose the repository ZIP for your version.
+
+   | Kodi | ZIP location | Repository |
+   | --- | --- | --- |
+   | 21 Omega | Top level | Bingie Experience Repository |
+   | 22 Piers | `kodi-22-beta` folder | Bingie Experience Beta Repository |
+
+3. Open **Install from repository**, choose the matching repository, then **Look and feel → Skin → Bingie Experience → Install**. Keep Kodi’s official repository enabled. Accept the dependencies and choose **Yes** to switch and keep the skin.
+4. To skip adding a local library, choose **Keep my current settings** and **Get started with Bingie**.
+
+If you already have Bingie, choose this repository under **Versions** on the skin’s add-on screen. Keep auto-updates enabled to follow that channel.
+
+## Build Home
+
+Open **Add-ons → Video add-ons** and find a folder you like in your add-on. Check that it lists titles and plays one. Stop playback before editing.
+
+### Open the Home editor
+
+1. From Home, press **Left** to open the sidebar. Go down to **Settings → Skin settings → Configure shortcuts**.
+2. Press **Right** and choose **Edit menu shortcuts and home widgets**.
+3. The editor can open on **Search**. Press **Left**, highlight **Home** in the left column, then **Right → Widgets**. The editor below is on Kodi 22.
+
+![Home selected on the left and Widgets highlighted on the right](screenshots/guide-home.jpg)
+
+### Replace a preset or add a row
+
+1. Choose **Add** to keep your presets while you try this. To replace one, highlight it on the left and choose **Change widget** on the right.
+2. Choose **Add-On → Video Add-On**. Pick the entry with the arrow, then your add-on and the folder you tested. To practise with a built-in option, use **TMDb Bingie Helper → Movies → Popular**. For Umbrella or Fen Light+, browse inside your own add-on.
+3. Inside that folder, choose **Create menu item to here**. The wording is the same on both versions.
+
+   **Kodi 21** may only show two entries. Press **Down** once from `..` and select the second one. It’s fine if you see no films here.
+
+   ![Kodi 21 shows Create menu item to here just below the parent directory](screenshots/guide-folder-21.jpg)
+
+   **Kodi 22** shows the folder option above the first title. Select it, then choose the content type if asked. For the Popular example choose **Movies**.
+
+   ![Kodi 22 shows Create menu item to here above the first film](screenshots/guide-folder.jpg)
+
+4. Use **Set label** to rename the row and **Move up** until it’s first. **Disable shortcut** hides an unwanted row without deleting it.
+5. Press **Back** to leave the widget editor, then **Back** again to leave the menu editor. Return to Home and allow a few seconds for the new row to load. [See the finished row](screenshots/guide-result.jpg).
+
+The **Popular** example loads posters without a Trakt account. Playing a film from TMDb Bingie Helper requires a configured player.
+
+Three useful starting rows are **Continue watching**, **Movies** and **Next episodes**. Use the folders your add-on actually provides. Movies and Shows have separate hub editors under **Configure shortcuts**.
+
+## Search
+
+Bingie’s keyboard starts with Kodi library searches if you have movies or shows in your library. Otherwise it uses TMDb. **Configure shortcuts → Customize search menu** changes the results rows. Adding a widget won’t redirect the keyboard to Umbrella or Fen Light+.
+
+To search your add-on directly, open **Video add-ons → your add-on → Search**. If its context menu offers **Add to favourites**, save it and reopen it from Favourites. Check that it asks for a new title. If it repeats a saved query, save the parent folder instead.
+
+For optional [Android voice search](https://github.com/glasgowm148/bingie-companion#voice-search), go to **Skin settings → Home screen layout**, scroll to **Search** and enable **Show voice search button (Bingie Companion)**. From the letter **a**, press **Up** twice and select **Search by voice**. The remote’s mic button uses a separate Android assistant setting.
+
+## Watch history
+
+Use the same source for playback and progress.
+
+- **With Trakt**, connect it in the video add-on and point a widget at its progress folder.
+- **Without Trakt**, use your add-on’s local history if it has one. For files in your Kodi library, Kodi keeps watched marks and resume points.
+
+Stop partway through an episode. Check the original folder, then restart Kodi and check the row. If the folder is empty, check the add-on and active profile. If only the widget is empty, choose **Change widget** and select the folder again.
+
+## Use an agent
+
+For a Shield or [supported Android TV device](https://github.com/glasgowm148/nvidia-MCP/blob/main/docs/android-tv.md), use an assistant that can run commands on your computer and connect to local MCP tools. Keep the remote handy for pairing. Clone [nvidia-MCP](https://github.com/glasgowm148/nvidia-MCP) with `git clone https://github.com/glasgowm148/nvidia-MCP.git` or let your agent do it.
+
+Copy this prompt into the assistant.
+
+```text
+Help me set up Bingie. Clone https://github.com/glasgowm148/nvidia-MCP
+if needed. Follow “One prompt for both” in its README to connect nvidia-MCP
+and Kodi Manager. Use the guide at
+https://github.com/glasgowm148/skin.bingie/blob/main/docs/getting-started.md
+
+Ask which TV, profile and video add-on I use. Guide me through pairing privately.
+Before screen changes, verify Kodi is idle and Kodi or the launcher is in front.
+Back up my layout and confirm the backup succeeded.
+Find real progress, movie and TV folders. Show me the proposed changes first.
+
+After approval, use remote buttons and Kodi’s menu editor. Check each new row
+on Home. Keep my history, Trakt settings and Search. Help me reach my add-on’s
+own search. If you can’t navigate, walk me through it. Never guess plugin URLs
+or edit layout files directly. Explain how to undo changes when done.
+```
+
+Kodi Manager 0.7.45 limits [direct layout editing](https://github.com/glasgowm148/kodi-manager/blob/main/docs/compatibility.md) to specific reviewed files. Use the TV editor for these releases. Keep passwords, tokens and backups private.

@@ -17,6 +17,8 @@ https://glasgowm148.github.io/skin.bingie/
 
 Use the repository for a fresh install or automatic updates. The skin ZIP alone requires the Bingie helpers to be installed or available from a repository. GitHub’s **Source code** ZIP is for developers. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
 
+**[Set up Home, search and watch history](docs/getting-started.md)** · Replace a preset row with a folder from your video add-on. Includes screenshots and a setup prompt for an AI assistant.
+
 ## What we've added
 
 **[2.0.2.22 for Kodi 21](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.22)** fixes a remote navigation problem in Search settings on Android. With Companion enabled, the selection could get stuck between voice setup and keyboard options. [Full changelog](CHANGELOG.md)
