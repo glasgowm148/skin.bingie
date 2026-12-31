@@ -12,14 +12,14 @@ https://glasgowm148.github.io/skin.bingie/
 
 | Kodi version | Choose in File Manager | Original GitHub ZIP |
 | --- | --- | --- |
-| 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.6 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.6/skin.bingie-2.0.2.6.zip) |
-| 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.8 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip) |
+| 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.21 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.21/skin.bingie-2.0.2.21.zip) |
+| 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.9 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.9/skin.bingie-2.1.0.9.zip) |
 
-Choose the repository for a fresh install or automatic updates. The original ZIPs require Matke’s studio icons and autocomplete packages and do not subscribe you to updates. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
+Use the repository for a fresh install or automatic updates. The skin ZIP alone requires the Bingie helpers to be installed or available from a repository. GitHub’s **Source code** ZIP is for developers. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
 
 ## What we've added
 
-**Version 2.0.2.21 beta** is an unpublished candidate. Building this branch produces `skin.bingie-2.0.2.21.zip`. The table above links to the current releases. [Changelog](CHANGELOG.md)
+**[2.0.2.21 for Kodi 21](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.21)** fixes a blank Home screen after setup, recovers from a stalled intro and accepts Kodi’s official Studio Icons and AutoCompletion packages. [Full changelog](CHANGELOG.md)
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.
@@ -63,7 +63,7 @@ This fork shares the `skin.bingie` ID with Matke's and BigMoco's versions. Insta
 
 Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and AutoCompletion. The other Bingie helpers download directly from [Matke's repository](https://github.com/matke-84/repository.bingie). No second File Manager source is needed. If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
 
-**Why do some versions end in `+repo.1`?** Older repository builds lowered two minimum dependency versions to accept Kodi’s official packages. The next Omega and Piers builds already accept them.
+**Why do some versions end in `+repo.1`?** Older repository builds lowered two minimum dependency versions to accept Kodi’s official packages. The current Omega and Piers ZIPs already accept them and match the downloads on GitHub.
 
 **Optional extras.** Choose **Program add-ons → Bingie Companion** in the same repository for guide controls and profile-local widgets. [Android voice search](https://github.com/glasgowm148/bingie-companion#voice-search) also needs the separate Android app and Kodi Manager. Typed search works without them.
 
