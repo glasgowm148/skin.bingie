@@ -61,6 +61,17 @@ def pvr_hub_paths(root, livetv, addon, kids):
 
 
 class SkinTests(unittest.TestCase):
+    def test_hidden_artwork_skips_navigation_items(self):
+        text = (ROOT / '1080i/IncludesBackgroundBuilding.xml').read_text()
+        marker = '<variable name="ItemArtContentRandomizer">'
+        start = text.index(marker)
+        end = text.index('</variable>', start)
+        body = text[start:end]
+        self.assertIn('!String.IsEqual(ListItem.Property(DBTYPE),category)', body)
+        self.assertLess(
+            body.index('!String.IsEqual(ListItem.Property(DBTYPE),category)'),
+            body.index('ListItem.Property(path2)'))
+
     def test_release_documentation_matches_the_packaged_version(self):
         version = ET.parse(ROOT / 'addon.xml').getroot().get('version')
         readme = (ROOT / 'README.md').read_text()

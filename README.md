@@ -19,7 +19,7 @@ Choose the repository for a fresh install or automatic updates. The original ZIP
 
 ## What we've added
 
-**Version 2.0.2.18 beta** is an unpublished development build. Building this branch produces `skin.bingie-2.0.2.18.zip`. Some features below are newer than the published Omega skin. See the [changelog](CHANGELOG.md) for version details.
+**Version 2.0.2.19 beta** is an unpublished development build. Building this branch produces `skin.bingie-2.0.2.19.zip`. Some features below are newer than the published Omega skin. See the [changelog](CHANGELOG.md) for version details.
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.
@@ -95,7 +95,7 @@ python scripts/build_skin.py
 
 The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.18.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.19.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
 
 Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
 

@@ -2,6 +2,7 @@
 
 ## Unreleased tooling
 
+- Guard hidden artwork lookups from treating the menu navigation flag `return` as a folder when leaving Movies for Home.
 - Publish separate Kodi 21 and Kodi 22 beta repositories from verified GitHub releases. [Install via File Manager](README.md#install) for updates.
 - Stream large media files and ZIP checksums during packaging.
 - Stage and check each render dependency before installation. Limit both the time and bytes spent waiting for a Kodi reply, including interleaved notifications.
