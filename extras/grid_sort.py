@@ -13,6 +13,17 @@ CHOICES = [('none', 'ascending'), ('title', 'ascending'), ('title', 'descending'
            ('rating', 'descending'), ('rating', 'ascending')]
 
 
+def full_list_url(source, method, order):
+    # Only providers that explicitly support the contract receive a new query.
+    # Preserve filters, repeated keys and percent-encoding byte for byte.
+    url = urlsplit(source)
+    fields = [p for p in url.query.split('&') if p and p.partition('=')[0]
+              not in ('page', 'new_page', 'bingie_sort', 'bingie_cursor')]
+    direction = 'desc' if order == 'descending' else 'asc'
+    fields.append(f'bingie_sort={method}.{direction}')
+    return url._replace(query='&'.join(fields)).geturl()
+
+
 def sort_grid(window, current, index):
     if not 0 <= index < len(CHOICES):
         return
@@ -21,12 +32,24 @@ def sort_grid(window, current, index):
         if index == 0 or not path.startswith('plugin://'):
             return
         window.clearProperty('GridHistory')
+        scope = xbmc.getInfoLabel('Container.Property(Bingie.Sort)')
+        window.setProperty('GridScope', scope if scope in ('all', 'rating') else 'page')
+        window.setProperty('GridSource', path)
         window.setProperty('GridPath', path)
         window.setProperty('GridHeading', xbmc.getInfoLabel('Container.PluginCategory')
                            or xbmc.getInfoLabel('Container.FolderName'))
     elif window.getProperty('GridIndex') == str(index):
         return
     method, order = CHOICES[index]
+    scope = window.getProperty('GridScope')
+    if scope == 'all' or (scope == 'rating' and method in ('rating', 'none')):
+        # A new global ranking has different page boundaries. Start at its
+        # first item and leave it in provider order, including across Back.
+        source = window.getProperty('GridSource')
+        target = source if not index else full_list_url(source, method, order)
+        window.clearProperty('GridHistory')
+        window.setProperty('GridPath', target)
+        method, order = CHOICES[0]
     window.setProperty('GridLabel', xbmc.getLocalizedString(31588 + index))
     window.setProperty('GridIndex', str(index))
     window.setProperty('GridSort', method)

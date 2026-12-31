@@ -122,15 +122,23 @@
         <content target="videos" browse="never" sortby="$INFO[Window.Property(GridSort)]" sortorder="$INFO[Window.Property(GridOrder)]">$INFO[Window.Property(GridPath)]</content>
     </include>
     <variable name="PosterGridHeading">
-        <value condition="Window.IsActive(1172)">$INFO[Window(1172).Property(GridHeading)]</value>
+        <value condition="Window.IsActive(1172)">$INFO[Window(1172).Property(GridHeading)]$INFO[Container(526).ListItem.Property(Bingie.Total), · ]$INFO[Container(526).ListItem.Property(Bingie.Score), · ]</value>
         <value>$VAR[BingieMainContentHeader]</value>
     </variable>
     <expression name="GridSortable">Window.IsActive(Videos) + Control.IsVisible(526) + Integer.IsGreater(Container(526).NumItems,1) + [Container.Content(movies) | Container.Content(tvshows)]</expression>
     <expression name="GridPageSort">Window.IsActive(1172) | [$EXP[GridSortable] + !Control.IsEnabled(3) + String.StartsWith(Container.FolderPath,plugin://)]</expression>
     <expression name="GridNativeSort">$EXP[GridSortable] + Control.IsEnabled(3)</expression>
+    <expression name="GridAllSort">[Window.IsActive(Videos) + String.IsEqual(Container.Property(Bingie.Sort),all)] | [Window.IsActive(1172) + String.IsEqual(Window(1172).Property(GridScope),all)]</expression>
+    <expression name="GridRatingSort">[Window.IsActive(Videos) + String.IsEqual(Container.Property(Bingie.Sort),rating)] | [Window.IsActive(1172) + String.IsEqual(Window(1172).Property(GridScope),rating)]</expression>
+    <variable name="GridSortAction">
+        <value condition="$EXP[GridAllSort]">$LOCALIZE[31595]</value>
+        <value condition="$EXP[GridRatingSort] + Window.IsActive(1172) + Integer.IsGreater(Window(1172).Property(GridIndex),4)">$LOCALIZE[31595]</value>
+        <value condition="$EXP[GridRatingSort] + [Window.IsActive(Videos) | String.IsEqual(Window(1172).Property(GridIndex),0)]">$LOCALIZE[31596]</value>
+        <value>$LOCALIZE[31587]</value>
+    </variable>
     <variable name="GridSortLabel">
-        <value condition="Window.IsActive(1172)">$LOCALIZE[31587] · $INFO[Window(1172).Property(GridLabel)]</value>
-        <value condition="$EXP[GridPageSort]">$LOCALIZE[31587] · $LOCALIZE[31588]</value>
+        <value condition="Window.IsActive(1172)">$VAR[GridSortAction] · $INFO[Window(1172).Property(GridLabel)]</value>
+        <value condition="$EXP[GridPageSort]">$VAR[GridSortAction] · $LOCALIZE[31588]</value>
         <value>$INFO[Control.GetLabel(3)]</value>
     </variable>
     <variable name="GridSortArrowColor">

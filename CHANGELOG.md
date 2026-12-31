@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.13 beta for Kodi 22 Piers
+
+- In **View more**, press **Up** and choose **Highest rated** to start with the best-rated titles from the entire list. **Sort all** works with Trakt Popular, Trending, watchlists, collections, curated lists and TMDb Discover in [TMDb Bingie Helper 1.0.3.1](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.1).
+- See the source’s score above the posters. Change the sort to start at page one, or choose **Original order** to restore the feed. Home widgets keep their order. **Sort page** remains available for folders that only provide one page at a time.
+
 ## 2.1.0.12 beta for Kodi 22 Piers
 
 - Choose an order above the movie or TV posters. Press **Up** from the first row. Kodi libraries keep their usual sort methods and direction control.

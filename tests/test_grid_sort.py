@@ -64,6 +64,43 @@ class GridSortTests(unittest.TestCase):
         self.invoke(10025, 'sort', '5')
         self.assertFalse(self.state.get('GridHistory'))
 
+    def test_full_list_sort_is_applied_before_paging(self):
+        self.info['Container.Property(Bingie.Sort)'] = 'all'
+        source = SOURCE + '&filter=history%26family&page=4'
+        self.info['Container.FolderPath'] = source
+        self.invoke(10025, 'sort', '6')
+        first = SOURCE + '&filter=history%26family&bingie_sort=rating.desc'
+        self.assertEqual(self.state['GridPath'], first)
+        self.assertEqual(self.state['GridSort'], 'none')
+        self.info['Container(526).ListItem.FolderPath'] = first + '&page=2'
+        self.invoke(11172, 'next')
+        self.assertTrue(self.state['GridHistory'])
+        self.invoke(11172, 'sort', '2')
+        self.assertEqual(self.state['GridPath'], first.replace('rating.desc', 'title.asc'))
+        self.assertFalse(self.state.get('GridHistory'))
+        self.invoke(11172, 'sort', '1')
+        self.assertEqual(self.state['GridPath'], source)
+        self.assertFalse(self.state.get('GridHistory'))
+
+    def test_mixed_capabilities_only_send_supported_sorts(self):
+        self.info['Container.Property(Bingie.Sort)'] = 'rating'
+        self.info['Container.FolderPath'] = SOURCE + '&new_page=3'
+        self.invoke(10025, 'sort', '2')
+        self.assertEqual(self.state['GridPath'], self.info['Container.FolderPath'])
+        self.assertEqual(self.state['GridSort'], 'title')
+        self.invoke(11172, 'sort', '7')
+        self.assertEqual(self.state['GridPath'], SOURCE + '&bingie_sort=rating.asc')
+        self.assertEqual(self.state['GridSort'], 'none')
+        self.invoke(11172, 'sort', '1')
+        self.assertEqual(self.state['GridPath'], self.info['Container.FolderPath'])
+
+    def test_unknown_provider_does_not_get_rewritten(self):
+        self.info['Container.Property(Bingie.Sort)'] = 'unknown'
+        self.invoke(10025, 'sort', '6')
+        self.assertEqual(self.state['GridScope'], 'page')
+        self.assertEqual(self.state['GridPath'], SOURCE)
+        self.assertEqual(self.state['GridSort'], 'rating')
+
     def test_ignore_other_windows_invalid_selections_and_external_pagers(self):
         for value in ('', '0', '1', '8', 'bad'):
             self.invoke(10025, 'sort', value)

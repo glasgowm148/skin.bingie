@@ -26,6 +26,11 @@
                         <left>16</left><width>372</width><height>56</height>
                         <font>Reg28</font><label>$INFO[ListItem.Label]</label><textcolor>FFFFFFFF</textcolor>
                     </control>
+                    <control type="label">
+                        <visible>$EXP[GridRatingSort]</visible>
+                        <left>280</left><width>105</width><height>56</height><align>right</align>
+                        <font>Bold25</font><label>$INFO[ListItem.Label2]</label><textcolor>FFFFFFFF</textcolor>
+                    </control>
                 </itemlayout>
                 <focusedlayout width="404" height="56">
                     <control type="image">
@@ -36,15 +41,20 @@
                         <left>16</left><width>372</width><height>56</height>
                         <font>Bold28</font><label>$INFO[ListItem.Label]</label><textcolor>FF151515</textcolor>
                     </control>
+                    <control type="label">
+                        <visible>$EXP[GridRatingSort]</visible>
+                        <left>280</left><width>105</width><height>56</height><align>right</align>
+                        <font>Bold25</font><label>$INFO[ListItem.Label2]</label><textcolor>FF151515</textcolor>
+                    </control>
                 </focusedlayout>
                 <content>
                     <item><label>31588</label></item>
-                    <item><label>31589</label></item>
-                    <item><label>31590</label></item>
-                    <item><label>31591</label></item>
-                    <item><label>31592</label></item>
-                    <item><label>31593</label></item>
-                    <item><label>31594</label></item>
+                    <item><label>31589</label><label2>31597</label2></item>
+                    <item><label>31590</label><label2>31597</label2></item>
+                    <item><label>31591</label><label2>31597</label2></item>
+                    <item><label>31592</label><label2>31597</label2></item>
+                    <item><label>31593</label><label2>31598</label2></item>
+                    <item><label>31594</label><label2>31598</label2></item>
                 </content>
             </control>
         </control>
