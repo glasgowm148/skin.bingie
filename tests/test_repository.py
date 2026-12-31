@@ -77,6 +77,27 @@ class RepositoryTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             repo.versions(self.releases[1:], repo.OMEGA)
 
+    def test_install_docs_match_the_file_manager_source(self):
+        site = self.base / 'site'
+        repo.build(self.releases, site, self.fetch)
+        readme = (repo.ROOT / 'README.md').read_text(encoding='utf-8')
+        guide = repo.ROOT / 'docs/getting-started.md'
+        self.assertIn('](docs/getting-started.md)', readme)
+        for page in (repo.ROOT / 'README.md', guide):
+            text = page.read_text(encoding='utf-8')
+            self.assertIn(f'`{repo.SITE}`', text, page)
+            for link in re.findall(r'\]\(([^)\s:#]+)(?:#[^)]*)?\)', text):
+                self.assertTrue((page.parent / link).exists(), f'{page.name} links to {link}')
+        for channel in (repo.OMEGA, repo.PIERS):
+            folder = site / channel.folder
+            installer, = folder.glob('*.zip')
+            self.assertIn(installer.name, readme)
+            target = channel.folder + '/' if channel.folder else installer.name
+            self.assertIn(f']({repo.SITE}{target})', readme)
+            listing = (folder / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('href="https://github.com/glasgowm148/skin.bingie/blob/main/docs/getting-started.md"',
+                          listing)
+
     def test_file_manager_and_updates(self):
         old, site = self.base / 'old', self.base / 'site'
         repo.build(self.releases, old, self.fetch)
