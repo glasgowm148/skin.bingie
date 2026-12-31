@@ -58,7 +58,7 @@
                 <control type="button" id="5264">
                     <visible>$EXP[GridPageSort]</visible>
                     <include>SideBladeMenuButton</include>
-                    <label>$LOCALIZE[31587]</label>
+                    <label>$VAR[GridSortAction]</label>
                     <onclick>SetFocus(526)</onclick>
                     <onclick>ActivateWindow(1173)</onclick>
                 </control>

@@ -68,12 +68,21 @@ This works without Bingie Companion or Kodi Manager. Your video add-on may need 
 
 ## Sort a poster grid
 
-Open **View more** on a movie or TV row in **Bingie Poster**. Press **Up** from the top row to reach the selector above the posters.
+Open **View more** on a movie or TV row in **Bingie Poster**. Press **Up** from the first row and choose **Highest rated**. Check the label above the posters.
 
-- **Sort page** opens on add-on folders such as Popular that only supply a ranked list. Choose **Title A–Z**, **Title Z–A**, **Newest first**, **Oldest first**, **Highest rated**, **Lowest rated** or **Original order**. You can also reach **Sort page** from the left menu before sorting.
-- **Sort by** opens Kodi’s own choices for your library and folders with multiple sort methods. Move right to reverse the direction when available.
+- **Sort all** ranks the full list before Kodi displays page one. On Popular you can also sort by title, release date or lowest rating. **Next page** continues that ranking. **Back** takes you to the previous page. Choose **Original order** to return to the original results.
+- **Sort page** only rearranges the titles the add-on supplied on that page. You’ll see this for add-ons or folders without whole-list sorting.
+- **Sort by** opens Kodi’s own options for library folders. Move right to reverse the direction when available.
 
-Page sorting uses the titles and metadata the add-on returns for that page. On Popular, **Next page** keeps your choice and **Back** takes you to the previous page. Each page is sorted separately. The Home row and your preferred view stay as they were.
+The Home row keeps its usual order. Changing a whole-list sort starts at the first page of the new ranking.
+
+### Which lists support Sort all?
+
+With [TMDb Bingie Helper 1.0.3.1](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.1), Trakt Popular and Trending use the complete chart. The first sort can take a few seconds. The helper reuses the chart for up to an hour. Trakt watchlists and collections use the current profile’s synced titles. Curated Trakt lists and TMDb Discover use the provider’s sort and keep the original filters.
+
+**Highest rated** uses the source’s community score. For example, a Trakt list uses Trakt votes, even if its title mentions IMDb. The heading shows which score determined the order. Individual detail screens may show another rating.
+
+If Popular still says **Sort page**, check that both the skin and the helper are up to date. In **Add-ons → My add-ons → Video add-ons → TMDb Bingie Helper**, check the version. If you installed it from another source, select **Versions** and choose 1.0.3.1 from the Bingie Experience repository for your Kodi version. This updates the same helper for every skin that uses it.
 
 ## Search
 

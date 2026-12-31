@@ -2437,3 +2437,19 @@ msgstr ""
 msgctxt "#31594"
 msgid "Lowest rated"
 msgstr ""
+
+msgctxt "#31595"
+msgid "Sort all"
+msgstr ""
+
+msgctxt "#31596"
+msgid "Sort"
+msgstr ""
+
+msgctxt "#31597"
+msgid "Page"
+msgstr ""
+
+msgctxt "#31598"
+msgid "All"
+msgstr ""

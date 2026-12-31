@@ -40,7 +40,7 @@ class RepositoryTest(unittest.TestCase):
         self.base = Path(temp.name)
         self.releases = [release('2.0.2.9'), release('2.1.0.8', preview=True),
                          release('2.0.2.11', preview=True), release('2.0.2.12', draft=True)]
-        helpers = sorted(repo.HELPERS | set(repo.OFFICIAL) | {'skin.bingie', 'repository.bingie', 'screensaver.bingie'})
+        helpers = sorted(repo.HELPERS | set(repo.OFFICIAL) | {repo.TMDB_ID, 'skin.bingie', 'repository.bingie', 'screensaver.bingie'})
         xml = ('<addons>' + ''.join(f'<addon id="{key}"/>' for key in helpers) + '</addons>').encode()
         self.files = {repo.UPSTREAM + 'addons.xml': xml}
         digest = patch.object(repo, 'UPSTREAM_SHA256', hashlib.sha256(xml).hexdigest())
@@ -59,6 +59,20 @@ class RepositoryTest(unittest.TestCase):
         pin = patch.object(repo, 'COMPANION_SHA256', hashlib.sha256(companion.getvalue()).hexdigest())
         pin.start()
         self.addCleanup(pin.stop)
+
+        helper = io.BytesIO()
+        with ZipFile(helper, 'w') as archive:
+            archive.writestr(f'{repo.TMDB_ID}/addon.xml', f"""
+                <addon id="{repo.TMDB_ID}" version="{repo.TMDB_VERSION}">
+                    <extension point="xbmc.python.pluginsource"><provides>video</provides></extension>
+                    <extension point="xbmc.addon.metadata"><assets><icon>icon.png</icon></assets></extension>
+                </addon>""")
+            archive.writestr(f'{repo.TMDB_ID}/icon.png', b'icon')
+            archive.writestr(f'{repo.TMDB_ID}/resources/tmdbbingiehelper/lib/items/grid_order.py', b'')
+        self.files[repo.TMDB_URL] = helper.getvalue()
+        digest = patch.object(repo, 'TMDB_SHA256', hashlib.sha256(helper.getvalue()).hexdigest())
+        digest.start()
+        self.addCleanup(digest.stop)
 
     def add_skin(self, version, data):
         name = f'skin.bingie-{version}.zip'
@@ -133,7 +147,10 @@ class RepositoryTest(unittest.TestCase):
             self.assertEqual(dirs[0].findtext('hashes'), 'sha256')
             data = site / dirs[0].findtext('datadir').removeprefix(repo.SITE)
             addons = ET.parse(data / 'addons.xml').getroot()
-            self.assertEqual([a.get('id') for a in addons], [channel.repo_id, 'skin.bingie', repo.COMPANION_ID])
+            self.assertEqual([a.get('id') for a in addons], [channel.repo_id, 'skin.bingie', repo.COMPANION_ID, repo.TMDB_ID])
+            self.assertNotIn(repo.TMDB_ID, repo.HELPERS)
+            self.assertEqual(addons[3].get('version'), repo.TMDB_VERSION)
+            self.assertEqual((data / repo.TMDB_ID / 'icon.png').read_bytes(), b'icon')
             self.assertEqual(addons[2].get('version'), repo.COMPANION_VERSION)
             self.assertIsNone(addons[1].find(f"requires/import[@addon='{repo.COMPANION_ID}']"))
             self.assertEqual(addons[1].get('version'), version)
@@ -203,6 +220,16 @@ class RepositoryTest(unittest.TestCase):
         other.mkdir()
         with self.assertRaisesRegex(ValueError, 'Companion checksum'):
             repo.companion(other, self.fetch)
+
+    def test_rejects_other_helper_versions_or_corrupt_downloads(self):
+        with patch.object(repo, 'TMDB_VERSION', '2.0.0'):
+            with self.assertRaisesRegex(ValueError, 'helper manifest'):
+                repo.tmdb_helper(self.base, self.fetch)
+        self.files[repo.TMDB_URL] += b'changed'
+        other = self.base / 'other'
+        other.mkdir()
+        with self.assertRaisesRegex(ValueError, 'helper checksum'):
+            repo.tmdb_helper(other, self.fetch)
 
     def test_invalid_packages_fail_publication(self):
         for data in (package('2.0.2.8', '5.17.0'), package('2.0.2.9', '5.18.0'),

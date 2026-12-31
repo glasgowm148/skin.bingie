@@ -22,9 +22,14 @@ COMPANION_VERSION = '0.1.4'
 COMPANION_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
                  f'v{COMPANION_VERSION}/{COMPANION_ID}-{COMPANION_VERSION}.zip')
 COMPANION_SHA256 = '5fa8fb93484fd757105d06dd904018e4006b8c868563b03676427283e92e0cd5'
+TMDB_ID = 'plugin.video.tmdb.bingie.helper'
+TMDB_VERSION = '1.0.3.1'
+TMDB_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
+            f'tmdb-helper-v{TMDB_VERSION}/{TMDB_ID}-{TMDB_VERSION}.zip')
+TMDB_SHA256 = 'b4576ffad9e8e04e0d1c7f095bb4ea18fb73d21f93a17c4a8fe88edf3136beeb'
 UPSTREAM_SHA256 = 'cd4269a1cf1e1cc0240152996c662f72a2b0b697d6d7ea5dcb11e714419fa541'
 HELPERS = {
-    'plugin.video.tmdb.bingie.helper', 'script.bingie.helper', 'script.bingie.toolbox',
+    'script.bingie.helper', 'script.bingie.toolbox',
     'script.bingie.widgets', 'script.module.bingie',
 }
 
@@ -86,7 +91,8 @@ def write_index(folder, addons):
 
 
 def helpers(site, fetch):
-    # Keep the original ZIPs at a fixed upstream commit. Do not offer upstream's
+    # The four unchanged helpers still come from Matke. Keep the updated
+    # TMDb helper in the primary feed only. Do not offer upstream's
     # skin.bingie or its repository, which would compete with this fork.
     path = site / 'helpers' / 'addons.xml'
     path.parent.mkdir()
@@ -181,6 +187,31 @@ def companion(feed, fetch):
     return manifest
 
 
+def tmdb_helper(feed, fetch):
+    """Use the same repository ID so a 1.0.3 install can update in place."""
+    folder = feed / TMDB_ID
+    folder.mkdir()
+    package = folder / f'{TMDB_ID}-{TMDB_VERSION}.zip'
+    fetch(TMDB_URL, package)
+    if checksum(package) != TMDB_SHA256:
+        raise ValueError('Unexpected TMDb helper checksum')
+    with ZipFile(package) as archive:
+        manifest = ET.fromstring(archive.read(f'{TMDB_ID}/addon.xml'))
+        if (manifest.get('id') != TMDB_ID or manifest.get('version') != TMDB_VERSION
+                or manifest.findtext("./extension[@point='xbmc.python.pluginsource']/provides") != 'video'
+                or f'{TMDB_ID}/resources/tmdbbingiehelper/lib/items/grid_order.py' not in archive.namelist()):
+            raise ValueError('Unexpected TMDb helper manifest or missing sort module')
+        for asset in manifest.findall(".//assets/*"):
+            name = asset.text
+            if not name or Path(name).is_absolute() or '..' in Path(name).parts:
+                raise ValueError('Invalid helper artwork path')
+            path = folder / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(archive.read(f'{TMDB_ID}/{name}'))
+    write_hash(package)
+    return manifest
+
+
 def installer(channel, site):
     template = (ROOT / 'repository/addon.xml.in').read_text(encoding='utf-8')
     xml = template.format(site=SITE, upstream=UPSTREAM, **vars(channel)).encode('utf-8')
@@ -234,7 +265,7 @@ def build(releases, site, fetch=download):
                 path.write_bytes(archive.read('skin.bingie/' + art))
         add_previews(current, channel, folder)
         repo, filename = installer(channel, site)
-        write_index(feed, [repo, current, companion(feed, fetch)])
+        write_index(feed, [repo, current, companion(feed, fetch), tmdb_helper(feed, fetch)])
         page = template.substitute(
             FILE=filename, VERSION=version, NAME=channel.name, TARGET=channel.target,
             FOLDER=f'Open <strong>{channel.folder}</strong>. ' if channel.folder else '',
