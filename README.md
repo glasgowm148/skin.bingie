@@ -52,9 +52,9 @@ The Piers repository is opt-in and includes prereleases. Its skin replaces any e
 3. Choose **Install from repository → Bingie Experience Beta Repository → Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies and let the first menu build finish.
 4. For an existing Bingie installation, open **Versions** on the skin's add-on screen and select the beta repository. Leave **Auto-update** enabled and allow automatic updates in Kodi's add-on settings.
 
-Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. The required Bingie helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). Kodi Manager and the companion add-ons are optional.
+Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. The `+repo.1` build accepts Kodi’s official Studio Icons and AutoCompletion packages. The other Bingie helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). Kodi Manager and the companion add-ons are optional.
 
-For a manual install, use [`skin.bingie-2.1.0.8.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip). Installing just the skin ZIP does not subscribe you to the beta repository.
+For a manual install, use [`skin.bingie-2.1.0.8.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip). The original ZIP requires Matke’s newer Studio Icons and AutoCompletion packages. Installing it alone does not subscribe you to the beta repository.
 
 To roll back, switch to Estuary, restore the compatible skin and Skin Shortcuts versions, then restore each saved layout. See the [rollback steps](docs/piers.md#rollback).
 
