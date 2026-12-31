@@ -74,6 +74,12 @@ class RepositoryTest(unittest.TestCase):
         digest.start()
         self.addCleanup(digest.stop)
 
+        self.files[repo.TMDB_PREVIOUS_URL] = b'previous helper package'
+        old_hash = hashlib.sha256(self.files[repo.TMDB_PREVIOUS_URL]).hexdigest()
+        previous = patch.object(repo, 'TMDB_PREVIOUS_SHA256', old_hash)
+        previous.start()
+        self.addCleanup(previous.stop)
+
     def add_skin(self, version, data):
         name = f'skin.bingie-{version}.zip'
         url = f'{repo.RELEASES}v{version}/{name}'
@@ -150,6 +156,9 @@ class RepositoryTest(unittest.TestCase):
             self.assertEqual([a.get('id') for a in addons], [channel.repo_id, 'skin.bingie', repo.COMPANION_ID, repo.TMDB_ID])
             self.assertNotIn(repo.TMDB_ID, repo.HELPERS)
             self.assertEqual(addons[3].get('version'), repo.TMDB_VERSION)
+            prior = data / repo.TMDB_ID / f'{repo.TMDB_ID}-{repo.TMDB_PREVIOUS}.zip'
+            self.assertEqual(prior.read_bytes(), self.files[repo.TMDB_PREVIOUS_URL])
+            self.assertEqual(prior.with_suffix('.zip.sha256').read_text().strip(), repo.TMDB_PREVIOUS_SHA256)
             self.assertEqual((data / repo.TMDB_ID / 'icon.png').read_bytes(), b'icon')
             self.assertEqual(addons[2].get('version'), repo.COMPANION_VERSION)
             self.assertIsNone(addons[1].find(f"requires/import[@addon='{repo.COMPANION_ID}']"))
@@ -220,6 +229,11 @@ class RepositoryTest(unittest.TestCase):
         other.mkdir()
         with self.assertRaisesRegex(ValueError, 'Companion checksum'):
             repo.companion(other, self.fetch)
+
+    def test_rejects_corrupt_helper_for_a_cached_index(self):
+        self.files[repo.TMDB_PREVIOUS_URL] += b'corrupt'
+        with self.assertRaisesRegex(ValueError, 'previous TMDb helper checksum'):
+            repo.tmdb_helper(self.base, self.fetch)
 
     def test_rejects_other_helper_versions_or_corrupt_downloads(self):
         with patch.object(repo, 'TMDB_VERSION', '2.0.0'):

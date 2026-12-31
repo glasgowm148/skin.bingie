@@ -27,6 +27,11 @@ TMDB_VERSION = '1.0.3.2'
 TMDB_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
             f'tmdb-helper-v{TMDB_VERSION}/{TMDB_ID}-{TMDB_VERSION}.zip')
 TMDB_SHA256 = '213701bf858cc252d7c19763ae10b52f3e9afd31beea39971c185f08d6e4c05e'
+# Keep the last package reachable for Kodi clients still using the previous index.
+TMDB_PREVIOUS = '1.0.3.1'
+TMDB_PREVIOUS_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
+                     f'tmdb-helper-v{TMDB_PREVIOUS}/{TMDB_ID}-{TMDB_PREVIOUS}.zip')
+TMDB_PREVIOUS_SHA256 = 'b4576ffad9e8e04e0d1c7f095bb4ea18fb73d21f93a17c4a8fe88edf3136beeb'
 UPSTREAM_SHA256 = 'cd4269a1cf1e1cc0240152996c662f72a2b0b697d6d7ea5dcb11e714419fa541'
 HELPERS = {
     'script.bingie.helper', 'script.bingie.toolbox',
@@ -209,6 +214,11 @@ def tmdb_helper(feed, fetch):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(archive.read(f'{TMDB_ID}/{name}'))
     write_hash(package)
+    previous = folder / f'{TMDB_ID}-{TMDB_PREVIOUS}.zip'
+    fetch(TMDB_PREVIOUS_URL, previous)
+    if checksum(previous) != TMDB_PREVIOUS_SHA256:
+        raise ValueError('Unexpected previous TMDb helper checksum')
+    write_hash(previous)
     return manifest
 
 
