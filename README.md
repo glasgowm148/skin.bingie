@@ -4,7 +4,7 @@ An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, 
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
 
-**[Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [2.1.0.8 beta](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.8)** · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
+**Version 2.1.0.8 beta** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.8) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
 
 Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, stay on [main](https://github.com/glasgowm148/skin.bingie/tree/main).
 
@@ -54,7 +54,7 @@ The Piers repository is opt-in and includes prereleases. Its skin replaces any e
 
 Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. The required Bingie helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). Kodi Manager and the companion add-ons are optional.
 
-For a manual install, use [skin.bingie-2.1.0.8.zip](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip). Installing just the skin ZIP does not subscribe you to the beta repository.
+For a manual install, use [`skin.bingie-2.1.0.8.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip). Installing just the skin ZIP does not subscribe you to the beta repository.
 
 To roll back, switch to Estuary, restore the compatible skin and Skin Shortcuts versions, then restore each saved layout. See the [rollback steps](docs/piers.md#rollback).
 
