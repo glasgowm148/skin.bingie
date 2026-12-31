@@ -1,4 +1,5 @@
 import hashlib
+import re
 import shutil
 import struct
 import sys
@@ -65,7 +66,15 @@ class SkinTests(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text()
         self.assertIn('**Version %s beta**' % version, readme)
         self.assertIn('`skin.bingie-%s.zip`' % version, readme)
-        self.assertIn('/releases/tag/v' + version, readme)
+        if 'unpublished' in readme:
+            self.assertNotIn('/releases/tag/v' + version, readme)
+            self.assertNotIn('/releases/download/v' + version + '/', readme)
+
+    def test_manual_downloads_match_their_release_tags(self):
+        readme = (ROOT / 'README.md').read_text()
+        for series in ('2.0', '2.1'):
+            self.assertRegex(
+                readme, rf'/releases/download/v({re.escape(series)}\.\d+\.\d+)/skin\.bingie-\1\.zip')
 
     def test_complete_xml_and_include_tree(self):
         check()

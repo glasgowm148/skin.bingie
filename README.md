@@ -19,7 +19,7 @@ Install the repository for automatic updates. A manual skin ZIP alone does not s
 
 ## What we've added
 
-This branch contains the **2.0.2.18 development build**. Some features below are newer than the published Omega skin. See the [changelog](CHANGELOG.md) for version details.
+**Version 2.0.2.18 beta** is an unpublished development build. Building this branch produces `skin.bingie-2.0.2.18.zip`. Some features below are newer than the published Omega skin. See the [changelog](CHANGELOG.md) for version details.
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.
