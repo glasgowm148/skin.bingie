@@ -23,7 +23,7 @@ One widget uses the original grid. For separate **Movie watchlist** and **TV wat
 2. Choose **Add**, browse to your TV watchlist and select **Create menu item to here**. Use **Set label** to name each row.
 3. Use **Move up** or **Move down** to put the rows in order. Press **Back** to save, then open **My List** from the sidebar.
 
-Use **Delete** to remove a row from the skin. Once there’s one widget left, it fills the grid again. Your add-on’s watchlist stays intact. Choosing **None** clears a source but leaves its slot in the editor.
+To remove a row from the skin, highlight it and scroll down the right column to **Delete**. Once there’s one widget left, it fills the grid again. Your add-on’s watchlist stays intact. Choosing **None** clears a source but leaves its slot in the editor.
 
 This works without Bingie Companion or Kodi Manager. Your video add-on may need a sign-in for its own watchlists.
 
