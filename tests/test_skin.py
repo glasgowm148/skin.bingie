@@ -61,6 +61,13 @@ def pvr_hub_paths(root, livetv, addon, kids):
 
 
 class SkinTests(unittest.TestCase):
+    def test_omega_direct_zip_accepts_official_dependencies(self):
+        manifest = ET.parse(ROOT / 'addon.xml')
+        for addon, version in [('resource.images.studios.coloured', '0.0.24'),
+                               ('plugin.program.autocompletion', '2.1.2')]:
+            dependency = manifest.find(f"./requires/import[@addon='{addon}']")
+            self.assertEqual(dependency.get('version'), version, addon)
+
     def test_hidden_artwork_skips_navigation_items(self):
         text = (ROOT / '1080i/IncludesBackgroundBuilding.xml').read_text()
         marker = '<variable name="ItemArtContentRandomizer">'

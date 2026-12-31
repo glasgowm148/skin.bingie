@@ -1,7 +1,8 @@
 # Changes
 
-## Unreleased tooling
+## 2.0.2.19 — 2026-12-31
 
+- Accept the Studio Icons and AutoCompletion packages supplied by Kodi on Omega. The GitHub ZIP and the repository now install the same skin files.
 - Guard hidden artwork lookups from treating the menu navigation flag `return` as a folder when leaving Movies for Home.
 - Publish separate Kodi 21 and Kodi 22 beta repositories from verified GitHub releases. [Install via File Manager](README.md#install) for updates.
 - Stream large media files and ZIP checksums during packaging.
