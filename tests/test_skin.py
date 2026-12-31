@@ -60,6 +60,19 @@ def pvr_hub_paths(root, livetv, addon, kids):
 
 
 class SkinTests(unittest.TestCase):
+    def test_search_settings_grouplist_has_no_zero_id_between_buttons(self):
+        # Kodi links each child to the previous and next control ID. An unnamed
+        # status label can trap the remote on both sides of the voice setup row.
+        root = ET.parse(ROOT / '1080i/IncludesSkinSettings.xml')
+        search = root.find("./include[@name='Search']")
+        ids = [n.find("./param[@name='id']").get('value') if n.tag == 'include' else n.get('id')
+               for n in search]
+        self.assertTrue(all(value and value.isdigit() and int(value) > 0 for value in ids), ids)
+        self.assertEqual(len(ids), len(set(ids)))
+        status = next(n for n in search if 'Bingie.VoiceStatus' in n.findtext('label', ''))
+        self.assertEqual(status.get('type'), 'label')
+        self.assertEqual(len(root.findall(".//control[@id='%s']" % status.get('id'))), 1)
+
     def test_release_documentation_matches_the_packaged_version(self):
         version = ET.parse(ROOT / 'addon.xml').getroot().get('version')
         readme = (ROOT / 'README.md').read_text()
