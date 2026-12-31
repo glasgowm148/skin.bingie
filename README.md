@@ -4,7 +4,9 @@ An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, 
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
 
-**Version 2.1.0.8 beta** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.8) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
+**Version 2.1.0.9 beta** is in testing. This branch builds `skin.bingie-2.1.0.9.zip`. The latest public download is 2.1.0.8.
+
+[Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.8) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
 
 Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, stay on [main](https://github.com/glasgowm148/skin.bingie/tree/main).
 
@@ -50,9 +52,12 @@ The Piers repository is opt-in and includes prereleases. Its skin replaces any e
 1. Open **Settings → File manager → Add source → None**. Enter `https://glasgowm148.github.io/skin.bingie/` and name it **Bingie**.
 2. Open **Add-ons → Install from zip file → Bingie → kodi-22-beta**. Choose [repository.bingie.experience.beta-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/repository.bingie.experience.beta-1.0.0.zip). If prompted, enable **Unknown sources** for this step.
 3. Choose **Install from repository → Bingie Experience Beta Repository → Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies and let the first menu build finish.
-4. For an existing Bingie installation, open **Versions** on the skin's add-on screen and select the beta repository. Leave **Auto-update** enabled and allow automatic updates in Kodi's add-on settings.
+4. If Kodi stays on the old skin, choose **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**. To skip library setup, choose **Keep my current settings**, then **Get started with Bingie**.
+5. For an existing Bingie installation, open **Versions** on the skin's add-on screen and select the beta repository. Leave **Auto-update** enabled and allow automatic updates in Kodi's add-on settings.
 
-Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. The `+repo.1` build accepts Kodi’s official Studio Icons and AutoCompletion packages. The other Bingie helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). Kodi Manager and the companion add-ons are optional.
+Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. The `+repo.1` build accepts Kodi’s official Studio Icons and AutoCompletion packages. The other Bingie helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
+
+**Optional extras.** Choose **Program add-ons → Bingie Companion** in the beta repository for guide controls and profile-local widgets. [Android voice search](https://github.com/glasgowm148/bingie-companion#voice-search) also needs the separate Android app and Kodi Manager. Typed search works without them.
 
 For a manual install, use [`skin.bingie-2.1.0.8.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.8/skin.bingie-2.1.0.8.zip). The original ZIP requires Matke’s newer Studio Icons and AutoCompletion packages. Installing it alone does not subscribe you to the beta repository.
 
@@ -82,7 +87,7 @@ To run the additional integration check with Python 3.12, use `python scripts/ch
 
 The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.1.0.8.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.1.0.9.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
 
 Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
 

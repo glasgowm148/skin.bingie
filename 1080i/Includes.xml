@@ -167,6 +167,7 @@
 
     <expression name="IsKnownMenuEntryPath">String.IsEqual(ListItem.Property(action), ActivateWindow(home,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1110,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1111,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1112,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1113,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1114,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1109,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1119,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1118,return)) | String.IsEqual(ListItem.Property(action), ActivateWindow(1120,return))</expression>
 
+    <expression name="BingieExpiredIntro">String.IsEqual(Window(Home).Property(StartupMask),expired) + Player.HasVideo + [String.IsEqual(Player.FileNameAndPath,special://skin/extras/media/bingie_intro_1080p.mp4) | String.IsEqual(Player.FileNameAndPath,special://skin/extras/media/bingie_intro_2160p.mp4)]</expression>
     <expression name="IsFirstRun">!Skin.HasSetting(BingieFirstStartupDone) | !Skin.HasSetting(BingieSecondStartupDone)</expression>
 
     <expression name="IsActualKeyboardActive">Window.IsActive(virtualkeyboard) + String.IsEmpty(Window(Home).Property(SpaceSearchTerm)) + String.IsEmpty(Window(Home).Property(BackspaceSearchTerm))</expression>

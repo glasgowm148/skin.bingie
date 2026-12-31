@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.9 beta for Kodi 22 Piers
+
+- Let Home open if a missing audio output prevents the ten-second intro from ending. A 16-second timeout checks the exact bundled video path before stopping it.
+- Accept Kodi’s official Studio Icons and AutoCompletion packages in the standalone ZIP. GitHub and the beta repository now serve the same skin ZIP.
+
 ## 2.1.0.8 beta for Kodi 22 Piers
 
 - Only look up category artwork for category items. Returning from Movies to Home could make the hidden artwork list open the navigation flag `return` as a directory.

@@ -38,7 +38,9 @@ Android app's private configuration screen. `ShowVoiceSearchHint` remains a sepa
 who configured their remote's physical mic button.
 
 The Android app handles listening, partial recognition, errors and microphone permission; recognized
-text goes through Kodi Manager 0.7.42+'s authenticated local voice API into the existing search.
+text goes into the existing search through the local Kodi Manager API. The Android app checks
+the server's identity before sending its credentials. This needs [Kodi Manager 0.7.43 or newer](https://github.com/glasgowm148/kodi-manager/releases/tag/v0.7.45)
+on the same TV and **Enable writes** in the active profile. LAN access is optional for voice input.
 The on-screen action never takes the system assistant role. The remote mic requires a separate owner
 choice. Audio may be sent to the Android speech provider; no local-only recognition claim is made.
 

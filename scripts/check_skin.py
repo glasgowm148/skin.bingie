@@ -91,6 +91,8 @@ STOP_GUARDS = {'$EXP[KM_PreviewPlaying]'}
 PLAY_GUARDS = {PREVIEW_GUARD, '!Player.HasMedia'}
 # Intentional stops that are not previews: (file, handler, control id or None) -> required top-level term.
 STOP_ALLOWED = {
+    # The startup dialog can time out only its own named clip.
+    ('Custom_1103_StartUpMask.xml', 'onunload', None): '$EXP[BingieExpiredIntro]',
     # Configure Skin "Stop playback when leaving fullscreen" (ForceVideoPlaybackStop).
     ('VideoFullScreen.xml', 'onunload', None): 'Skin.HasSetting(ForceVideoPlaybackStop)',
     # Leaving the information dialog's trailer viewer stops the trailer, never library or live video.
