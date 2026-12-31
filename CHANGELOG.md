@@ -1,5 +1,10 @@
 # Changes
 
+## 2.0.2.23 — 2026-12-31
+
+- My List keeps its original grid with one widget. Add a second widget for separate horizontal rows. You can rename, reorder and delete rows in **Skin settings → Configure shortcuts → Customize my list hub**.
+- Removing a row keeps the remaining widget’s source and display settings. Empty folders don’t block navigation to other rows.
+
 ## 2.0.2.22 — 2026-12-31
 
 - Fix remote navigation in **Skin settings → Home screen layout → Search**. With Bingie Companion enabled on Android, focus could get stuck between **Set up voice search** and **Enable option for a complete keyboard**.

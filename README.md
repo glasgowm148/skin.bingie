@@ -21,7 +21,9 @@ Use the repository for a fresh install or automatic updates. The skin ZIP alone 
 
 ## What we've added
 
-**[2.0.2.22 for Kodi 21](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.22)** fixes a remote navigation problem in Search settings on Android. With Companion enabled, the selection could get stuck between voice setup and keyboard options. [Full changelog](CHANGELOG.md)
+**Version 2.0.2.23 beta** is an unpublished test build (`skin.bingie-2.0.2.23.zip`). The install links still point to the previous release.
+
+[My List](docs/getting-started.md#my-list) keeps its grid with one widget. To give movies and TV shows their own rows, go to **Skin settings → Configure shortcuts → Customize my list hub → Add**. Delete the extra row to get the grid back.
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.

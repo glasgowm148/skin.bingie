@@ -602,6 +602,36 @@
         <width>100%</width>
     </include>
 
+    <!-- Only the selected layout should request its widget content. -->
+    <include name="MyListView">
+        <param name="rows2" default="false" />
+        <definition>
+            <include content="widget_base" condition="!$PARAM[rows2]">
+                <param name="contentStyle" value="normal" />
+                <param name="widgetid" value="1520" />
+                <param name="container" value="panel" />
+                <param name="position" value="vertical" />
+                <param name="width" value="1804" />
+                <param name="height" value="474" />
+                <param name="widgetName" value="$PARAM[widgetName1]" />
+                <param name="submenuid" value="$PARAM[submenuid1]" />
+                <param name="widgetTags" value="$PARAM[widgetTags1]" />
+                <param name="widgetTarget" value="$PARAM[widgetTarget1]" />
+                <param name="widgetPath" value="$PARAM[widgetPath1]" />
+                <param name="widgetStyle" value="$PARAM[widgetStyle1]" />
+                <param name="widgetSortBy" value="$PARAM[widgetSortBy1]" />
+                <param name="widgetSortOrder" value="$PARAM[widgetSortOrder1]" />
+                <param name="widgetLimit" value="$PARAM[widgetLimit1]" />
+            </include>
+            <include content="MyListRows" condition="$PARAM[rows2]">
+                <nested />
+            </include>
+        </definition>
+    </include>
+    <include name="MyListRows">
+        <nested />
+    </include>
+
     <include name="widget_header_multi">
         <control type="group" id="20$PARAM[widgetid]">
             <visible>Container($PARAM[widgetid]).IsUpdating + Control.IsVisible($PARAM[widgetid]) | Integer.IsGreater(Container($PARAM[widgetid]).NumItems,0)</visible>

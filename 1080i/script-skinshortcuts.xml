@@ -408,7 +408,7 @@
 					<align>center</align>
 					<label>$LOCALIZE[15019]</label>
 					<visible>!Integer.IsGreater(Container(200).NumItems,34)</visible>
-					<visible>!String.IsEqual(Window.Property(groupname),searchmenu) + !String.IsEqual(Window.Property(groupname),tmdbsearchmenu) + !String.IsEqual(Window.Property(groupname),somethinghub) + !String.IsEqual(Window.Property(groupname),mylisthub)</visible>
+					<visible>!String.IsEqual(Window.Property(groupname),searchmenu) + !String.IsEqual(Window.Property(groupname),tmdbsearchmenu) + !String.IsEqual(Window.Property(groupname),somethinghub)</visible>
 					<include>Action_SkinShortcuts_ContentType_AutoSetOnUnFocus</include>
 				</control>				
 				
@@ -512,7 +512,7 @@
 					<height>58</height>
 					<align>center</align>
 					<label>$LOCALIZE[13332]</label>
-					<visible>!String.IsEqual(Window.Property(groupname),somethinghub) + !String.IsEqual(Window.Property(groupname),mylisthub)</visible>
+					<visible>!String.IsEqual(Window.Property(groupname),somethinghub) + [!String.IsEqual(Window.Property(groupname),mylisthub) | Integer.IsGreater(Container(211).NumItems,1)]</visible>
 				</control>
 				
 				<!--Move Down-->
@@ -521,7 +521,7 @@
 					<height>58</height>
 					<align>center</align>
 					<label>$LOCALIZE[13333]</label>
-					<visible>!String.IsEqual(Window.Property(groupname),somethinghub)  + !String.IsEqual(Window.Property(groupname),mylisthub)</visible>
+					<visible>!String.IsEqual(Window.Property(groupname),somethinghub)  + [!String.IsEqual(Window.Property(groupname),mylisthub) | Integer.IsGreater(Container(211).NumItems,1)]</visible>
 				</control>
 				
 				<!--change shortcut-->
@@ -687,7 +687,7 @@
 					<height>58</height>
 					<align>center</align>
 					<label>$LOCALIZE[117]</label>
-					<visible>!String.IsEqual(Window.Property(groupname),somethinghub) + !String.IsEqual(Window.Property(groupname),mylisthub)</visible>
+					<visible>!String.IsEqual(Window.Property(groupname),somethinghub) + [!String.IsEqual(Window.Property(groupname),mylisthub) | Integer.IsGreater(Container(211).NumItems,1)]</visible>
 				</control>
                 
                 <!--close button-->

@@ -54,6 +54,18 @@ The **Popular** example loads posters without a Trakt account. Playing a film fr
 
 Three useful starting rows are **Continue watching**, **Movies** and **Next episodes**. Use the folders your add-on actually provides. Movies and Shows have separate hub editors under **Configure shortcuts**.
 
+## My List
+
+One widget uses the original grid. For separate **Movie watchlist** and **TV watchlist** rows, open **Skin settings → Configure shortcuts → Customize my list hub**.
+
+1. Highlight the existing widget and choose **Change widget** to point it at your movie watchlist. You can also leave the existing widget alone.
+2. Choose **Add**, browse to your TV watchlist and select **Create menu item to here**. Use **Set label** to name each row.
+3. Use **Move up** or **Move down** to put the rows in order. Press **Back** to save, then open **My List** from the sidebar.
+
+Use **Delete** to remove a row from the skin. Once there’s one widget left, it fills the grid again. Your add-on’s watchlist stays intact.
+
+This works without Bingie Companion or Kodi Manager. Your video add-on may need a sign-in for its own watchlists.
+
 ## Search
 
 Bingie’s keyboard starts with Kodi library searches if you have movies or shows in your library. Otherwise it uses TMDb. **Configure shortcuts → Customize search menu** changes the results rows. Adding a widget won’t redirect the keyboard to Umbrella or Fen Light+.

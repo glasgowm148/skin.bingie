@@ -749,7 +749,7 @@
             <control type="grouplist" id="77777">
                 <animation time="300" effect="fade" start="100" end="70" reversible="true" easing="inout" condition="$EXP[IsMainMenuOpened] + !$EXP[IsPlayingRecognizedContent]">Conditional</animation>
                 <animation effect="slide" end="0,38" time="300" condition="$EXP[IsCurrentWidgetSpotlight]">Conditional</animation>
-                <animation effect="slide" end="0,42" time="0" condition="Window.IsActive(1114)">Conditional</animation>
+                <animation effect="slide" end="0,42" time="0" condition="Window.IsActive(1114) + !Control.IsVisible(201520)">Conditional</animation>
                 <usecontrolcoords>true</usecontrolcoords>
                 <top>564</top>
                 <include condition="Window.IsActive(Home) | $EXP[IsBingieHubsActive]">Fixed_Focus_Bottom</include>

@@ -92,6 +92,43 @@ class SkinTests(unittest.TestCase):
             body.index('!String.IsEqual(ListItem.Property(DBTYPE),category)'),
             body.index('ListItem.Property(path2)'))
 
+    def test_my_list_switches_layout_without_loading_both_sources(self):
+        skin = ROOT / '1080i'
+        editor = ET.parse(skin / 'script-skinshortcuts.xml')
+        add = editor.findall(".//control[@id='1301']/visible")
+        self.assertTrue(add)
+        self.assertFalse(any('mylisthub' in v.text for v in add))
+        self.assertTrue(any('somethinghub' in v.text for v in add))
+        for button in (302, 303, 304):
+            rule = editor.findtext(f".//control[@id='{button}']/visible")
+            self.assertIn('mylisthub', rule)
+            self.assertIn('Integer.IsGreater(Container(211).NumItems,1)', rule)
+
+        menu = ET.parse(ROOT / 'shortcuts/template.xml').find("submenu[@name='mylisthub']")
+        # Skin Shortcuts builds a profile include. Kodi expands any $PARAM references
+        # there before the layout has received the second widget's parameters.
+        self.assertNotIn('$PARAM[', ET.tostring(menu, encoding='unicode'))
+        self.assertIsNotNone(menu.find("items/property[@name='index'][@tag='mainmenuid']"))
+        source = menu.find('items/controls')
+        props = {p.get('name'): p.get('value') for p in source.findall('param')}
+        self.assertEqual(props['rows$SKINSHORTCUTS[index]'], 'true')
+        row = source.find("include[@content='widget_base']")
+        header = source.find("include[@content='widget_header_multi']")
+        self.assertEqual(row.find("param[@name='widgetid']").get('value'),
+                         header.find("param[@name='widgetid']").get('value'))
+        self.assertEqual(row.find("param[@name='position']").get('value'), 'horizontal')
+        selector = ET.parse(skin / 'IncludesHomeWidgets.xml').find("include[@name='MyListView']")
+        self.assertEqual(selector.find("param[@name='rows2']").get('default'), 'false')
+        grid = selector.find("definition/include[@content='widget_base']")
+        self.assertEqual(grid.get('condition'), '!$PARAM[rows2]')
+        self.assertEqual(grid.find("param[@name='container']").get('value'), 'panel')
+        self.assertEqual(grid.find("param[@name='widgetid']").get('value'), '1520')
+        self.assertIsNotNone(selector.find("definition/include[@condition='$PARAM[rows2]']/nested"))
+        for field in ('widgetPath', 'widgetStyle', 'widgetTarget', 'widgetTags', 'widgetSortBy',
+                      'widgetSortOrder', 'widgetLimit'):
+            self.assertEqual(props[field + '$SKINSHORTCUTS[index]'], row.find(f"param[@name='{field}']").get('value'))
+            self.assertEqual(grid.find(f"param[@name='{field}']").get('value'), f'$PARAM[{field}1]')
+
     def test_release_documentation_matches_the_packaged_version(self):
         version = ET.parse(ROOT / 'addon.xml').getroot().get('version')
         readme = (ROOT / 'README.md').read_text()
