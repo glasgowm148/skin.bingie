@@ -94,7 +94,7 @@ def choose(name):
             press()
             return
         press('Down')
-    raise AssertionError(f'{name} missing from Kodi window {window()}')
+    raise AssertionError(f'{name} missing from Kodi window {window()}, last item {values["ListItem.Label"]!r}')
 
 
 def repository(source, addon, filename, folder=''):
@@ -113,19 +113,30 @@ def repository(source, addon, filename, folder=''):
     return index
 
 
-def check_listing(repo, *path):
-    # The add-on's first extension determines the install category. A script
-    # can provide video widgets and still be listed under Program add-ons.
-    builtin(f'ActivateWindow(addonbrowser,addons://{repo}/,return)')
-    wait(lambda: window() == 10040, f'Open {repo}')
-    time.sleep(1)
-    for category in path[:-1]:
-        choose(category)
-        time.sleep(1)
+def check_listings(repo, *paths):
+    # Reopening the same add-on browser can restore its previous subdirectory.
+    # Return to the repository with Back between categories, as on a remote.
+    root = 'addons://' + repo
+
+    def at_root():
+        label = 'Container.FolderPath'
+        folder = rpc('XBMC.GetInfoLabels', {'labels': [label]})[label]
+        return window() == 10040 and folder.rstrip('/') == root
+
+    builtin(f'ActivateWindow(addonbrowser,{root}/,return)')
+    wait(at_root, f'Open {repo}', 20)
     labels = [f'Container.ListItemAbsolute({n}).Label' for n in range(16)]
-    wait(lambda: path[-1] in rpc('XBMC.GetInfoLabels', {'labels': labels}).values(),
-         f'Missing listing in {repo} for {path}', 10)
-    print('Listed', repo, *path)
+    for path in paths:
+        time.sleep(1)
+        for category in path[:-1]:
+            choose(category)
+            time.sleep(1)
+        wait(lambda name=path[-1]: name in rpc('XBMC.GetInfoLabels', {'labels': labels}).values(),
+             f'Missing listing in {repo} for {path}', 10)
+        print('Listed', repo, *path)
+        for _ in path[:-1]:
+            press('Back')
+        wait(at_root, f'Return to {repo}', 15)
     builtin('ActivateWindow(home)')
     wait(lambda: window() == 10000, 'Return from add-on browser')
     time.sleep(1)
@@ -252,13 +263,13 @@ def run(channel, branch):
             time.sleep(4)
             if first_start:
                 manager = repository('Manager', MANAGER_REPO, MANAGER_REPO + '.zip')
-                check_listing(MANAGER_REPO, 'Services', 'Kodi Manager')
+                check_listings(MANAGER_REPO, ('Services', 'Kodi Manager'))
                 install(MANAGER, MANAGER_REPO, manager)
                 check_manager(manager[MANAGER])
                 installer = channel.repo_id + '-1.0.0.zip'
                 index = repository('Bingie', channel.repo_id, installer, channel.folder)
-                check_listing(channel.repo_id, 'Program add-ons', 'Bingie Companion')
-                check_listing(channel.repo_id, 'Look and feel', 'Skin', 'Bingie Experience')
+                check_listings(channel.repo_id, ('Program add-ons', 'Bingie Companion'),
+                               ('Look and feel', 'Skin', 'Bingie Experience'))
                 install(COMPANION_ID, channel.repo_id, index)
                 wait(lambda: query('SELECT version FROM addons WHERE addonID=?', 'script.skinshortcuts'),
                      'Kodi repository has no Skin Shortcuts', 100)
