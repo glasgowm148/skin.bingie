@@ -29,6 +29,41 @@ class GridSortTests(unittest.TestCase):
         with patch.dict(sys.modules, xbmc=self.kodi, xbmcgui=self.gui), patch.object(sys, 'argv', ['grid_sort.py', *args]):
             runpy.run_path(str(ROOT / 'extras/grid_sort.py'), run_name='__main__')
 
+    def test_sort_picker_opens_under_the_left_button_clear_of_ratings(self):
+        view = ET.parse(ROOT / '1080i/View_526_BingieMainPoster.xml')
+        grid = view.find("include[@name='View_526_Bingie_Main_Poster']/definition/control/control")
+        bar = view.find("include[@name='PosterGridSort']/control")
+        button = bar.find("control[@id='5261']")
+        style = view.find("include[@name='GridSortButton']")
+        menu = ET.parse(ROOT / '1080i/Custom_1173_PageSort.xml').find('controls/control')
+        panel = menu.find("control[@type='image']")
+        left = int(grid.findtext('left')) + int(bar.findtext('left')) + int(button.findtext('left', '0'))
+        bottom = int(grid.findtext('top')) + int(style.findtext('top')) + int(style.findtext('height'))
+        self.assertLessEqual(left, 160)
+        self.assertEqual(left, int(menu.findtext('left')))
+        self.assertEqual(button.findtext('width'), panel.findtext('width'))
+        self.assertLess(left + int(panel.findtext('width')), 1920 // 2)
+        self.assertGreaterEqual(int(menu.findtext('top')), bottom)
+        self.assertLessEqual(int(menu.findtext('top')) + int(panel.findtext('height')), 1080 - 54)
+
+    def test_grid_titles_clear_both_sort_controls_and_the_ratings_area(self):
+        view = ET.parse(ROOT / '1080i/View_526_BingieMainPoster.xml')
+        bar = view.find("include[@name='PosterGridSort']/control")
+        titles = view.findall(".//include[@content='PosterGridTitle']")
+        self.assertTrue(titles)
+        for title in titles:
+            params = {p.get('name'): p.get('value') for p in title.findall('param')}
+            condition = params['visible']
+            left = int(params['left'])
+            if condition != '!$EXP[GridHasSort]':
+                control = '5262' if condition == '$EXP[GridHasDirection]' else '5261'
+                button = bar.find(f"control[@id='{control}']")
+                edge = int(bar.findtext('left')) + int(button.findtext('left', '0')) + int(button.findtext('width'))
+                self.assertGreater(left, edge)
+            # Only the alternate sorted window has the full heading row to itself.
+            limit = 1660 if condition == 'Window.IsActive(1172)' else 1018
+            self.assertLessEqual(left + int(params['width']), limit)
+
     def test_picker_matches_the_orders_and_keeps_original_items(self):
         menu = ET.parse(ROOT / '1080i/Custom_1173_PageSort.xml')
         labels = [node.text for node in menu.findall('.//content/item/label')]

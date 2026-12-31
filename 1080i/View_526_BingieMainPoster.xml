@@ -20,21 +20,33 @@
                 <left>131</left>
                 <top>600</top>
                 <width>1660</width>
-                <!-- Content Header -->
-                <control type="label">
-                    <width>1010</width>
-                    <height>40</height>
-					<posx>8</posx>
-					<top>-36</top>
-                    <font>Bold31</font>
-                    <align>left</align>
-                    <textcolor>$INFO[Skin.String(BingieHeaderTextColor)]</textcolor>
-                    <label>$VAR[PosterGridHeading]</label>
+                <!-- Leave the right side of the original grid for the ratings footer. -->
+                <control type="group">
                     <visible>Integer.IsGreater(Container(526).NumItems,0)</visible>
-					<visible>!Container.Content(episodes) + !Container.Content(seasons)</visible>
-					<visible>!Skin.HasSetting(View526_HideHeader)</visible>
-                </control>				
-				<include content="Bingie_Main_Poster_View">
+                    <visible>!Container.Content(episodes) + !Container.Content(seasons)</visible>
+                    <visible>!Skin.HasSetting(View526_HideHeader)</visible>
+                    <include content="PosterGridTitle">
+                        <param name="visible" value="!$EXP[GridHasSort]" />
+                        <param name="left" value="8" />
+                        <param name="width" value="1010" />
+                    </include>
+                    <include content="PosterGridTitle">
+                        <param name="visible" value="$EXP[GridHasSort] + !Window.IsActive(1172) + !$EXP[GridHasDirection]" />
+                        <param name="left" value="452" />
+                        <param name="width" value="566" />
+                    </include>
+                    <include content="PosterGridTitle">
+                        <param name="visible" value="$EXP[GridHasDirection]" />
+                        <param name="left" value="648" />
+                        <param name="width" value="370" />
+                    </include>
+                    <include content="PosterGridTitle">
+                        <param name="visible" value="Window.IsActive(1172)" />
+                        <param name="left" value="452" />
+                        <param name="width" value="1200" />
+                    </include>
+                </control>
+                <include content="Bingie_Main_Poster_View">
                     <param name="containerType" value="panel" />
                     <param name="sorted" value="$PARAM[sorted]" />
                 </include>
@@ -121,6 +133,19 @@
         <onback condition="!String.IsEmpty(Window.Property(GridHistory))">RunScript(special://skin/extras/grid_sort.py,back)</onback>
         <content target="videos" browse="never" sortby="$INFO[Window.Property(GridSort)]" sortorder="$INFO[Window.Property(GridOrder)]">$INFO[Window.Property(GridPath)]</content>
     </include>
+    <include name="PosterGridTitle">
+        <control type="label">
+            <visible>$PARAM[visible]</visible>
+            <left>$PARAM[left]</left>
+            <width>$PARAM[width]</width>
+            <top>-52</top>
+            <height>50</height>
+            <font>Bold31</font>
+            <align>left</align>
+            <textcolor>$INFO[Skin.String(BingieHeaderTextColor)]</textcolor>
+            <label>$VAR[PosterGridHeading]</label>
+        </control>
+    </include>
     <variable name="PosterGridHeading">
         <value condition="Window.IsActive(1172)">$INFO[Window(1172).Property(GridHeading)]$INFO[Container(526).ListItem.Property(Bingie.Total), · ]$INFO[Container(526).ListItem.Property(Bingie.Score), · ]</value>
         <value>$VAR[BingieMainContentHeader]</value>
@@ -128,6 +153,8 @@
     <expression name="GridSortable">Window.IsActive(Videos) + Control.IsVisible(526) + Integer.IsGreater(Container(526).NumItems,1) + [Container.Content(movies) | Container.Content(tvshows)]</expression>
     <expression name="GridPageSort">Window.IsActive(1172) | [$EXP[GridSortable] + !Control.IsEnabled(3) + String.StartsWith(Container.FolderPath,plugin://)]</expression>
     <expression name="GridNativeSort">$EXP[GridSortable] + Control.IsEnabled(3)</expression>
+    <expression name="GridHasSort">$EXP[GridPageSort] | $EXP[GridNativeSort]</expression>
+    <expression name="GridHasDirection">$EXP[GridNativeSort] + Control.IsEnabled(4)</expression>
     <expression name="GridAllSort">[Window.IsActive(Videos) + String.IsEqual(Container.Property(Bingie.Sort),all)] | [Window.IsActive(1172) + String.IsEqual(Window(1172).Property(GridScope),all)]</expression>
     <expression name="GridRatingSort">[Window.IsActive(Videos) + String.IsEqual(Container.Property(Bingie.Sort),rating)] | [Window.IsActive(1172) + String.IsEqual(Window(1172).Property(GridScope),rating)]</expression>
     <variable name="GridSortAction">
@@ -162,33 +189,30 @@
     </include>
     <include name="PosterGridSort">
         <control type="group">
-            <visible>$EXP[GridPageSort] | $EXP[GridNativeSort]</visible>
-            <control type="group">
-                <left>1240</left>
-                <animation effect="slide" end="-196,0" time="0" condition="$EXP[GridNativeSort] + Control.IsEnabled(4)">Conditional</animation>
-                <control type="button" id="5261">
-                    <include>GridSortButton</include>
-                    <width>420</width>
-                    <align>left</align>
-                    <textoffsetx>22</textoffsetx>
-                    <label>$VAR[GridSortLabel]</label>
-                    <onleft condition="Window.IsActive(Videos)">9000</onleft>
-                    <onright condition="$EXP[GridNativeSort] + Control.IsEnabled(4)">5262</onright>
-                    <onclick condition="!$EXP[GridPageSort]">SendClick(3)</onclick>
-                    <onclick condition="$EXP[GridPageSort]">ActivateWindow(1173)</onclick>
-                </control>
-                <control type="image">
-                    <left>370</left><top>-39</top><width>27</width><height>24</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture colordiffuse="$VAR[GridSortArrowColor]">home/home_arrow_up.png</texture>
-                </control>
+            <visible>$EXP[GridHasSort]</visible>
+            <left>8</left>
+            <control type="button" id="5261">
+                <include>GridSortButton</include>
+                <width>420</width>
+                <align>left</align>
+                <textoffsetx>22</textoffsetx>
+                <label>$VAR[GridSortLabel]</label>
+                <onleft condition="Window.IsActive(Videos)">9000</onleft>
+                <onright condition="$EXP[GridHasDirection]">5262</onright>
+                <onclick condition="!$EXP[GridPageSort]">SendClick(3)</onclick>
+                <onclick condition="$EXP[GridPageSort]">ActivateWindow(1173)</onclick>
+            </control>
+            <control type="image">
+                <left>370</left><top>-39</top><width>27</width><height>24</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="$VAR[GridSortArrowColor]">home/home_arrow_up.png</texture>
             </control>
             <control type="button" id="5262">
-                <visible>$EXP[GridNativeSort] + Control.IsEnabled(4)</visible>
+                <visible>$EXP[GridHasDirection]</visible>
                 <include>GridSortButton</include>
                 <align>center</align>
                 <textoffsetx>0</textoffsetx>
-                <left>1474</left>
+                <left>430</left>
                 <width>186</width>
                 <label>$VAR[GridSortDirection]</label>
                 <onleft>5261</onleft>

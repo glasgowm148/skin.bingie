@@ -1,5 +1,10 @@
 # Changes
 
+## 2.0.2.26 — 2026-12-31
+
+- The sort button now sits above the first poster. Press **Up** from the top row to open the options directly below it. IMDb and other ratings stay visible on the right.
+- The list name sits beside the button. In Kodi library folders, the direction control sits between them.
+
 ## 2.0.2.25 — 2026-12-31
 
 - In **View more**, press **Up** and choose **Highest rated** to start with the best-rated titles from the entire list. **Sort all** works with Trakt Popular, Trending, watchlists, collections, curated lists and TMDb Discover in [TMDb Bingie Helper 1.0.3.1](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.1).
