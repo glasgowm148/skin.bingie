@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <timers>
+    <!-- Stay armed until playback (including the splash) and any profile switch have finished.
+         Keeping the timer running until we leave Home avoids repeated builds after previews. -->
+    <timer>
+        <name>BingieHomeMenus</name>
+        <start>Window.IsActive(Home) + Skin.HasSetting(BingieFirstStartupDone) + Skin.HasSetting(BingieSecondStartupDone) + !System.HasAlarm(KodiNavigationSwitch) + !Player.HasMedia</start>
+        <stop>!Window.IsActive(Home)</stop>
+        <onstart>RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=900&amp;levels=1&amp;group=mainmenu|powermenu|searchmenu|tmdbsearchmenu|moviehub|tvshowhub|newhub|musichub|customhub|somethinghub|mylisthub)</onstart>
+    </timer>
     <timer>
         <name>spotlightanimation</name>
         <description>Spotlight animation</description>

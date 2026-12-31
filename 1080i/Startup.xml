@@ -8,9 +8,8 @@
          loaded as a directory by the search widgets before Home resets it. -->
     <onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm))">Skin.Reset(CustomSearchTerm)</onload>
     <!-- start up mask - preload -->
-    <onload condition="String.IsEmpty(Skin.String(SplashScreen))">SetProperty(StartupMask,1,home)</onload>
-    <onload condition="String.IsEmpty(Skin.String(SplashScreen))">ReplaceWindow($VAR[StartUpWindow])</onload>
-    <onunload condition="Player.HasVideo">PlayerControl(Stop)</onunload>
+    <onload condition="!$EXP[IsFirstRun] + !Player.HasMedia + !String.IsEqual(Skin.String(splash_screen),none)">SetProperty(StartupMask,1,home)</onload>
+    <onload>ReplaceWindow($VAR[StartUpWindow])</onload>
 	
 	<!-- Start TMDbH service -->
     <onload>Skin.SetBool(TMDbBingieHelper.Service)</onload>

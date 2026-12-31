@@ -1,6 +1,11 @@
 # Changes
 
-## 2.0.2.19 — 2026-12-31
+## 2.0.2.20 — 2026-12-31
+
+- Fix an empty Home screen after setup. Wait for the two welcome screens, active playback and any profile switch to finish, then build the Skin Shortcuts v2 menus on the same visit to Home. Previously the intro could prevent the first build until the next restart.
+- Keep the intro off the welcome screens. Leaving startup no longer stops a viewer's video.
+
+## 2.0.2.19 beta candidate — 2026-12-31
 
 - Accept the Studio Icons and AutoCompletion packages supplied by Kodi on Omega. The GitHub ZIP and the repository now install the same skin files.
 - Guard hidden artwork lookups from treating the menu navigation flag `return` as a folder when leaving Movies for Home.
