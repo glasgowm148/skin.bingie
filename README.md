@@ -10,6 +10,8 @@ Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x seri
 
 **Back up each profile before testing.** Version 3 uses a new layout format. Your old menu XML, widget assignments and per-row settings do not import automatically. Piers starts with Bingie's defaults. See [testing and rollback](docs/piers.md) before switching a shared installation.
 
+**[Set up Home, search and watch history](https://github.com/glasgowm148/skin.bingie/blob/main/docs/getting-started.md)** · Replace a preset row with a folder from your video add-on. Includes screenshots and a setup prompt for an AI assistant.
+
 ## What we've added
 
 **2.1.0.10** fixes an Android remote navigation problem between voice setup and keyboard options in Search settings.

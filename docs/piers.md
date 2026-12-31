@@ -6,6 +6,8 @@ This beta targets Kodi 22, including CoreELEC 22. It uses the [Piers Skin Shortc
 
 Use a separate installation when possible. Kodi shares the installed skin and script between profiles. A new profile alone does not isolate an upgrade.
 
+**CoreELEC 22** — Open **Settings → CoreELEC → System → Create System and Kodi Backup** and save a copy on another drive. The [official backup guide](https://wiki.coreelec.org/coreelec%3Abackup) covers required settings and restoring the backup. Keep it private. It can include credentials and add-on data. Restoring it leaves the operating system in place.
+
 1. Switch to Estuary and close Kodi before copying data. Save the previous skin and Skin Shortcuts ZIPs, plus each profile's `addon_data/skin.bingie` and `addon_data/script.skinshortcuts` folders.
 2. Keep Kodi's official Piers repository enabled for Skin Shortcuts v3. No legacy Skin Shortcuts or simpleeval sideload is needed.
 3. [Install the beta repository and skin](../README.md#install) to follow published Piers updates. To check an unreleased build, download **bingie-piers** from a [successful validation run](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers), extract it once and install the inner skin ZIP.
@@ -20,6 +22,8 @@ The [validation workflow](../.github/workflows/validate.yml) builds the skin twi
 With **Bingie Widgets 1.0.1**, a missing audio or subtitle stream can empty a row. The affected default rows use Kodi's library instead. Top Rated and Watch It Again replace the genre and similar-title suggestions on Home. In mixed libraries, Spotlight on Home and Play Something prefer movies. Custom sources keep their own behavior.
 
 ## CoreELEC checklist
+
+For a quick check on **Amlogic-no**, install from the [beta repository](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) with the official Piers repository enabled. Check that Home loads, then use the [Home widget guide](https://github.com/glasgowm148/skin.bingie/blob/main/docs/getting-started.md#build-home) to move a row. Return Home and check the new order straight away and after restarting Kodi. If you had pinned Skin Shortcuts v2, check the installed version on the Skin Shortcuts add-on information screen. It should be 3.0.6 or later in the 3.x series.
 
 - Confirm the skin, Kodi, CoreELEC and Skin Shortcuts versions. Check for a v2 compatibility warning, an empty menu or a recurring reload.
 - Open Home, Movies, TV Shows and the other hubs with the remote. Check the Movies and TV submenus, active highlighting, return focus, search and power menu. Verify the available system actions in the shortcut picker without executing a restart.
