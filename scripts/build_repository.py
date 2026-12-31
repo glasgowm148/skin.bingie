@@ -1,0 +1,176 @@
+"""Build the Kodi File Manager source from published, checksummed release assets."""
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+from pathlib import Path
+from string import Template
+from zipfile import ZipFile, ZipInfo
+
+from build_skin import checksum
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://glasgowm148.github.io/skin.bingie/'
+RELEASES = 'https://github.com/glasgowm148/skin.bingie/releases/download/'
+UPSTREAM = ('https://raw.githubusercontent.com/matke-84/repository.bingie/'
+            '17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega/')
+UPSTREAM_SHA256 = 'cd4269a1cf1e1cc0240152996c662f72a2b0b697d6d7ea5dcb11e714419fa541'
+HELPERS = {
+    'plugin.program.autocompletion', 'plugin.video.tmdb.bingie.helper',
+    'resource.images.studios.coloured', 'script.bingie.helper', 'script.bingie.toolbox',
+    'script.bingie.widgets', 'script.module.bingie',
+}
+
+
+@dataclass(frozen=True)
+class Channel:
+    feed: str
+    folder: str
+    series: str
+    gui: str
+    minimum: str
+    maximum: str
+    repo_id: str
+    name: str
+    target: str
+    previews: bool = False
+
+
+# Kodi uses the xbmc.addon API version. Piers release candidates report 21.90.x.
+OMEGA = Channel('omega', '', '2.0', '5.17.0', '21.0.0', '21.89.999',
+                'repository.bingie.experience', 'Bingie Experience Repository', 'Kodi 21 Omega')
+PIERS = Channel('piers', 'kodi-22-beta', '2.1', '5.18.0', '21.90.0', '22.89.999',
+                'repository.bingie.experience.beta', 'Bingie Experience Beta Repository',
+                'Kodi 22 Piers (beta)', True)
+
+
+def versions(releases, channel):
+    eligible = {}
+    for release in releases:
+        if release['draft'] or (release['prerelease'] and not channel.previews):
+            continue
+        tag = release['tag_name']
+        if not re.fullmatch(r'v\d+\.\d+\.\d+\.\d+', tag) or not tag.startswith('v' + channel.series + '.'):
+            continue
+        eligible[tag[1:]] = release
+    if not eligible:
+        raise ValueError(f'No published release for {channel.feed}')
+    # Keep one previous ZIP for clients with a cached index. Only index the newest.
+    newest = sorted(eligible, key=lambda v: tuple(map(int, v.split('.'))), reverse=True)
+    return [eligible[v] for v in newest[:2]]
+
+
+def download(url, path):
+    subprocess.run(['curl', '-q', '-fsSL', '--proto', '=https', '--retry', '3',
+                    '--connect-timeout', '15', '--max-time', '180', '-o', str(path), url], check=True)
+
+
+def write_hash(path):
+    path.with_suffix(path.suffix + '.sha256').write_text(checksum(path) + '\n', encoding='ascii')
+
+
+def write_index(folder, addons):
+    folder.mkdir(parents=True, exist_ok=True)
+    root = ET.Element('addons')
+    root.extend(addons)
+    path = folder / 'addons.xml'
+    ET.ElementTree(root).write(path, encoding='utf-8', xml_declaration=True)
+    write_hash(path)
+
+
+def helpers(site, fetch):
+    # Keep the original ZIPs at a fixed upstream commit. Do not offer upstream's
+    # skin.bingie or its repository, which would compete with this fork.
+    path = site / 'helpers' / 'addons.xml'
+    path.parent.mkdir()
+    fetch(UPSTREAM + 'addons.xml', path)
+    if checksum(path) != UPSTREAM_SHA256:
+        raise ValueError('Unexpected upstream index')
+    addons = [addon for addon in ET.parse(path).getroot() if addon.get('id') in HELPERS]
+    if len(addons) != len(HELPERS) or {a.get('id') for a in addons} != HELPERS:
+        raise ValueError('Missing or duplicate Bingie helper')
+    write_index(path.parent, addons)
+
+
+def skin(release, channel, folder, fetch):
+    version = release['tag_name'][1:]
+    package = folder / f'skin.bingie-{version}.zip'
+    sidecar = package.with_suffix('.zip.sha256')
+    assets = {asset['name']: asset for asset in release['assets']}
+    for path in (package, sidecar):
+        asset = assets.get(path.name)
+        if not asset or asset['state'] != 'uploaded':
+            raise ValueError(f'Missing published asset {path.name}')
+        fetch(f'{RELEASES}v{version}/{path.name}', path)
+        if asset.get('digest') and asset['digest'] != 'sha256:' + checksum(path):
+            raise ValueError(f'GitHub digest mismatch for {path.name}')
+    if sidecar.read_text(encoding='ascii').split() != [checksum(package), package.name]:
+        raise ValueError(f'Invalid release checksum for {package.name}')
+
+    with ZipFile(package) as archive:
+        manifest = ET.fromstring(archive.read('skin.bingie/addon.xml'))
+        gui = manifest.find("./requires/import[@addon='xbmc.gui']")
+        if (manifest.get('id') != 'skin.bingie' or manifest.get('version') != version or
+                gui is None or gui.get('version') != channel.gui or
+                manifest.find("./extension[@point='xbmc.gui.skin']") is None):
+            raise ValueError(f'Wrong skin, version or Kodi API in {package.name}')
+        return manifest
+
+
+def installer(channel, site):
+    template = (ROOT / 'repository/addon.xml.in').read_text(encoding='utf-8')
+    xml = template.format(site=SITE, upstream=UPSTREAM, **vars(channel)).encode('utf-8')
+    addon = ET.fromstring(xml)
+    dest = site / channel.feed / channel.repo_id
+    dest.mkdir()
+    package = dest / f"{channel.repo_id}-{addon.get('version')}.zip"
+    with ZipFile(package, 'w') as archive:
+        entry = ZipInfo(channel.repo_id + '/addon.xml', (2026, 1, 1, 0, 0, 0))
+        entry.external_attr = 0o100644 << 16
+        archive.writestr(entry, xml)
+    write_hash(package)
+    listing = site / channel.folder
+    listing.mkdir(exist_ok=True)
+    shutil.copyfile(package, listing / package.name)
+    return addon, package.name
+
+
+def build(releases, site, fetch=download):
+    # Never package an old build, the checkout, or a directory of cached downloads.
+    site.mkdir(parents=True, exist_ok=False)
+    helpers(site, fetch)
+    template = Template((ROOT / 'repository/index.html').read_text(encoding='utf-8'))
+    for channel in (OMEGA, PIERS):
+        feed = site / channel.feed
+        folder = feed / 'skin.bingie'
+        folder.mkdir(parents=True)
+        selected = versions(releases, channel)
+        current = skin(selected[0], channel, folder, fetch)
+        for previous in selected[1:]:
+            skin(previous, channel, folder, fetch)
+        version = current.get('version')
+        with ZipFile(folder / f'skin.bingie-{version}.zip') as archive:
+            for art in ('resources/icon.png', 'resources/fanart.jpg'):
+                path = folder / art
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(archive.read('skin.bingie/' + art))
+        repo, filename = installer(channel, site)
+        write_index(feed, [repo, current])
+        page = template.substitute(
+            FILE=filename, VERSION=version, NAME=channel.name, TARGET=channel.target,
+            FOLDER=f'Open <strong>{channel.folder}</strong>. ' if channel.folder else '',
+            OTHER=(f'<a href="{PIERS.folder}/">{PIERS.folder}/</a> · Kodi 22 only'
+                   if channel == OMEGA else 'Beta · Skin Shortcuts v3 starts with a new layout.'))
+        (site / channel.folder / 'index.html').write_text(page, encoding='utf-8')
+        print(f'{channel.target}: {filename} -> skin.bingie {version}')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('releases', type=Path, help='GitHub releases API JSON array')
+    parser.add_argument('site', type=Path, help='New directory for the Pages artifact')
+    args = parser.parse_args()
+    build(json.loads(args.releases.read_text(encoding='utf-8')), args.site)

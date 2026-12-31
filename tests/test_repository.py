@@ -1,0 +1,132 @@
+"""Exercise the actual File Manager links and metadata without publishing anything."""
+import hashlib
+import io
+import re
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from unittest.mock import patch
+from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import build_repository as repo
+
+
+def release(version, preview=False, draft=False):
+    name = f'skin.bingie-{version}.zip'
+    return {'tag_name': 'v' + version, 'prerelease': preview, 'draft': draft,
+            'assets': [{'name': name + suffix, 'state': 'uploaded'} for suffix in ('', '.sha256')]}
+
+
+def package(version, gui, key='skin.bingie'):
+    output = io.BytesIO()
+    with ZipFile(output, 'w') as archive:
+        archive.writestr('skin.bingie/addon.xml', f"""
+            <addon id="{key}" version="{version}">
+              <requires><import addon="xbmc.gui" version="{gui}"/></requires>
+              <extension point="xbmc.gui.skin"/>
+            </addon>""")
+        for name in ('icon.png', 'fanart.jpg'):
+            archive.writestr('skin.bingie/resources/' + name, name)
+    return output.getvalue()
+
+
+class RepositoryTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.releases = [release('2.0.2.9'), release('2.1.0.8', preview=True),
+                         release('2.0.2.11', preview=True), release('2.0.2.12', draft=True)]
+        helpers = sorted(repo.HELPERS | {'skin.bingie', 'repository.bingie', 'screensaver.bingie'})
+        xml = ('<addons>' + ''.join(f'<addon id="{key}"/>' for key in helpers) + '</addons>').encode()
+        self.files = {repo.UPSTREAM + 'addons.xml': xml}
+        digest = patch.object(repo, 'UPSTREAM_SHA256', hashlib.sha256(xml).hexdigest())
+        digest.start()
+        self.addCleanup(digest.stop)
+        self.add_skin('2.0.2.9', package('2.0.2.9', '5.17.0'))
+        self.add_skin('2.1.0.8', package('2.1.0.8', '5.18.0'))
+
+    def add_skin(self, version, data):
+        name = f'skin.bingie-{version}.zip'
+        url = f'{repo.RELEASES}v{version}/{name}'
+        self.files[url] = data
+        self.files[url + '.sha256'] = f'{hashlib.sha256(data).hexdigest()}  {name}\n'.encode()
+
+    def fetch(self, url, path):
+        path.write_bytes(self.files[url])
+
+    def test_release_order_and_channels(self):
+        releases = self.releases + [release('2.0.2.10'), release('2.1.0.9'), release('2.0.2.9-rc')]
+        self.assertEqual([r['tag_name'] for r in repo.versions(releases, repo.OMEGA)],
+                         ['v2.0.2.10', 'v2.0.2.9'])
+        self.assertEqual(repo.versions(releases, repo.PIERS)[0]['tag_name'], 'v2.1.0.9')
+        with self.assertRaises(ValueError):
+            repo.versions(self.releases[1:], repo.OMEGA)
+
+    def test_file_manager_and_updates(self):
+        old, site = self.base / 'old', self.base / 'site'
+        repo.build(self.releases, old, self.fetch)
+        self.add_skin('2.0.2.10', package('2.0.2.10', '5.17.0'))
+        repo.build(self.releases + [release('2.0.2.10')], site, self.fetch)
+        self.assertIn('<a href="kodi-22-beta/">kodi-22-beta/</a>', (site / 'index.html').read_text())
+        self.assertNotEqual((site / 'omega/addons.xml.sha256').read_bytes(),
+                            (old / 'omega/addons.xml.sha256').read_bytes())
+        self.assertEqual((site / 'piers/addons.xml.sha256').read_bytes(),
+                         (old / 'piers/addons.xml.sha256').read_bytes())
+        self.assertEqual((site / 'omega/skin.bingie/skin.bingie-2.0.2.9.zip').read_bytes(),
+                         (old / 'omega/skin.bingie/skin.bingie-2.0.2.9.zip').read_bytes())
+        for channel, version in ((repo.OMEGA, '2.0.2.10'), (repo.PIERS, '2.1.0.8')):
+            # Kodi requires a literal relative filename as both the href and the visible label.
+            listing = (site / channel.folder / 'index.html').read_text()
+            name, = re.findall(r'<a href="([^"/]+\.zip)">\1</a>.+', listing)
+            installer = site / channel.folder / name
+            self.assertEqual(installer.read_bytes(), (old / channel.folder / name).read_bytes())
+            with ZipFile(installer) as archive:
+                manifest = ET.fromstring(archive.read(channel.repo_id + '/addon.xml'))
+            dirs = manifest.findall("./extension[@point='xbmc.addon.repository']/dir")
+            self.assertEqual(len(dirs), 2)
+            for source in dirs:
+                self.assertEqual((source.get('minversion'), source.get('maxversion')),
+                                 (channel.minimum, channel.maximum))
+                self.assertEqual(source.find('checksum').get('verify'), 'sha256')
+                index = site / source.findtext('info').removeprefix(repo.SITE)
+                digest = site / source.findtext('checksum').removeprefix(repo.SITE)
+                self.assertEqual(hashlib.sha256(index.read_bytes()).hexdigest(), digest.read_text().strip())
+            self.assertEqual(dirs[1].findtext('datadir'), repo.UPSTREAM)
+            self.assertEqual({a.get('id') for a in ET.parse(index).getroot()}, repo.HELPERS)
+            self.assertEqual(dirs[0].findtext('hashes'), 'sha256')
+            data = site / dirs[0].findtext('datadir').removeprefix(repo.SITE)
+            addons = ET.parse(data / 'addons.xml').getroot()
+            self.assertEqual([a.get('id') for a in addons], [channel.repo_id, 'skin.bingie'])
+            self.assertEqual(addons[1].get('version'), version)
+            for addon in addons:
+                key = addon.get('id')
+                path = data / key / f"{key}-{addon.get('version')}.zip"
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                                 path.with_suffix('.zip.sha256').read_text().split()[0])
+            self.assertEqual((data / channel.repo_id / name).read_bytes(), installer.read_bytes())
+
+    def test_invalid_packages_fail_publication(self):
+        for data in (package('2.0.2.8', '5.17.0'), package('2.0.2.9', '5.18.0'),
+                     package('2.0.2.9', '5.17.0', 'other')):
+            self.add_skin('2.0.2.9', data)
+            with self.assertRaisesRegex(ValueError, 'Wrong skin'):
+                repo.skin(self.releases[0], repo.OMEGA, self.base, self.fetch)
+
+    def test_integrity(self):
+        release = self.releases[0]
+        with self.assertRaisesRegex(ValueError, 'Missing published asset'):
+            repo.skin(dict(release, assets=[]), repo.OMEGA, self.base, self.fetch)
+        key = repo.RELEASES + 'v2.0.2.9/skin.bingie-2.0.2.9.zip'
+        self.files[key] += b'changed'
+        with self.assertRaisesRegex(ValueError, 'checksum'):
+            repo.skin(release, repo.OMEGA, self.base, self.fetch)
+        release['assets'][0]['digest'] = 'sha256:' + '0' * 64
+        with self.assertRaisesRegex(ValueError, 'GitHub digest'):
+            repo.skin(release, repo.OMEGA, self.base, self.fetch)
+        self.files[repo.UPSTREAM + 'addons.xml'] += b' '
+        with self.assertRaisesRegex(ValueError, 'upstream index'):
+            repo.helpers(self.base, self.fetch)

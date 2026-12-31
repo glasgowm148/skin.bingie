@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="{repo_id}" name="{name}" version="1.0.0" provider-name="glasgowm148">
+  <requires>
+    <import addon="xbmc.addon" version="{minimum}"/>
+  </requires>
+  <extension point="xbmc.addon.repository">
+    <dir minversion="{minimum}" maxversion="{maximum}">
+      <info>{site}{feed}/addons.xml</info>
+      <checksum verify="sha256">{site}{feed}/addons.xml.sha256</checksum>
+      <datadir>{site}{feed}/</datadir>
+      <hashes>sha256</hashes>
+    </dir>
+    <dir minversion="{minimum}" maxversion="{maximum}">
+      <info>{site}helpers/addons.xml</info>
+      <checksum verify="sha256">{site}helpers/addons.xml.sha256</checksum>
+      <datadir>{upstream}</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Bingie Experience for {target}</summary>
+    <description lang="en_GB">Install and update Bingie Experience on {target}. Bingie dependencies come directly from Matke's repository. Back up your settings before replacing another Bingie installation.</description>
+    <platform>all</platform>
+    <license>GPL v2.0</license>
+    <website>{site}</website>
+    <source>https://github.com/glasgowm148/skin.bingie</source>
+  </extension>
+</addon>

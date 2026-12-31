@@ -1,0 +1,56 @@
+name: Publish Kodi repository
+on:
+  release:
+    types: [published, released, edited, unpublished, deleted]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - repository/**
+      - scripts/build_repository.py
+      - tests/test_repository.py
+      - .github/workflows/repository.yml
+
+permissions:
+  contents: read
+concurrency:
+  group: bingie-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Release tags may predate the installer. Always use the publisher from main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test the repository builder
+        run: python3 -m unittest discover -s tests -p test_repository.py -v
+      - name: List published releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          gh api --paginate 'repos/glasgowm148/skin.bingie/releases?per_page=100' |
+            jq -s 'add | map(select(.draft == false))' > "$RUNNER_TEMP/releases.json"
+      - name: Check packages and build the File Manager source
+        run: python3 scripts/build_repository.py "$RUNNER_TEMP/releases.json" site
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
