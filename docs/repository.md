@@ -1,0 +1,34 @@
+# Publishing the Kodi repository
+
+[Installation instructions](../README.md#install) · [File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Deployment history](https://github.com/glasgowm148/skin.bingie/actions/workflows/repository.yml)
+
+## Publish a skin update
+
+1. Run the checks on the appropriate branch. Build the ZIP and its SHA-256 file with `python3 scripts/build_skin.py`, or use the pair tested by CI.
+2. Create a draft GitHub release tagged `v<version>` against the tested commit. Attach `skin.bingie-<version>.zip` and `skin.bingie-<version>.zip.sha256`. Mark betas as prereleases. Publish after both uploads finish.
+3. Check **Publish Kodi repository** in Actions. Its build job uses the publisher on `main`, verifies the release assets and deploys a single Pages artifact. A failed build leaves the previous site online. To refresh manually, run that workflow on `main`. This also works for tags created before the publisher existed or releases created by another workflow with the default GitHub token.
+4. In Kodi, open **Add-ons → Install from repository** and check the version in the appropriate repository. Use **Check for updates** to request a refresh. Kodi respects the user's automatic update settings and the installed add-on's origin.
+
+| Channel | Accepted GitHub releases | Kodi API |
+| --- | --- | --- |
+| Omega | Highest published `v2.0.x.y` stable version | `xbmc.gui` 5.17.0 |
+| Piers beta | Highest published `v2.1.x.y`, including prereleases | `xbmc.gui` 5.18.0 |
+
+Drafts and branch builds stay out of both feeds. Versions are ordered numerically. Each feed advertises one skin version and keeps the preceding ZIP available for cached indexes. Use a new version for fixes. Replacing a ZIP in place or removing a newer release will not downgrade an installed skin.
+
+## Maintain the source
+
+- Pages uses GitHub Actions. The `github-pages` environment allows `main` and release tags matching `v2.0.*` and `v2.1.*`. Keep the publishing workflow on both release branches so tagged versions can trigger it. The builder and templates live on `main`.
+- `repository/addon.xml.in` defines both installers. If installer contents change, bump its version and update the linked filenames. Ordinary skin releases only change the repository index and packages.
+- Kodi selects directories by `xbmc.addon` API version. For example, Kodi 22 RC1 reports 21.90.901. Keep the two ranges separate.
+- The helper index selects seven dependencies from a pinned [Matke snapshot](https://github.com/matke-84/repository.bingie/tree/17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega). The original ZIPs stay upstream. The fork's own skin and repository ZIPs use SHA-256 sidecars. All three indexes have SHA-256 checksums.
+- [Kodi reads directory listings](https://github.com/xbmc/xbmc/blob/Omega/xbmc/filesystem/HTTPDirectory.cpp) without JavaScript. Keep relative links and their displayed filenames identical. Test the root ZIP and the beta folder through **Install from zip file**.
+
+To reproduce a Pages build from the root of a clean checkout, choose a new output directory and run the commands below.
+
+```sh
+mkdir -p dist
+gh api --paginate 'repos/glasgowm148/skin.bingie/releases?per_page=100' | jq -s 'add | map(select(.draft == false))' > dist/releases.json
+python3 -m unittest discover -s tests -p test_repository.py
+python3 scripts/build_repository.py dist/releases.json dist/site
+```
