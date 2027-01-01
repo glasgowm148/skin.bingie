@@ -74,6 +74,10 @@ One widget uses the original grid. For separate **Movie watchlist** and **TV wat
 2. Choose **Add**, browse to your TV watchlist and select **Create menu item to here**. Use **Set label** to name each row.
 3. Use **Move up** or **Move down** to put the rows in order. Press **Back** to save, then open **My List** from the sidebar.
 
+![Popular movies above Top Rated TV shows in My List](screenshots/my-list-rows.jpg)
+
+[See one widget in the grid](screenshots/my-list-grid.jpg) · [See the second row selected](screenshots/my-list-tv.jpg)
+
 To remove a row from the skin, highlight it and scroll down the right column to **Delete**. Once there’s one widget left, it fills the grid again. Your add-on’s watchlist stays intact.
 
 This works without Bingie Companion or Kodi Manager. Your video add-on may need a sign-in for its own watchlists.
@@ -84,6 +88,10 @@ New Bingie profiles open the show overview when you select a series in **TMDb Bi
 
 Upgrading keeps your current behaviour. To change it, go to **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper**. Turn it off to go straight to seasons.
 
+![The TV show overview with More Episodes selected](screenshots/tv-show-info.jpg)
+
+[See the switch in Video info dialog settings](screenshots/tv-show-setting.jpg)
+
 This works in regular and sorted grids with **TMDb Bingie Helper 1.0.3.3** or later. Home widgets, the helper’s **Browse** action and other add-ons keep their own click behaviour.
 
 If the switch has no effect, check **Add-ons → My add-ons → Video add-ons → TMDb Bingie Helper → Versions**. Choose the Bingie Experience version for your Kodi release, then reopen the TV list.
@@ -91,6 +99,8 @@ If the switch has no effect, check **Add-ons → My add-ons → Video add-ons �
 ## Sort a poster grid
 
 Open **View more** on a movie or TV row in **Bingie Poster**. The sort button sits above the first poster on the left. Press **Up** from the first row and choose **Highest rated**. Press **Back** to close the menu without changing the order.
+
+![The Sort all menu on the left of Popular Movies, with Highest rated selected](screenshots/sort-all.jpg)
 
 - **Sort all** ranks the full list before Kodi displays page one. On Popular you can also sort by title, release date or lowest rating. **Next page** continues that ranking. **Back** takes you to the previous page. Choose **Original order** to return to the original results.
 - **Sort page** only rearranges the titles the add-on supplied on that page. You’ll see this for add-ons or folders without whole-list sorting.

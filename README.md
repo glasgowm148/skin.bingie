@@ -1,100 +1,133 @@
 # Bingie Experience
 
-An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, with improvements to everyday TV navigation, trailer previews and playback.
+A Netflix-style skin for Kodi 21 and 22. Build Home from your favourite add-ons, sort a whole list of films by rating and give movies and TV shows their own rows in My List.
 
-Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
+[Install](#install) · [Screenshots](#what-weve-added) · [Customise Home](docs/getting-started.md#build-home) · [Optional companions](#optional-companions) · [Releases](https://github.com/glasgowm148/skin.bingie/releases)
 
-**Kodi File Manager source** · [Install instructions](#install) · [Releases](https://github.com/glasgowm148/skin.bingie/releases) · [Issues](https://github.com/glasgowm148/skin.bingie/issues)
+**File Manager URL** · One source for the skin and both optional add-ons
 
 ```text
 https://glasgowm148.github.io/skin.bingie/
 ```
 
-| Kodi version | Choose in File Manager | Original GitHub ZIP |
-| --- | --- | --- |
-| 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.29 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.29/skin.bingie-2.0.2.29.zip) |
-| 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.17 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.17/skin.bingie-2.1.0.17.zip) |
-
-Use the repository for a fresh install or automatic updates. The skin ZIP alone requires the Bingie helpers to be installed or available from a repository. GitHub’s **Source code** ZIP is for developers. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
-
-**[Set up Home, search and watch history](docs/getting-started.md)** · Replace a preset row with a folder from your video add-on. Includes screenshots and a setup prompt for an AI assistant.
-
-## What we've added
-
-**[Open TV show information](docs/getting-started.md#open-tv-show-information)** · New profiles open the show overview first in TMDb Bingie Helper. Updates keep your current behaviour. You can change it in **Skin settings → Video info dialog**.
-
-**[Sort the poster grid](docs/getting-started.md#sort-a-poster-grid)** — Open **View more** and press **Up** from the top row. Choose **Highest rated** in the menu on the left. **Sort all** ranks the full list. **Sort page** only changes the current page.
-
-[My List](docs/getting-started.md#my-list) keeps the grid for a single widget. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**. [2.0.2.29 release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.29) · [Full changelog](CHANGELOG.md)
-
-- **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
-- **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.
-- **Crew recommendations.** Director, creator and writer rows wait for a valid person ID. Episodes no longer request director results from unrelated information tabs.
-- **Episode and season navigation improvements.** Revised views, focus behavior and information presentation.
-- **Widget and artwork refinements.** Layout and artwork-loading adjustments. Skin Shortcuts rebuilds wait until Home is opened with nothing playing.
-- **BigMoco's keyboard layout**, retained alongside reviewed Matke updates.
-- **Movie and TV title suggestions.** The Bingie search screen uses TMDb Bingie Helper's movie/TV results for autocomplete, replacing unrelated Google web suggestions. Selecting a suggestion fills its title into search. The general virtual keyboard retains its own Autocompletion settings.
-
-- **Native voice-search action.** An optional Search by voice button sits above the search keyboard. Speech feedback and private on-TV setup come from the separate Android voice app; recognized words return to the same Bingie results. Typed search remains available.
-- **Remembered searches.** Optional, profile-local recent searches from Kodi Manager appear above title suggestions.
-- **Configurable channel rows and family mode.** Choose your own PVR groups per profile. Family mode hides unrestricted channel/history rows and leaves unconfigured rows empty; profile names never change behavior implicitly.
-
-Optional Experience controls support compatible companion add-ons:
-
-| Addition | Requirement |
+| Home · a custom row | My List · the TV row |
 | --- | --- |
-| Add/Remove Watchlist controls, `+` indicator, Browse Show and rating actions | POV with the companion `manager_*` routes; ordinary POV does not provide them |
-| Integrated Live TV guide and day navigation | [Bingie Companion](https://github.com/glasgowm148/bingie-companion) or an existing compatible navigation helper; configured PVR |
-| Voice search button | Bingie Companion, its separate Android voice app, and Kodi Manager 0.7.43+ with **Enable writes** on |
-| Combined Continue Watching widget | Bingie Companion, with video-folder sources explicitly configured per profile |
-| Profile controls and existing switch-progress overlay | Compatible navigation helper; unsupported Kodi 22 direct switches are refused |
-| Keep waiting / Try another stream prompt | Playback-recovery add-on supplying the documented window properties |
-
-Companion actions **default off** and preserve standard controls when integrations are unavailable. Family mode and custom rows are explicit per-profile settings; family mode never falls back to unrestricted rows. The recovery prompt stays dormant without its integration. **Companions install separately from the skin.** Reusable voice/navigation/widget packages are in [Bingie Companion](https://github.com/glasgowm148/bingie-companion); provider/account patches and Android relaunch configuration are not included. Their skin-side contracts are in [Optional integrations](docs/integrations.md); installing an add-on with the right name alone does not supply them.
-
-![Experience options with unavailable companion integrations disabled](docs/screenshots/experience-options.png)
-
-*Generic Kodi 21 CI screenshot with stubbed Bingie helpers; no personal library or household configuration.*
+| [![Bingie Home with a custom Popular row under the featured title](docs/screenshots/guide-result.jpg)](docs/screenshots/guide-result.jpg) | [![My List focused on the Top Rated TV row below the movies](docs/screenshots/my-list-tv.jpg)](docs/screenshots/my-list-tv.jpg) |
 
 ## Install
 
-This fork shares the `skin.bingie` ID with Matke's and BigMoco's versions. Installing it replaces your existing Bingie skin. Save your skin ZIP, settings and Skin Shortcuts data for each profile first. Skin Shortcuts v3 on Kodi 22 starts with fresh defaults.
+**Already using Bingie?** This fork uses the same `skin.bingie` ID as Matke’s and BigMoco’s versions. Installing it replaces your current skin. Save your old ZIP and back up each profile’s skin settings and Skin Shortcuts data. [Kodi 22 starts with fresh menus](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
 
-1. In **Settings → File manager → Add source**, select **None**, enter `https://glasgowm148.github.io/skin.bingie/` and name it **Bingie**.
-2. Open **Add-ons → Install from zip file → Bingie**. If prompted, enable **Unknown sources** for this step. You can turn it off once the repository is installed.
-3. On **Kodi 21**, select `repository.bingie.experience-1.0.0.zip`. On **Kodi 22**, open `kodi-22-beta` and select `repository.bingie.experience.beta-1.0.0.zip`. Wait for the repository notification.
-4. Choose **Install from repository → Bingie Experience Repository** (or **Bingie Experience Beta Repository** on Kodi 22) **→ Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies. If prompted to switch skins, confirm.
-5. If Kodi stays on the old skin, choose **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**. To keep your settings and skip adding a library, choose **Keep my current settings**, then **Get started with Bingie**.
-6. If you already have Bingie, use **Versions** on its add-on information screen to choose the build from the new repository. Keep **Auto-update** enabled for the skin and allow automatic updates under **Settings → System → Add-ons**. Kodi checks periodically. The Omega repository skips prereleases.
+1. Go to **Settings → File manager → Add source → None**. Enter `https://glasgowm148.github.io/skin.bingie/` and name it **Bingie**.
+2. Open **Add-ons → Install from zip file → Bingie**. Choose the ZIP for your Kodi version below. If Kodi asks for **Unknown sources**, enable it for this step and turn it off after the repository installs.
 
-Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and AutoCompletion. The repository includes [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3). This updates the shared helper for all skins. Four unchanged helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). No second File Manager source is needed. If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
+   - **Kodi 21 Omega (2.0.2.29 stable)** — Choose [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) at the top level.
+   - **Kodi 22 Piers (2.1.0.17 beta)** — Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and choose [repository.bingie.experience.beta-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/repository.bingie.experience.beta-1.0.0.zip).
 
-**Why do some versions end in `+repo.1`?** Older repository builds lowered two minimum dependency versions to accept Kodi’s official packages. The current Omega and Piers ZIPs already accept them and match the downloads on GitHub.
+3. Open **Install from repository**. Select **Bingie Experience Repository** on Kodi 21 or **Bingie Experience Beta Repository** on Kodi 22. Choose **Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies and confirm the skin change.
+4. Let the first menu build finish. To skip library setup, choose **Keep my current settings → Get started with Bingie**.
 
-**Optional extras.** Open [Skin settings → Companion setup](docs/getting-started.md#optional-companions) to install Bingie Companion, Kodi Manager or both from the same source. You can skip this step. For [Android voice search](https://glasgowm148.github.io/skin.bingie/voice/), scan the QR code and install the separate TV app through Android.
+[Set up Home, search and watch history](docs/getting-started.md) · [Get help with installation](#updates-and-troubleshooting)
 
-The skin does not configure accounts, playlists, EPG services, providers or personal layouts.
+You can skip both companions. Bingie uses your own library, video add-ons and live TV service.
 
-To roll back, switch to Estuary, reinstall the previous Bingie ZIP and restore backed-up skin/Skin Shortcuts settings if needed. Reinstalling the skin alone does not restore a saved layout.
+## What we've added
+
+*Select a screenshot to enlarge it. These examples use clean Kodi profiles with public listings.*
+
+### Sort the whole list from the poster grid
+
+Open **View more** at the end of a row. In the **Bingie Poster** view, press **Up** from the first row and choose **Highest rated** in the menu on the left. **Sort all** ranks the full list before showing page one. **Next page** continues in that order.
+
+![Popular Movies on Kodi 22 with the Sort all menu open on the left and Highest rated highlighted](docs/screenshots/sort-all.jpg)
+
+**Sort page** rearranges only the titles your add-on returned for that page. **Original order** restores the source order. The Home row keeps its original order. [Which lists support Sort all?](docs/getting-started.md#which-lists-support-sort-all)
+
+### One grid or several rows in My List
+
+With one widget, **My List** fills the screen with a grid. Add a second widget and each gets its own row. For example, you can put your movie watchlist above your TV watchlist.
+
+| One widget · grid | Two widgets · separate rows |
+| --- | --- |
+| [![My List showing one continuous grid of movie posters](docs/screenshots/my-list-grid.jpg)](docs/screenshots/my-list-grid.jpg) | [![My List with a Popular movie row above a Top Rated TV row](docs/screenshots/my-list-rows.jpg)](docs/screenshots/my-list-rows.jpg) |
+
+Go to **Skin settings → Configure shortcuts → Customize my list hub → Add**. Choose a folder, select **Create menu item to here** and press **Back** to save. Remove the extra widget to restore the grid. [Step-by-step My List guide](docs/getting-started.md#my-list)
+
+### See a show's overview before choosing an episode
+
+In **TMDb Bingie Helper**, selecting a TV show opens its overview on new profiles. Choose **More Episodes** to pick a season, or **Episodes** in the alternative layout.
+
+| Show overview | The setting on an existing profile |
+| --- | --- |
+| [![TV information screen with More Episodes selected](docs/screenshots/tv-show-info.jpg)](docs/screenshots/tv-show-info.jpg) | [![Video info dialog settings with Open TV show information in TMDb Bingie Helper enabled](docs/screenshots/tv-show-setting.jpg)](docs/screenshots/tv-show-setting.jpg) |
+
+**Already installed?** Updates keep your choice. To enable this, go to **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper**. [Check your helper version](docs/getting-started.md#open-tv-show-information)
+
+### Home, search and playback
+
+- [Replace a Home row](docs/getting-started.md#build-home) with a folder from your own video add-on. [Watch history](docs/getting-started.md#watch-history) can come from your add-on, Kodi library or Trakt.
+- [Search](docs/getting-started.md#search) suggests movie and TV titles as you type. Choose a suggestion to fill in the title. You can also change the result rows or save a shortcut to your add-on’s own search.
+- Trailer previews wait while a video is playing or paused. Leaving a row stops the skin’s preview and leaves your own playback alone.
+- Auto-opened pause information closes when you resume playback. A panel you opened yourself stays open.
+
+## Optional companions
+
+Open **Skin settings → Companion setup**. Choose one add-on or **Install both** and confirm each Kodi prompt. Both come from the same **Bingie** source. You can skip this entirely and keep typed search, widgets and the standard Kodi guide.
+
+| Choose an add-on | Enable the voice button on Android |
+| --- | --- |
+| [![Companion setup with Install both, individual installs and the Android setup QR code](docs/screenshots/companion-setup.jpg)](docs/screenshots/companion-setup.jpg) | [![Both add-ons enabled and Show voice search button selected on Android TV](docs/screenshots/voice-button.png)](docs/screenshots/voice-button.png) |
+
+- **[Bingie Companion](https://github.com/glasgowm148/bingie-companion)** adds guide navigation, channel groups per profile and a combined Continue Watching row. You choose the sources.
+- **[Kodi Manager](https://github.com/glasgowm148/kodi-manager#quick-start)** lets you search add-on settings, diagnose playback and restore backups from a browser. It starts read-only on the Kodi device.
+- **[Android voice search](https://glasgowm148.github.io/skin.bingie/voice/)** needs both add-ons and a separate Android app. Scan the QR code for the app and pairing steps. After setup, press **Up** twice from **a** on the search keyboard. You can keep your TV’s current assistant.
+
+[Companion setup guide](docs/getting-started.md#optional-companions) · [Set up Bingie with an agent](docs/getting-started.md#use-an-agent)
+
+<details>
+<summary>Family mode, provider buttons and other integrations</summary>
+
+**Family mode** shows only the channel rows you select for that profile. Unconfigured rows stay empty. Use Kodi profile locks or your PVR service for access control.
+
+The extra controls in [Experience options](docs/screenshots/experience-options.png) start off. Watchlist, Browse Show and rating actions need a compatible POV build with the `manager_*` routes. The recovery prompt needs a playback helper. Direct switching on Kodi 22 needs a compatible coordinator. See [integration requirements](docs/integrations.md) before enabling them.
+
+</details>
+
+## Updates and troubleshooting
+
+- **Still on the previous skin?** Open **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**.
+- **Moving from another repository?** On Bingie’s add-on screen, choose **Versions** and select the matching Bingie Experience repository. Leave **Auto-update** on for the skin and allow automatic updates in **Settings → System → Add-ons**. The Kodi 21 repository skips prereleases. The Kodi 22 beta is opt-in.
+- **Missing dependency or companion?** Keep Kodi’s official repository enabled and run **Check for updates** in the add-on browser. Retry the install. The repository includes [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3), which updates the shared helper across skins. Four other helpers come from [Matke’s repository](https://github.com/matke-84/repository.bingie).
+- **Going back?** Switch to Estuary, restore the compatible skin and Skin Shortcuts versions, then restore each profile’s saved layout. [Kodi 22 rollback instructions](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#rollback)
+
+<details>
+<summary>Manual skin ZIPs and older builds</summary>
+
+Kodi 21 · [2.0.2.29 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.29/skin.bingie-2.0.2.29.zip) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.29)
+
+Kodi 22 · [2.1.0.17 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.17/skin.bingie-2.1.0.17.zip) · [Piers guide](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md)
+
+These are the same skin files served by the repository. Use the repository for a fresh install or automatic updates. A standalone ZIP requires the helpers to be installed or available in a repository. GitHub’s **Source code** ZIP is for developers.
+
+Older packages with `+repo.1` in the version accepted Kodi’s official Studio Icons and AutoCompletion packages. Current GitHub ZIPs already accept both.
+
+</details>
 
 ## Compatibility and testing
 
-- Requires the **Kodi 21 / Omega skin API** (`xbmc.gui` 5.17.0) and dependencies in `addon.xml`.
-- Reference NVIDIA Shield testing covered 2.0.2.16 (Android 11, Kodi 22 RC1), Kodi companion 0.1.1 and Android voice app 0.1.0. Checks covered native microphone focus/launch, permission cancellation preserving search text, Android setup, real channel groups, cancelled wizard preservation, guide opening, profile isolation and local-video controls. The original navigation coordinator and assistant were retained.
-- Spoken recognition and physical-mic behavior still require a human voice test. Provider-specific resume/merge edge cases remain covered by source tests rather than TV acceptance; a separate BBC trailer lookup failed in earlier testing. See the [runtime observations](https://github.com/glasgowm148/bingie-companion/blob/main/docs/runtime-validation.md) for exact scope and limitations.
-- Earlier testing of 2.0.2.5 on that Shield confirmed the search behavior: The native search screen displayed South Park first for `sout`; a read-only query through the installed helper also returned it first for `south`. Empty input showed the search categories without opening an input dialog.
-- GitHub CI checks XML, includes, textures, stock fallbacks and playback guards on Python 3.9, 3.10 and 3.12, plus reproducible ZIP builds.
-- Headless Kodi 21 rendering has passed. Stubbed Bingie helpers leave widgets empty; this checks skin loading and screens rather than provider/account behavior. Other devices and companion combinations need runtime testing.
-- [Beta acceptance checks](docs/beta-acceptance.md) cover the remaining on-TV voice, integration and rollback scenarios.
-- Family mode is explicitly enabled per profile. Choose suitable PVR groups before using that profile; missing groups/configuration remain empty. This UI filter does not replace Kodi profile locks or backend access controls. Existing custom installations must migrate their explicit settings before upgrading; see [integration details](docs/integrations.md).
+| Tested on | What passed |
+| --- | --- |
+| [Kodi 21.3 Omega and Kodi 22 RC2 Piers](https://github.com/glasgowm148/skin.bingie/actions/runs/53147965985) | Clean installs from the public URL, Home, optional add-ons and restart. [Upgrade and cancellation checks](https://github.com/glasgowm148/skin.bingie/actions/runs/53139884376) also passed. |
+| [Android emulators on both versions](https://github.com/glasgowm148/skin.bingie/actions/runs/53148027600) | The signed TV app passed a simulated speech result through Kodi Manager to Bingie search. |
+| NVIDIA Shield TV · Kodi 22 RC1 · skin 2.1.0.17 | Installed the beta from File Manager in a clean profile, declined and then installed both extras, scanned the QR code, copied the APK and restarted Kodi. Kodi Manager passed the exact search text to Bingie. |
 
-Both tracked upstream `omega` branches were fully merged on 2026-10-12: Matke `9f1c6eb` and BigMoco `c960cbb`. [UPSTREAM_BASE](UPSTREAM_BASE) records revisions; [upstream maintenance](docs/upstream.md) describes future reviews.
+The Shield microphone stayed off. Reports from CoreELEC users and anyone trying spoken search or the physical mic button are welcome. [Report an issue](https://github.com/glasgowm148/skin.bingie/issues) with your Kodi version, device, skin version and steps to reproduce it. Remove private details from logs and screenshots.
+
+[Beta acceptance](docs/beta-acceptance.md) · [Companion test notes](https://github.com/glasgowm148/bingie-companion/blob/main/docs/runtime-validation.md) · [CoreELEC checklist](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#coreelec-checklist)
 
 ## Build and contribute
 
-[Publishing and testing the Kodi repository](docs/repository.md) covers release selection, integrity checks and GitHub Pages.
-
-Python 3.9+; the build and unittest suite need no third-party packages:
+Use Python 3.9 or later. The standard checks and ZIP build use the Python standard library.
 
 ```sh
 python scripts/check_skin.py
@@ -102,12 +135,12 @@ python -m unittest discover -s tests -q
 python scripts/build_skin.py
 ```
 
-The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
+The reproducible skin ZIP and SHA-256 file go into `dist/`. The package excludes documentation, screenshots and generated menus. To verify a build from that directory, run `shasum -a 256 -c skin.bingie-2.0.2.29.zip.sha256`. Bump `addon.xml` before building changed runtime files under a new version.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.29.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+This branch targets Kodi 21 (`xbmc.gui` 5.17.0). See [publishing the Kodi repository](docs/repository.md), [upstream revisions](UPSTREAM_BASE) and [upstream maintenance](docs/upstream.md).
 
-Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
+Keep optional controls off by default and preserve Kodi’s standard controls when helpers are unavailable. Provider and Android changes belong in their own projects.
 
 ## Credits and license
 
-Bingie by **Matke**, with **BigMoco's** modifications and this fork maintained by **glasgowm148**. Independent community fork. **GPL v2.0**: [LICENSE](LICENSE). [Original README](README.upstream.md).
+An independent fork of [Matke’s Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco’s fork](https://github.com/Bigmoco/skin.bingie), maintained by [glasgowm148](https://github.com/glasgowm148). [GPL v2.0](LICENSE) · [Original README](README.upstream.md) · [Changelog](CHANGELOG.md)
