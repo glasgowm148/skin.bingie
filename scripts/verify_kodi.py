@@ -8,8 +8,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from check_piers import (FILE, MAIN_MENU, MOVIE_DEFAULTS, check_defaults, check_reordered,
-                         includes, movie_order, require)
+from check_piers import FILE, MAIN_MENU, check_defaults, check_reordered, require
 from kodi_render import JsonRpc, eventserver_builtin, wait_until
 
 # A single shared test title prefix lets us check actual search results.
@@ -128,8 +127,7 @@ class Session:
         self.shot('00b-first-run')
         self.click(102)
         self.window(10000)
-        self.wait('first menu build', self.generated.is_file)
-        check_defaults(self.generated)
+        check_defaults(self.generated, wait=True)
         self.home()
         self.shot('01-home')
 
@@ -302,9 +300,7 @@ class Session:
     def recovery(self):
         backup = self.media.parent / 'addon_data/script.skinshortcuts/skin.bingie.userdata.json.bak'
         self.wait('v3 preserved damaged menu in .bak', lambda: backup.read_bytes() == b'{broken', 60)
-        self.wait('default Movies row order regenerated',
-                  lambda: movie_order(includes(self.generated)) == MOVIE_DEFAULTS)
-        check_defaults(self.generated)
+        check_defaults(self.generated, wait=True)
         self.home()
         eventserver_builtin('ActivateWindow(1111,return)')
         self.window(11111)

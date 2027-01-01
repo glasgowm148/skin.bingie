@@ -22,6 +22,23 @@ SKIN = ROOT / '1080i'
 
 
 class PiersTests(unittest.TestCase):
+    def test_menu_wait_handles_a_rewrite_and_keeps_the_complete_snapshot(self):
+        def menu(name):
+            return ('<includes><include name="skinshortcuts-template-moviehub">'
+                    f'<include content="widget_base"><param name="widgetPath" value="{name}" />'
+                    '</include></include></includes>')
+
+        with patch.object(Path, 'read_text', side_effect=['', '<includes>', menu('old'), menu('new')]):
+            output = check_piers.wait_for_menu(Path('menu.xml'), ['new'], 5)
+        self.assertEqual(check_piers.movie_order(output), ['new'])
+
+    def test_incomplete_menu_still_fails_at_the_deadline(self):
+        with patch.object(Path, 'read_text', return_value=''):
+            with self.assertRaisesRegex(ValueError, 'No complete menu'):
+                check_piers.wait_for_menu(Path('menu.xml'), ['new'], 0)
+            with self.assertRaises(ET.ParseError):
+                check_piers.check_defaults(Path('menu.xml'))
+
     def test_manifest_and_source(self):
         dependencies = dict((i, v) for i, v, optional in kodi_render.requirements(ROOT / 'addon.xml') if not optional)
         self.assertEqual(dependencies['xbmc.gui'], '5.18.0')

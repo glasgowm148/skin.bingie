@@ -80,14 +80,23 @@ def movie_order(output):
     return [row['widgetPath'] for row in rows(output, 'moviehub')]
 
 
-def check_reordered(path):
-    # The dialog saves on Back. The add-on then rewrites the XML asynchronously.
-    def saved():
+def wait_for_menu(path, expected, timeout):
+    # Skin Shortcuts rewrites the file in place. Wait for the requested order
+    # and validate the same complete snapshot instead of opening it again.
+    def ready():
         try:
-            return movie_order(includes(path)) == [MOVIE_DEFAULTS[i] for i in (1, 0, 2)]
+            output = includes(path)
+            return output if movie_order(output) == expected else None
         except (KeyError, ET.ParseError):
-            return False
-    require(wait_until(saved, 20, interval=0.5), 'Moving the first Movies row did not update the generated XML')
+            return None
+
+    output = wait_until(ready, timeout, interval=0.5)
+    require(output, f'No complete menu with Movies rows {expected} in {timeout}s')
+    return output
+
+
+def check_reordered(path):
+    wait_for_menu(path, [MOVIE_DEFAULTS[i] for i in (1, 0, 2)], 20)
     print('Verified the Movies row order after saving.')
 
 
@@ -98,8 +107,8 @@ def check_query(row):
     return definition['type']
 
 
-def check_defaults(path):
-    output = includes(path)
+def check_defaults(path, *, wait=False):
+    output = wait_for_menu(path, MOVIE_DEFAULTS, 25) if wait else includes(path)
     required = set()
     for xml in (ROOT / '1080i').glob('*.xml'):
         if xml.name != FILE:
