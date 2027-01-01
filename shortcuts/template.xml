@@ -433,6 +433,7 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[19]">19</property>
             <property name="widgetid">20</property>       
         <controls>           
+            <include condition="$PYTHON['true' if widgetPath and int(widgetid) == 1 else 'false'] + Skin.HasSetting(BingieStreamingNetworks)">BingieStreamingNetworks</include>
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
                 <param name="widgetid" value="$PYTHON[int(widgetid) + 6050]" />

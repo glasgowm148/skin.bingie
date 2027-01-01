@@ -1,5 +1,7 @@
 # Bingie Experience
 
+**Version 2.0.2.31 beta** is an unpublished build (`skin.bingie-2.0.2.31.zip`). The links below point to the current releases.
+
 A Netflix-style skin for Kodi 21 and 22. Build Home from your favourite add-ons, sort a whole list of films by rating and give movies and TV shows their own rows in My List.
 
 [Install](#install) · [Screenshots](#what-weve-added) · [Customise Home](docs/getting-started.md#build-home) · [Optional companions](#optional-companions) · [Releases](https://github.com/glasgowm148/skin.bingie/releases)

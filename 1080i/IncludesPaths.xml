@@ -477,62 +477,119 @@
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=random_trending&amp;tmdb_type=both&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
+    <!-- Change only the defaults of profiles created with the new layout.
+         Let native library rows and user-assigned paths keep their normal precedence. -->
+    <expression name="BingieStarterOnline">Skin.HasSetting(BingieStarterRows) + !Library.HasContent(Movies) + !Library.HasContent(TVShows)</expression>
+    <expression name="BingieStarterTrakt">$EXP[BingieStarterOnline] + !String.IsEmpty(Window(Home).Property(TMDbBingieHelper.TraktIsAuth))</expression>
+
+    <variable name="StarterNewMovies">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=leepmc1984&amp;list_slug=new-movie-releases-digital&amp;list_name=New+Movies&amp;sort_by=rank&amp;sort_how=asc&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterNewShows">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=leepmc1984&amp;list_slug=new-tv-shows&amp;list_name=New+Shows&amp;sort_by=added&amp;sort_how=desc&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterTrendingMovies">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_trending&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterTrendingShows">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_trending&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterPopularMovies">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_popular&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterPopularShows">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_popular&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterContinueShows">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_ondeck&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterContinueMovies">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_inprogress&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+    <variable name="StarterRecommendedMovies">
+        <value>plugin://plugin.video.tmdb.bingie.helper/?info=trakt_recommendations&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+
     <variable name="DefWidgetContent">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterContinueShows]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterNewMovies]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=inprogressnextepisode&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_trending&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidgetName">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31624]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31622]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">[CAPITALIZE]$LOCALIZE[13362][/CAPITALIZE] $VAR[ForCurrentProfileNameLabel]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31337]</value>
     </variable>
 
     <variable name="DefWidget1Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterContinueMovies]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterNewShows]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=recent&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_trending&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidget1Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31625]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31623]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">[CAPITALIZE]$LOCALIZE[20382][/CAPITALIZE]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31328]</value>
     </variable>
 
     <variable name="DefWidget2Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterNewMovies]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterTrendingMovies]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">special://skin/extras/widgetplaylists/bingeworthyshows.xsp</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_popular&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidget2Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31622]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31337]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[31079]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31326]</value>
     </variable>
 
     <variable name="DefWidget3Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterNewShows]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterTrendingShows]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=forgenre&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_popular&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidget3Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31623]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31328]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[515]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31319]</value>
     </variable>
 
     <variable name="DefWidget4Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterTrendingMovies]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterPopularMovies]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">special://skin/extras/widgetplaylists/criticallyacclaimedmovies.xsp</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=IMDB:+Top+Rated+Movies&amp;list_slug=imdb-top-rated-movies&amp;user_slug=justin&amp;plugin_category=IMDB:+Top+Rated+Movies&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidget4Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31337]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31326]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[31532]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31277]</value>
     </variable>
 
     <variable name="DefWidget5Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterTrendingShows]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterPopularShows]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=similar&amp;mediatype=media&amp;limit=25&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=IMDB:+Top+Rated+TV+Shows&amp;list_slug=imdb-top-rated-tv-shows&amp;user_slug=justin&amp;plugin_category=IMDB:+Top+Rated+TV+Shows&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefWidget5Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31328]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31319]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$ADDON[script.bingie.widgets 32011]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31443]</value>
     </variable>
@@ -548,71 +605,89 @@
     </variable>
 
     <variable name="DefMovieHub1Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterRecommendedMovies]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">special://skin/extras/widgetplaylists/recentlyaddedmovies.xsp</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_popular&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefMovieHub1Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31626]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">[CAPITALIZE]$LOCALIZE[20382][/CAPITALIZE]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31326]</value>
     </variable>
 
     <variable name="DefMovieHub2Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterPopularMovies]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterNewMovies]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">special://skin/extras/widgetplaylists/criticallyacclaimedmovies.xsp</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=IMDB:+Top+Rated+Movies&amp;list_slug=imdb-top-rated-movies&amp;user_slug=justin&amp;plugin_category=IMDB:+Top+Rated+Movies&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefMovieHub2Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31326]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31622]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[31532]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31277]</value>
     </variable>
 
     <variable name="DefTVShowHubContent">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterContinueShows]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=inprogress&amp;mediatype=episodes&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_trending&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefTVShowHubName">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31624]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">[CAPITALIZE]$LOCALIZE[13362][/CAPITALIZE] $VAR[ForCurrentProfileNameLabel]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31328]</value>
     </variable>
 
     <variable name="DefTVShowHub1Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterTrendingShows]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">special://skin/extras/widgetplaylists/recentlyaddedtvshows.xsp</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper?info=trakt_popular&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefTVShowHub1Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31328]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">[CAPITALIZE]$LOCALIZE[20382][/CAPITALIZE]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31319]</value>
     </variable>
 
     <variable name="DefTVShowHub2Content">
+        <value condition="$EXP[BingieStarterTrakt]">$VAR[StarterPopularShows]</value>
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterNewShows]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">special://skin/extras/widgetplaylists/bingeworthyshows.xsp</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=IMDB:+Top+Rated+TV+Shows&amp;list_slug=imdb-top-rated-tv-shows&amp;user_slug=justin&amp;plugin_category=IMDB:+Top+Rated+TV+Shows&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefTVShowHub2Name">
+        <value condition="$EXP[BingieStarterTrakt]">$LOCALIZE[31319]</value>
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31623]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[31079]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31443]</value>
     </variable>
 
     <variable name="DefNewHubContent">
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterNewMovies]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=recent&amp;mediatype=media&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=Latest+Releases&amp;list_slug=latest-releases&amp;user_slug=giladg&amp;plugin_category=Latest+Releases&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefNewHubName">
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31622]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">[CAPITALIZE]$LOCALIZE[20382][/CAPITALIZE]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31334]</value>
     </variable>
 
     <variable name="DefNewHub1Content">
+        <value condition="$EXP[BingieStarterOnline]">$VAR[StarterNewShows]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">plugin://script.bingie.widgets/?action=popular&amp;mediatype=media&amp;reload=$INFO[Window(Home).Property(widgetreload)]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;list_name=Latest+TV+Shows&amp;list_slug=latest-tv-shows&amp;user_slug=garycrawfordgc&amp;plugin_category=Latest+TV+Shows&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 
     <variable name="DefNewHub1Name">
+        <value condition="$EXP[BingieStarterOnline]">$LOCALIZE[31623]</value>
         <value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[31563]</value>
         <value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31196]</value>
     </variable>

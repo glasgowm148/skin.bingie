@@ -2537,3 +2537,31 @@ msgstr ""
 msgctxt "#31619"
 msgid "Hide sort button"
 msgstr ""
+
+msgctxt "#31620"
+msgid "Streaming Networks"
+msgstr ""
+
+msgctxt "#31621"
+msgid "Show Streaming Networks in TV Shows"
+msgstr ""
+
+msgctxt "#31622"
+msgid "New movies"
+msgstr ""
+
+msgctxt "#31623"
+msgid "New TV shows"
+msgstr ""
+
+msgctxt "#31624"
+msgid "Continue watching TV shows"
+msgstr ""
+
+msgctxt "#31625"
+msgid "Continue watching movies"
+msgstr ""
+
+msgctxt "#31626"
+msgid "Recommended movies"
+msgstr ""

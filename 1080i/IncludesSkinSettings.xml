@@ -1911,6 +1911,12 @@
             <param name="action" value="RunScript(script.skinshortcuts,type=manage&amp;group=tvshowhub)" />
             <param name="visible" value="true" />
         </include>
+        <control type="radiobutton" id="31621">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31621]</label>
+            <onclick>Skin.ToggleSetting(BingieStreamingNetworks)</onclick>
+            <selected>Skin.HasSetting(BingieStreamingNetworks)</selected>
+        </control>
         <include content="SkinSettings_ActionButton">
             <param name="id" value="31506" />
             <param name="label" value="31506" />
