@@ -94,7 +94,10 @@ class GridSortTests(unittest.TestCase):
         self.assertEqual(expressions['GridCanSort'], '$EXP[GridPageSort] | $EXP[GridNativeSort]')
         self.assertEqual(expressions['GridHasSort'], '$EXP[GridCanSort] + !Skin.HasSetting(View526_HideSortButton)')
         self.assertIn('$EXP[GridHasSort]', expressions['GridHasDirection'])
-        self.assertEqual(view.findtext("include[@name='PosterGridSort']/control/visible"), '$EXP[GridHasSort]')
+        bar = view.find("include[@name='PosterGridSort']/control")
+        self.assertEqual(bar.findtext("control[@id='5261']/visible"), '$EXP[GridHasSort]')
+        self.assertEqual(bar.findtext("control[@type='image']/visible"), '$EXP[GridHasSort]')
+        self.assertEqual(bar.findtext("control[@id='5262']/visible"), '$EXP[GridHasDirection]')
         up = {n.text: n.get('condition') for n in view.findall(".//control[@id='526']/onup")}
         self.assertEqual(up['526'], '!$EXP[GridHasSort]')
         for target in ('5261', 'ActivateWindow(1173)'):
