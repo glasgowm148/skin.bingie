@@ -242,6 +242,15 @@
             <visible>Control.IsVisible(523) | Control.IsVisible(526) | Control.IsVisible(528)</visible>
         </control>
 
+        <control type="radiobutton" id="31619">
+            <include>SideBladeMenuButton</include>
+            <label>$LOCALIZE[31619]</label>
+            <textwidth>300</textwidth>
+            <onclick>Skin.ToggleSetting(View526_HideSortButton)</onclick>
+            <selected>Skin.HasSetting(View526_HideSortButton)</selected>
+            <visible>$EXP[GridCanSort]</visible>
+        </control>
+
         <control type="radiobutton" id="36427">
             <!--Show info-->
             <include>SideBladeMenuButton</include>

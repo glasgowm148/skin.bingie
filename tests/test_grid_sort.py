@@ -81,6 +81,25 @@ class GridSortTests(unittest.TestCase):
         self.assertGreaterEqual(int(menu.findtext('top')), bottom)
         self.assertLessEqual(int(menu.findtext('top')) + int(panel.findtext('height')), 1080 - 54)
 
+    def test_hide_sort_keeps_the_side_menu_available_and_up_in_the_grid(self):
+        menu = ET.parse(ROOT / '1080i/IncludesContextMenu.xml')
+        toggle = menu.find(".//control[@id='31619']")
+        self.assertEqual(toggle.findtext('onclick'), 'Skin.ToggleSetting(View526_HideSortButton)')
+        self.assertEqual(toggle.findtext('selected'), 'Skin.HasSetting(View526_HideSortButton)')
+        self.assertEqual(toggle.findtext('visible'), '$EXP[GridCanSort]')
+        nav = ET.parse(ROOT / '1080i/MyVideoNav.xml')
+        self.assertEqual(nav.findtext(".//control[@id='5264']/visible"), '$EXP[GridPageSort]')
+        view = ET.parse(ROOT / '1080i/View_526_BingieMainPoster.xml')
+        expressions = {e.get('name'): e.text for e in view.findall('expression')}
+        self.assertEqual(expressions['GridCanSort'], '$EXP[GridPageSort] | $EXP[GridNativeSort]')
+        self.assertEqual(expressions['GridHasSort'], '$EXP[GridCanSort] + !Skin.HasSetting(View526_HideSortButton)')
+        self.assertIn('$EXP[GridHasSort]', expressions['GridHasDirection'])
+        self.assertEqual(view.findtext("include[@name='PosterGridSort']/control/visible"), '$EXP[GridHasSort]')
+        up = {n.text: n.get('condition') for n in view.findall(".//control[@id='526']/onup")}
+        self.assertEqual(up['526'], '!$EXP[GridHasSort]')
+        for target in ('5261', 'ActivateWindow(1173)'):
+            self.assertIn('$EXP[GridHasSort] + ', up[target])
+
     def test_grid_titles_clear_both_sort_controls_and_the_ratings_area(self):
         view = ET.parse(ROOT / '1080i/View_526_BingieMainPoster.xml')
         bar = view.find("include[@name='PosterGridSort']/control")
@@ -96,7 +115,7 @@ class GridSortTests(unittest.TestCase):
                 edge = int(bar.findtext('left')) + int(button.findtext('left', '0')) + int(button.findtext('width'))
                 self.assertGreater(left, edge)
             # Only the alternate sorted window has the full heading row to itself.
-            limit = 1660 if condition == 'Window.IsActive(1172)' else 1018
+            limit = 1660 if condition.endswith(' + Window.IsActive(1172)') else 1018
             self.assertLessEqual(left + int(params['width']), limit)
 
     def test_picker_matches_the_orders_and_keeps_original_items(self):

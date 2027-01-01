@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.18 beta for Kodi 22 Piers
+
+- In **Bingie Poster**, press **Left** from the first column and turn on **Hide sort button**. The header has its own switch. You can still sort from the side menu.
+- With [TMDb Bingie Helper 1.0.3.4](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.4), selecting a TV show after **Next page** on Home follows your TV information setting, including in a sorted grid.
+
 ## 2.1.0.17 beta for Kodi 22 Piers
 
 - Open **Skin settings → Companion setup** to install Bingie Companion, Kodi Manager or both from the Bingie repository. The skin still works on its own.
