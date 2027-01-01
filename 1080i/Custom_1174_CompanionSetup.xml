@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <window type="dialog" modality="modal" id="1174">
-    <defaultcontrol always="true">10</defaultcontrol>
+    <defaultcontrol always="true">11</defaultcontrol>
     <controls>
         <control type="image">
             <width>1920</width><height>1080</height>
@@ -20,45 +20,58 @@
                 <top>122</top><width>980</width><height>54</height>
                 <font>Reg28</font><textcolor>FFD4D5DB</textcolor><label>$LOCALIZE[31601]</label>
             </control>
-            <control type="grouplist" id="10">
+            <control type="group">
                 <top>223</top><width>966</width><height>640</height>
-                <itemgap>16</itemgap><onup>10</onup><ondown>10</ondown>
                 <onback>Dialog.Close(1174)</onback>
                 <control type="button" id="11">
                     <include>CompanionSetupButton</include>
+                    <top>0</top>
+                    <onup condition="$EXP[CompanionVoiceSetup]">15</onup>
+                    <onup condition="!$EXP[CompanionVoiceSetup]">13</onup>
+                    <ondown>12</ondown>
                     <label>$VAR[CompanionSetupAction]</label>
                     <onclick condition="$EXP[CompanionsReady]">Dialog.Close(1174)</onclick>
                     <onclick condition="!$EXP[CompanionsReady]">RunScript(special://skin/extras/companion_setup.py,both)</onclick>
                 </control>
                 <control type="button" id="12">
                     <include>CompanionSetupButton</include>
+                    <top>102</top>
+                    <onup>11</onup><ondown>13</ondown>
                     <label>$VAR[CompanionAction]</label>
                     <label2>$INFO[System.AddonVersion(script.bingie.companion)]</label2>
                     <onclick>RunScript(special://skin/extras/companion_setup.py,companion)</onclick>
                 </control>
                 <control type="label">
                     <include>CompanionSetupHint</include>
-                    <label>$LOCALIZE[31611]</label>
+                    <top>204</top><label>$LOCALIZE[31611]</label>
                 </control>
                 <control type="button" id="13">
                     <include>CompanionSetupButton</include>
+                    <top>262</top>
+                    <onup>12</onup>
+                    <ondown condition="$EXP[CompanionVoiceSetup]">14</ondown>
+                    <ondown condition="!$EXP[CompanionVoiceSetup]">11</ondown>
                     <label>$VAR[ManagerAction]</label>
                     <label2>$INFO[System.AddonVersion(service.kodi.addonadmin)]</label2>
                     <onclick>RunScript(special://skin/extras/companion_setup.py,manager)</onclick>
                 </control>
                 <control type="label">
                     <include>CompanionSetupHint</include>
-                    <label>$LOCALIZE[31612]</label>
+                    <top>364</top><label>$LOCALIZE[31612]</label>
                 </control>
                 <control type="button" id="14">
                     <include>CompanionSetupButton</include>
-                    <visible>System.Platform.Android + $EXP[CompanionsReady]</visible>
+                    <top>422</top>
+                    <onup>13</onup><ondown>15</ondown>
+                    <visible>$EXP[CompanionVoiceSetup]</visible>
                     <label>$LOCALIZE[31617]</label>
                     <onclick>RunScript(script.bingie.companion,voice-setup)</onclick>
                 </control>
                 <control type="radiobutton" id="15">
                     <include>CompanionSetupButton</include>
-                    <visible>System.Platform.Android + $EXP[CompanionsReady]</visible>
+                    <top>524</top>
+                    <onup>14</onup><ondown>11</ondown>
+                    <visible>$EXP[CompanionVoiceSetup]</visible>
                     <label>$LOCALIZE[31585]</label>
                     <onclick>Skin.ToggleSetting(KM_EnableVoiceSearch)</onclick>
                     <selected>Skin.HasSetting(KM_EnableVoiceSearch)</selected>
