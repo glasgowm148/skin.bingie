@@ -276,7 +276,21 @@ def check_setup(origin, index):
     confirm()
     wait(lambda: installed(MANAGER_ID) and window() == 11174, 'Install Kodi Manager')
     check_pair(origin, index)
+    # Descriptions between buttons must not trap remote focus.
+    for control in (12, 13):
+        press('Down')
+        assert focused(control), 'Cannot reach both Configure buttons'
+        press()
+        wait(lambda: window() == 10140, 'Open add-on settings')
+        press('Back')
+        wait(lambda: window() == 11174 and focused(control), 'Return from add-on settings')
+    press('Down')
+    assert focused(11), 'Android-only buttons must be skipped on Linux'
+    press()
+    wait(lambda: window() == 10035, 'Done should return to Skin settings')
+    open_setup()
     press('Back')
+    wait(lambda: window() == 10035, 'Back should return to Skin settings')
 
 
 def run(channel, branch):
