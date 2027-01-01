@@ -233,8 +233,8 @@ def voice(site, fetch):
         raise ValueError('Unexpected Android voice app checksum')
     write_hash(package)
     page = Template((ROOT / 'repository/voice.html').read_text(encoding='utf-8'))
-    (folder / 'index.html').write_text(page.substitute(FILE=VOICE_FILE, SHA256=VOICE_SHA256),
-                                       encoding='utf-8')
+    html = page.substitute(FILE=VOICE_FILE, BYTES=package.stat().st_size, SHA256=VOICE_SHA256)
+    (folder / 'index.html').write_text(html, encoding='utf-8')
 
 
 def tmdb_helper(feed, fetch):
@@ -307,8 +307,10 @@ def build(releases, site, fetch=download):
         repo, filename = installer(channel, site)
         write_index(feed, [repo, current, companion(feed, fetch), tmdb_helper(feed, fetch),
                            manager(feed, fetch)])
+        # Kodi reads the unformatted byte count after each link in the directory listing.
         page = template.substitute(
-            FILE=filename, VERSION=version, NAME=channel.name, TARGET=channel.target,
+            FILE=filename, BYTES=(site / channel.folder / filename).stat().st_size,
+            VERSION=version, NAME=channel.name, TARGET=channel.target,
             FOLDER=f'Open <strong>{channel.folder}</strong>. ' if channel.folder else '',
             VOICE='voice/' if channel == OMEGA else SITE + 'voice/',
             OTHER=(f'<a href="{PIERS.folder}/">{PIERS.folder}/</a> · Kodi 22 only'

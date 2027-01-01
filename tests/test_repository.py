@@ -154,6 +154,7 @@ class RepositoryTest(unittest.TestCase):
             self.assertIn('Program add-ons → Bingie Companion', listing)
             name, = re.findall(r'<a href="([^"/]+\.zip)">\1</a>.+', listing)
             installer = site / channel.folder / name
+            self.assertIn(f'</a> <small> {installer.stat().st_size} bytes</small>', listing)
             self.assertEqual(installer.read_bytes(), (old / channel.folder / name).read_bytes())
             with ZipFile(installer) as archive:
                 manifest = ET.fromstring(archive.read(channel.repo_id + '/addon.xml'))
@@ -262,6 +263,7 @@ class RepositoryTest(unittest.TestCase):
         page = (site / 'voice/index.html').read_text()
         self.assertIn(f'<a href="{repo.VOICE_FILE}">{repo.VOICE_FILE}</a>', page)
         self.assertIn(repo.VOICE_SHA256, page)
+        self.assertIn(f'</a> <small> {len(self.files[repo.VOICE_URL])} bytes</small>', page)
         self.assertEqual((site / 'voice' / repo.VOICE_FILE).read_bytes(), self.files[repo.VOICE_URL])
         self.assertEqual(list((site / 'voice').glob('*.zip')), [])
 
