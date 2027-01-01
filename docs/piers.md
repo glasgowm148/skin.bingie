@@ -55,13 +55,15 @@ Upgrading keeps your current behaviour. To change it, go to **Skin settings → 
 
 With **TMDb Bingie Helper 1.0.3.4** or later, this also works when you open **Next page** from a Home widget and select a show in the grid, even after sorting. The helper’s **Browse** action still opens seasons.
 
+If the row has no **Next page** tile, open **TMDb Bingie Helper → Settings → Widgets** and enable **Next page item**. This is optional.
+
 If the switch has no effect, check **Add-ons → My add-ons → Video add-ons → TMDb Bingie Helper → Versions**. Choose the Bingie Experience version for your Kodi release, then reopen the TV list.
 
 ## Sort a poster grid
 
 Open **View more** on a movie or TV row in **Bingie Poster**. The sort button sits above the first poster on the left. Press **Up** from the first row and choose **Highest rated**. Press **Back** to close the menu without changing the order.
 
-To hide the button above the grid, press **Left** from the first column and turn on **Hide sort button**. **Hide header** controls the title separately. You can always press **Left** to sort. In a sorted grid, **Left** opens the sort menu directly.
+To hide the button above the grid, press **Left** from the first column and turn on **Hide sort button**. **Hide header** controls the title separately. You can always press **Left** to sort. In a sorted grid, **Left** opens the sort menu directly. [See the two switches](screenshots/hide-sort-button.jpg)
 
 ![The Sort all menu on the left of Popular Movies, with Highest rated selected](screenshots/sort-all.jpg)
 
