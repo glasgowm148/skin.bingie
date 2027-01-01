@@ -60,5 +60,18 @@ class CompanionSetupTest(unittest.TestCase):
             if 'companion_setup.py' in (node.text or ''):
                 self.assertEqual(node.tag, 'onclick')
         self.assertTrue((ROOT / 'extras/media/companion-voice.png').is_file())
+        definitions = ET.parse(ROOT / '1080i/IncludesExperience.xml')
+        self.assertEqual(definitions.findtext("expression[@name='CompanionVoiceSetup']"),
+                         'System.Platform.Android + $EXP[CompanionsReady]')
         for key in ('14', '15'):
-            self.assertIn('System.Platform.Android', setup.findtext(f".//control[@id='{key}']/visible"))
+            self.assertEqual(setup.findtext(f".//control[@id='{key}']/visible"), '$EXP[CompanionVoiceSetup]')
+
+    def test_remote_skips_descriptions_and_hidden_voice_actions(self):
+        setup = ET.parse(ROOT / '1080i/Custom_1174_CompanionSetup.xml')
+        for voice, ids in ((False, ['11', '12', '13']), (True, ['11', '12', '13', '14', '15'])):
+            condition = ('$EXP' if voice else '!$EXP') + '[CompanionVoiceSetup]'
+            for i, key in enumerate(ids):
+                for direction, offset in (('onup', -1), ('ondown', 1)):
+                    actions = setup.findall(f".//control[@id='{key}']/{direction}")
+                    targets = [n.text for n in actions if n.get('condition') in (None, condition)]
+                    self.assertEqual(targets, [ids[(i + offset) % len(ids)]])
