@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<window id="1174">
+<window type="dialog" modality="modal" id="1174">
     <defaultcontrol always="true">10</defaultcontrol>
     <controls>
         <control type="image">
@@ -23,11 +23,11 @@
             <control type="grouplist" id="10">
                 <top>223</top><width>966</width><height>640</height>
                 <itemgap>16</itemgap><onup>10</onup><ondown>10</ondown>
-                <onback>PreviousMenu</onback>
+                <onback>Dialog.Close(1174)</onback>
                 <control type="button" id="11">
                     <include>CompanionSetupButton</include>
                     <label>$VAR[CompanionSetupAction]</label>
-                    <onclick condition="$EXP[CompanionsReady]">PreviousMenu</onclick>
+                    <onclick condition="$EXP[CompanionsReady]">Dialog.Close(1174)</onclick>
                     <onclick condition="!$EXP[CompanionsReady]">RunScript(special://skin/extras/companion_setup.py,both)</onclick>
                 </control>
                 <control type="button" id="12">
@@ -65,9 +65,9 @@
                 </control>
             </control>
             <control type="label">
-                <top>835</top><width>980</width><height>58</height>
+                <top>810</top><width>980</width><height>80</height>
                 <font>Reg24</font><textcolor>FFB9BBC4</textcolor>
-                <label>$LOCALIZE[31613]</label><visible>!$EXP[CompanionsReady]</visible>
+                <label>$VAR[CompanionSetupHelp]</label><visible>!$EXP[CompanionsReady]</visible>
             </control>
         </control>
         <control type="group">

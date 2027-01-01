@@ -54,6 +54,8 @@ class CompanionSetupTest(unittest.TestCase):
         self.assertEqual(menu.findtext(".//control[@id='11740']/onclick"), 'ActivateWindow(1174)')
         setup = ET.parse(ROOT / '1080i/Custom_1174_CompanionSetup.xml')
         self.assertIsNone(setup.find('onload'))
+        self.assertEqual(setup.getroot().get('type'), 'dialog')
+        self.assertEqual(setup.findtext('.//onback'), 'Dialog.Close(1174)')
         for node in setup.iter():
             if 'companion_setup.py' in (node.text or ''):
                 self.assertEqual(node.tag, 'onclick')
