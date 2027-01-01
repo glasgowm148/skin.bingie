@@ -2153,6 +2153,8 @@
     <include name="Bingie_Screens_Fixed_Focus_Frame_Base">
         <control type="image">
             <nested />
+            <!-- The network cards have their own square focus border in every layout. -->
+            <visible>![Window.IsActive(1110) + Control.HasFocus(6050)]</visible>
             <visible>$PARAM[visibility]</visible>
             <top>606</top>
             <include>No_Circular_Left</include>

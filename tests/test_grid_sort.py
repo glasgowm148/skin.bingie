@@ -36,11 +36,7 @@ class GridSortTests(unittest.TestCase):
         done, = (n for n in actions if n.text == 'Skin.SetBool(HomeMenuDefaults46)')
         self.assertLess(actions.index(enable), actions.index(done))
         # A disabled switch and an unset one both read as false in Kodi.
-        self.assertEqual(set(enable.get('condition').split(' + ')), {
-            '!Skin.HasSetting(HomeMenuDefaults46)',
-            '!Skin.HasSetting(BingieFirstStartupDone)',
-            '!Skin.HasSetting(BingieSecondStartupDone)',
-        })
+        self.assertEqual(enable.get('condition'), '$EXP[BingieNewProfile]')
 
     def test_show_info_switch_only_intercepts_helper_series_in_the_sorted_grid(self):
         settings = ET.parse(ROOT / '1080i/IncludesSkinSettings.xml')

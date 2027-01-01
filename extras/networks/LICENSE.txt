@@ -1,0 +1,7 @@
+The twelve studio marks in this directory come from Studio Icons - Coloured - Modded 1.0.0012 by lynxstrike (resource.images.studios.coloured).
+They were unpacked from Textures.xbt to PNG with their original pixels and transparency. Each belongs to its respective owner.
+Source at https://github.com/matke-84/repository.bingie/tree/17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega/resource.images.studios.coloured
+
+This work is licensed under the Creative Commons Attribution-Share Alike 3.0 United States License.
+
+To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/us/ or send a letter to Creative Commons, 171 Second Street, Suite 300, San Francisco, California, 94105, USA.
