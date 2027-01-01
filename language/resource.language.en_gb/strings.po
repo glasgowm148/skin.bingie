@@ -2533,3 +2533,7 @@ msgstr ""
 msgctxt "#31618"
 msgid "Install the Bingie repository from this File Manager source first."
 msgstr ""
+
+msgctxt "#31619"
+msgid "Hide sort button"
+msgstr ""

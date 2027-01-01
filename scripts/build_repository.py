@@ -32,15 +32,15 @@ VOICE_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/
              f'v{COMPANION_VERSION}/{VOICE_FILE}')
 VOICE_SHA256 = 'cc314db77ed3182b088759767cd701874ef4225c2ef67476ec51d91549df1772'
 TMDB_ID = 'plugin.video.tmdb.bingie.helper'
-TMDB_VERSION = '1.0.3.3'
+TMDB_VERSION = '1.0.3.4'
 TMDB_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
             f'tmdb-helper-v{TMDB_VERSION}/{TMDB_ID}-{TMDB_VERSION}.zip')
-TMDB_SHA256 = '431602e953e3f6bc07a4a0630835395a3be97553142952aa5c3f239537a04c52'
+TMDB_SHA256 = 'e520f31f8c79235a102fa3d2b8348cffc473db4c111a7b3adef49ae64cfbda47'
 # Keep the last package reachable for Kodi clients still using the previous index.
-TMDB_PREVIOUS = '1.0.3.2'
+TMDB_PREVIOUS = '1.0.3.3'
 TMDB_PREVIOUS_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
                      f'tmdb-helper-v{TMDB_PREVIOUS}/{TMDB_ID}-{TMDB_PREVIOUS}.zip')
-TMDB_PREVIOUS_SHA256 = '213701bf858cc252d7c19763ae10b52f3e9afd31beea39971c185f08d6e4c05e'
+TMDB_PREVIOUS_SHA256 = '431602e953e3f6bc07a4a0630835395a3be97553142952aa5c3f239537a04c52'
 UPSTREAM_SHA256 = 'cd4269a1cf1e1cc0240152996c662f72a2b0b697d6d7ea5dcb11e714419fa541'
 HELPERS = {
     'script.bingie.helper', 'script.bingie.toolbox',

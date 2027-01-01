@@ -41,7 +41,7 @@
                         <param name="width" value="370" />
                     </include>
                     <include content="PosterGridTitle">
-                        <param name="visible" value="Window.IsActive(1172)" />
+                        <param name="visible" value="$EXP[GridHasSort] + Window.IsActive(1172)" />
                         <param name="left" value="452" />
                         <param name="width" value="1200" />
                     </include>
@@ -95,9 +95,9 @@
             <onright>60</onright>
 			<onleft condition="!Window.IsActive(1172)">9000</onleft>
             <onleft condition="Window.IsActive(1172)">ActivateWindow(1173)</onleft>
-            <onup condition="$EXP[GridPageSort]">ActivateWindow(1173)</onup>
-            <onup condition="$EXP[GridNativeSort]">5261</onup>
-            <onup condition="!$EXP[GridPageSort] + !$EXP[GridNativeSort]">526</onup>
+            <onup condition="$EXP[GridHasSort] + $EXP[GridPageSort]">ActivateWindow(1173)</onup>
+            <onup condition="$EXP[GridHasSort] + $EXP[GridNativeSort]">5261</onup>
+            <onup condition="!$EXP[GridHasSort]">526</onup>
             <ondown>526</ondown>
 			<onback>CancelAlarm(preview_delay,silent)</onback>
 			<onback condition="!Player.HasAudio + $EXP[KM_PreviewPlaying] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Skin.HasSetting(View526_DetailsAutoTrailer)">PlayerControl(Stop)</onback>
@@ -154,8 +154,9 @@
     <expression name="GridSortable">Window.IsActive(Videos) + Control.IsVisible(526) + Integer.IsGreater(Container(526).NumItems,1) + [Container.Content(movies) | Container.Content(tvshows)]</expression>
     <expression name="GridPageSort">Window.IsActive(1172) | [$EXP[GridSortable] + !Control.IsEnabled(3) + String.StartsWith(Container.FolderPath,plugin://)]</expression>
     <expression name="GridNativeSort">$EXP[GridSortable] + Control.IsEnabled(3)</expression>
-    <expression name="GridHasSort">$EXP[GridPageSort] | $EXP[GridNativeSort]</expression>
-    <expression name="GridHasDirection">$EXP[GridNativeSort] + Control.IsEnabled(4)</expression>
+    <expression name="GridCanSort">$EXP[GridPageSort] | $EXP[GridNativeSort]</expression>
+    <expression name="GridHasSort">$EXP[GridCanSort] + !Skin.HasSetting(View526_HideSortButton)</expression>
+    <expression name="GridHasDirection">$EXP[GridHasSort] + $EXP[GridNativeSort] + Control.IsEnabled(4)</expression>
     <expression name="GridAllSort">[Window.IsActive(Videos) + String.IsEqual(Container.Property(Bingie.Sort),all)] | [Window.IsActive(1172) + String.IsEqual(Window(1172).Property(GridScope),all)]</expression>
     <expression name="GridRatingSort">[Window.IsActive(Videos) + String.IsEqual(Container.Property(Bingie.Sort),rating)] | [Window.IsActive(1172) + String.IsEqual(Window(1172).Property(GridScope),rating)]</expression>
     <variable name="GridSortAction">
