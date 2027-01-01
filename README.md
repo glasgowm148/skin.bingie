@@ -1,8 +1,6 @@
 # Bingie Experience for Kodi 22 Piers
 
-**Version 2.1.0.19 beta** is an unpublished build (`skin.bingie-2.1.0.19.zip`). The links below point to the current releases.
-
-**Version 2.1.0.18 beta** · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.18) · [Screenshots](#what-weve-added) · [CoreELEC checklist](docs/piers.md#coreelec-checklist) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1)
+**Version 2.1.0.19 beta** · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.19) · [Screenshots](#what-weve-added) · [CoreELEC checklist](docs/piers.md#coreelec-checklist) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1)
 
 This Netflix-style skin for Kodi 22 uses **Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, use the [stable repository](https://github.com/glasgowm148/skin.bingie#install).
 
@@ -12,9 +10,9 @@ This Netflix-style skin for Kodi 22 uses **Skin Shortcuts 3.0.6 or later in the 
 https://glasgowm148.github.io/skin.bingie/
 ```
 
-| Home · a custom row | My List · the TV row |
+| Home · default layout | My List · the TV row |
 | --- | --- |
-| [![Bingie Home with a custom Popular row under the featured title](docs/screenshots/guide-result.jpg)](docs/screenshots/guide-result.jpg) | [![My List focused on the Top Rated TV row below the movies](docs/screenshots/my-list-tv.jpg)](docs/screenshots/my-list-tv.jpg) |
+| [![New movies and New TV shows on a fresh profile](docs/screenshots/starter-home.jpg)](docs/screenshots/starter-home.jpg) | [![My List focused on the Top Rated TV row below the movies](docs/screenshots/my-list-tv.jpg)](docs/screenshots/my-list-tv.jpg) |
 
 ## Install
 
@@ -32,6 +30,18 @@ You can skip both companions. Bingie uses your own library, video add-ons and li
 ## What we've added
 
 *Select a screenshot to enlarge it. These examples use clean Kodi profiles with public listings.*
+
+### Streaming Networks
+
+Open **Shows** from the side menu and move down to **Streaming Networks**. Pick a network to browse its TV shows, sort the grid or open a show's overview. All 12 lists work without a Trakt or MDBList login.
+
+| Streaming Networks | Netflix shows |
+| --- | --- |
+| [![Coloured network tiles in the TV Shows hub](docs/screenshots/streaming-networks.jpg)](docs/screenshots/streaming-networks.jpg) | [![TV poster grid opened from Netflix](docs/screenshots/streaming-grid.jpg)](docs/screenshots/streaming-grid.jpg) |
+
+**Already installed?** Turn on **Skin settings → Configure shortcuts → Show Streaming Networks in TV Shows**. Updates leave your existing widgets alone.
+
+New profiles start with new releases, trending titles and popular picks. Connect Trakt in TMDb Bingie Helper for progress, recommendations, history and watchlists. Local Kodi libraries keep their library rows. [See the defaults and switches](docs/piers.md#streaming-networks).
 
 ### Sort the whole list from the poster grid
 
@@ -105,7 +115,7 @@ The extra controls in [Experience options](docs/screenshots/experience-options.p
 <details>
 <summary>Manual skin ZIP and older builds</summary>
 
-For Kodi 22, download [`skin.bingie-2.1.0.18.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.18/skin.bingie-2.1.0.18.zip).
+For Kodi 22, download [`skin.bingie-2.1.0.19.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.19/skin.bingie-2.1.0.19.zip).
 
 The ZIP matches the repository build. Use the repository for a fresh install or automatic updates. A standalone ZIP requires the helpers to be installed or available in a repository. GitHub’s **Source code** ZIP is for developers.
 
@@ -117,6 +127,7 @@ Older packages with `+repo.1` in the version accepted Kodi’s official Studio I
 
 | Tested on | What passed |
 | --- | --- |
+| Streaming Networks · [Fresh profile](https://github.com/glasgowm148/skin.bingie/actions/runs/53210393537/job/164777671894) · [Upgrade](https://github.com/glasgowm148/skin.bingie/actions/runs/53210393537/job/164777672162) · [Local library](https://github.com/glasgowm148/skin.bingie/actions/runs/53210798545/job/164778954588) | Kodi 22 on Linux. Opened all 12 grids and checked TV selection, rating order across two pages, Back, restart and a saved TV menu. Scanned local media. The personal layout check used sample Trakt responses. |
 | [Home widgets · Kodi 21.3 and 22 RC2](https://github.com/glasgowm148/skin.bingie/actions/runs/53195810330) | Fresh installs and upgrades. Checked **Next page**, TV information, **More Episodes**, both visibility switches and restart. [Kodi sorting and Sort page](https://github.com/glasgowm148/skin.bingie/actions/runs/53194987919) worked with the button hidden. |
 | [Kodi 21.3 Omega and Kodi 22 RC2 Piers](https://github.com/glasgowm148/skin.bingie/actions/runs/53147965985) | Clean installs from the public URL, Home, optional add-ons and restart. [Upgrade and cancellation checks](https://github.com/glasgowm148/skin.bingie/actions/runs/53139884376) also passed. |
 | [Android emulators on both versions](https://github.com/glasgowm148/skin.bingie/actions/runs/53148027600) | The signed TV app passed a simulated speech result through Kodi Manager to Bingie search. |
@@ -136,7 +147,7 @@ python -m unittest discover -s tests -q
 python scripts/build_skin.py
 ```
 
-The reproducible skin ZIP and SHA-256 file go into `dist/`. The package excludes documentation, screenshots and generated menus. To verify a build from that directory, run `shasum -a 256 -c skin.bingie-2.1.0.18.zip.sha256`. Bump `addon.xml` before building changed runtime files under a new version.
+The reproducible skin ZIP and SHA-256 file go into `dist/`. The package excludes documentation, screenshots and generated menus. To verify a build from that directory, run `shasum -a 256 -c skin.bingie-2.1.0.19.zip.sha256`. Bump `addon.xml` before building changed runtime files under a new version.
 
 This branch targets `xbmc.gui` 5.18.0. With Python 3.12, run `python scripts/check_piers.py --download` to check the official Skin Shortcuts package against the pinned checksum and build a menu in a disposable profile. Use `--archive PATH` for a local copy.
 
@@ -145,3 +156,5 @@ Keep optional controls off by default and preserve Kodi’s standard controls wh
 ## Credits and license
 
 An independent fork of [Matke’s Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco’s fork](https://github.com/Bigmoco/skin.bingie), maintained by [glasgowm148](https://github.com/glasgowm148). [GPL v2.0](LICENSE) · [Original README](README.upstream.md) · [Changelog](CHANGELOG.md)
+
+The Streaming Networks row was inspired by [BigMoco’s original build](https://www.reddit.com/r/Addons4Kodi/comments/1k2r6h5). Thanks to BigMoco, adamosborne01, chelz866, alaxkouad and leepmc1984 for the public Trakt lists. The [twelve studio logos](extras/networks/LICENSE.txt) come from lynxstrike’s Studio Icons – Coloured – Modded, distributed under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/).
