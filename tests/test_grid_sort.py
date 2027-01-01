@@ -29,6 +29,28 @@ class GridSortTests(unittest.TestCase):
         with patch.dict(sys.modules, xbmc=self.kodi, xbmcgui=self.gui), patch.object(sys, 'argv', ['grid_sort.py', *args]):
             runpy.run_path(str(ROOT / 'extras/grid_sort.py'), run_name='__main__')
 
+    def test_show_info_is_opt_in_and_only_intercepts_helper_series_in_the_sorted_grid(self):
+        settings = ET.parse(ROOT / '1080i/IncludesSkinSettings.xml')
+        option = settings.find("include[@name='Video_Info_Dialog_Settings']/control[@id='31599']")
+        self.assertEqual(option.findtext('onclick'), 'Skin.ToggleSetting(Bingie_TVShowInfo)')
+        self.assertEqual(option.findtext('selected'), 'Skin.HasSetting(Bingie_TVShowInfo)')
+        self.assertEqual(len(settings.findall(".//control[@id='31599']")), 1)
+        view = ET.parse(ROOT / '1080i/View_526_BingieMainPoster.xml')
+        actions = view.findall("include[@name='SortedGridItems']/onclick")
+        info, = (node for node in actions if node.text == 'Action(Info)')
+        self.assertIn(option.findtext('selected'), info.get('condition'))
+        self.assertIn('!String.IsEmpty(ListItem.Property(Bingie.TVInfo))', info.get('condition'))
+        self.assertTrue(any(node.text.endswith(',next)') for node in actions))
+
+    def test_only_the_single_episode_preview_opts_into_bounded_up_next(self):
+        info = ET.parse(ROOT / '1080i/IncludesDialogVideoInfo.xml')
+        next_up = info.find("variable[@name='InfoDialogTMDbBingieHelperNextUpContent']/value")
+        self.assertIn('info=trakt_upnext', next_up.text)
+        self.assertIn('&bingie_preview=1', next_up.text)
+        previews = [n for n in info.iter('content') if n.text == '$VAR[InfoDialogTMDbBingieHelperNextUpContent]']
+        self.assertTrue(previews)
+        self.assertTrue(all(n.get('limit') == '1' for n in previews))
+
     def test_sort_picker_opens_under_the_left_button_clear_of_ratings(self):
         view = ET.parse(ROOT / '1080i/View_526_BingieMainPoster.xml')
         grid = view.find("include[@name='View_526_Bingie_Main_Poster']/definition/control/control")

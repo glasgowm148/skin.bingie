@@ -23,15 +23,15 @@ COMPANION_URL = ('https://github.com/glasgowm148/bingie-companion/releases/downl
                  f'v{COMPANION_VERSION}/{COMPANION_ID}-{COMPANION_VERSION}.zip')
 COMPANION_SHA256 = '5fa8fb93484fd757105d06dd904018e4006b8c868563b03676427283e92e0cd5'
 TMDB_ID = 'plugin.video.tmdb.bingie.helper'
-TMDB_VERSION = '1.0.3.2'
+TMDB_VERSION = '1.0.3.3'
 TMDB_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
             f'tmdb-helper-v{TMDB_VERSION}/{TMDB_ID}-{TMDB_VERSION}.zip')
-TMDB_SHA256 = '213701bf858cc252d7c19763ae10b52f3e9afd31beea39971c185f08d6e4c05e'
+TMDB_SHA256 = '431602e953e3f6bc07a4a0630835395a3be97553142952aa5c3f239537a04c52'
 # Keep the last package reachable for Kodi clients still using the previous index.
-TMDB_PREVIOUS = '1.0.3.1'
+TMDB_PREVIOUS = '1.0.3.2'
 TMDB_PREVIOUS_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
                      f'tmdb-helper-v{TMDB_PREVIOUS}/{TMDB_ID}-{TMDB_PREVIOUS}.zip')
-TMDB_PREVIOUS_SHA256 = 'b4576ffad9e8e04e0d1c7f095bb4ea18fb73d21f93a17c4a8fe88edf3136beeb'
+TMDB_PREVIOUS_SHA256 = '213701bf858cc252d7c19763ae10b52f3e9afd31beea39971c185f08d6e4c05e'
 UPSTREAM_SHA256 = 'cd4269a1cf1e1cc0240152996c662f72a2b0b697d6d7ea5dcb11e714419fa541'
 HELPERS = {
     'script.bingie.helper', 'script.bingie.toolbox',
@@ -204,8 +204,9 @@ def tmdb_helper(feed, fetch):
         manifest = ET.fromstring(archive.read(f'{TMDB_ID}/addon.xml'))
         if (manifest.get('id') != TMDB_ID or manifest.get('version') != TMDB_VERSION
                 or manifest.findtext("./extension[@point='xbmc.python.pluginsource']/provides") != 'video'
-                or f'{TMDB_ID}/resources/tmdbbingiehelper/lib/items/grid_order.py' not in archive.namelist()):
-            raise ValueError('Unexpected TMDb helper manifest or missing sort module')
+                or any(f'{TMDB_ID}/resources/tmdbbingiehelper/lib/items/{module}.py' not in archive.namelist()
+                       for module in ('grid_order', 'tv_info'))):
+            raise ValueError('Unexpected TMDb helper manifest or missing Bingie module')
         for asset in manifest.findall(".//assets/*"):
             name = asset.text
             if not name or Path(name).is_absolute() or '..' in Path(name).parts:

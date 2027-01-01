@@ -69,6 +69,7 @@ class RepositoryTest(unittest.TestCase):
                 </addon>""")
             archive.writestr(f'{repo.TMDB_ID}/icon.png', b'icon')
             archive.writestr(f'{repo.TMDB_ID}/resources/tmdbbingiehelper/lib/items/grid_order.py', b'')
+            archive.writestr(f'{repo.TMDB_ID}/resources/tmdbbingiehelper/lib/items/tv_info.py', b'')
         self.files[repo.TMDB_URL] = helper.getvalue()
         digest = patch.object(repo, 'TMDB_SHA256', hashlib.sha256(helper.getvalue()).hexdigest())
         digest.start()

@@ -824,6 +824,13 @@
             <onclick>Skin.ToggleSetting(UseBingieInfoDialog)</onclick>
             <selected>!Skin.HasSetting(UseBingieInfoDialog)</selected>
         </control>
+        <control type="radiobutton" id="31599">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31599]</label>
+            <visible>System.AddonIsEnabled(plugin.video.tmdb.bingie.helper)</visible>
+            <onclick>Skin.ToggleSetting(Bingie_TVShowInfo)</onclick>
+            <selected>Skin.HasSetting(Bingie_TVShowInfo)</selected>
+        </control>
         <!-- Select which buttons to show in videoinfo -->
         <include content="SkinSettings_ActionButton">
             <param name="id" value="31082" />

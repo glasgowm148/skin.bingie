@@ -2453,3 +2453,7 @@ msgstr ""
 msgctxt "#31598"
 msgid "All"
 msgstr ""
+
+msgctxt "#31599"
+msgid "Open TV show information in TMDb Bingie Helper"
+msgstr ""

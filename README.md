@@ -21,6 +21,10 @@ Use the repository for a fresh install or automatic updates. The skin ZIP alone 
 
 ## What we've added
 
+**Version 2.0.2.27 beta** is an unpublished build (`skin.bingie-2.0.2.27.zip`). The install links below point to the current release.
+
+**[Open TV show information](docs/getting-started.md#open-tv-show-information)** · In **Skin settings → Video info dialog**, choose whether selecting a series in TMDb Bingie Helper opens its overview or its seasons.
+
 **[Sort the poster grid](docs/getting-started.md#sort-a-poster-grid)** — Open **View more** and press **Up** from the top row. Choose **Highest rated** in the menu on the left. **Sort all** ranks the full list. **Sort page** only changes the current page.
 
 [My List](docs/getting-started.md#my-list) keeps the grid for a single widget. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**. [2.0.2.26 release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.26) · [Full changelog](CHANGELOG.md)
@@ -65,7 +69,7 @@ This fork shares the `skin.bingie` ID with Matke's and BigMoco's versions. Insta
 5. If Kodi stays on the old skin, choose **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**. To keep your settings and skip adding a library, choose **Keep my current settings**, then **Get started with Bingie**.
 6. If you already have Bingie, use **Versions** on its add-on information screen to choose the build from the new repository. Keep **Auto-update** enabled for the skin and allow automatic updates under **Settings → System → Add-ons**. Kodi checks periodically. The Omega repository skips prereleases.
 
-Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and AutoCompletion. The repository includes [TMDb Bingie Helper 1.0.3.2](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.2). This updates the shared helper for all skins. Four unchanged helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). No second File Manager source is needed. If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
+Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and AutoCompletion. The repository includes [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3). This updates the shared helper for all skins. Four unchanged helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). No second File Manager source is needed. If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
 
 **Why do some versions end in `+repo.1`?** Older repository builds lowered two minimum dependency versions to accept Kodi’s official packages. The current Omega and Piers ZIPs already accept them and match the downloads on GitHub.
 
