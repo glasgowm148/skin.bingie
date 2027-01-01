@@ -1,8 +1,6 @@
 # Bingie Experience for Kodi 22 Piers
 
-**Version 2.1.0.18 beta** is an unpublished build (`skin.bingie-2.1.0.18.zip`). The links below point to the current releases.
-
-**Version 2.1.0.17 beta** · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.17) · [Screenshots](#what-weve-added) · [CoreELEC checklist](docs/piers.md#coreelec-checklist) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1)
+**Version 2.1.0.18 beta** · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.18) · [Screenshots](#what-weve-added) · [CoreELEC checklist](docs/piers.md#coreelec-checklist) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1)
 
 This Netflix-style skin for Kodi 22 uses **Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, use the [stable repository](https://github.com/glasgowm148/skin.bingie#install).
 
@@ -37,7 +35,11 @@ You can skip both companions. Bingie uses your own library, video add-ons and li
 
 Open **View more** at the end of a row. In the **Bingie Poster** view, press **Up** from the first row and choose **Highest rated** in the menu on the left. **Sort all** ranks the full list before showing page one. **Next page** continues in that order.
 
-![Popular Movies on Kodi 22 with the Sort all menu open on the left and Highest rated highlighted](docs/screenshots/sort-all.jpg)
+Prefer just the title? Press **Left** from the first column and turn on **Hide sort button** below **Hide header**. You can still sort from the side menu.
+
+| Sort the whole list | Hide the button and keep the title |
+| --- | --- |
+| [![Popular Movies with Highest rated highlighted on the left](docs/screenshots/sort-all.jpg)](docs/screenshots/sort-all.jpg) | [![Kodi 22 side menu with Hide sort button on and Hide header off](docs/screenshots/hide-sort-button.jpg)](docs/screenshots/hide-sort-button.jpg) |
 
 **Sort page** rearranges only the titles your add-on returned for that page. **Original order** restores the source order. The Home row keeps its original order. [Which lists support Sort all?](docs/piers.md#which-lists-support-sort-all)
 
@@ -53,7 +55,7 @@ Go to **Skin settings → Configure shortcuts → Customize my list hub → Add*
 
 ### See a show's overview before choosing an episode
 
-In **TMDb Bingie Helper**, selecting a TV show opens its overview on new profiles. Choose **More Episodes** to pick a season, or **Episodes** in the alternative layout.
+On new profiles, select a series in **TMDb Bingie Helper** to see its overview. This also works after **Next page** on a Home widget with helper 1.0.3.4 or later. Choose **More Episodes** to pick a season, or **Episodes** in the alternative layout.
 
 | Show overview | The setting on an existing profile |
 | --- | --- |
@@ -95,13 +97,13 @@ The extra controls in [Experience options](docs/screenshots/experience-options.p
 
 - **Still on the previous skin?** Open **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**.
 - **Moving from another repository?** On Bingie’s add-on screen, choose **Versions** and select the matching Bingie Experience repository. Leave **Auto-update** on for the skin and allow automatic updates in **Settings → System → Add-ons**. The beta repository includes prereleases.
-- **Missing dependency or companion?** Keep Kodi’s official repository enabled and run **Check for updates** in the add-on browser. Retry the install. The repository includes [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3), which updates the shared helper across skins. Four other helpers come from [Matke’s repository](https://github.com/matke-84/repository.bingie).
+- **Missing dependency or companion?** Keep Kodi’s official repository enabled and run **Check for updates** in the add-on browser. Retry the install. The repository includes [TMDb Bingie Helper 1.0.3.4](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.4), which updates the shared helper across skins. Four other helpers come from [Matke’s repository](https://github.com/matke-84/repository.bingie).
 - **Going back?** Switch to Estuary, restore the compatible skin and Skin Shortcuts versions, then restore each profile’s saved layout. [Rollback instructions](docs/piers.md#rollback)
 
 <details>
 <summary>Manual skin ZIP and older builds</summary>
 
-For Kodi 22, download [`skin.bingie-2.1.0.17.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.17/skin.bingie-2.1.0.17.zip).
+For Kodi 22, download [`skin.bingie-2.1.0.18.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.18/skin.bingie-2.1.0.18.zip).
 
 The ZIP matches the repository build. Use the repository for a fresh install or automatic updates. A standalone ZIP requires the helpers to be installed or available in a repository. GitHub’s **Source code** ZIP is for developers.
 
@@ -113,6 +115,7 @@ Older packages with `+repo.1` in the version accepted Kodi’s official Studio I
 
 | Tested on | What passed |
 | --- | --- |
+| [Home widgets · Kodi 21.3 and 22 RC2](https://github.com/glasgowm148/skin.bingie/actions/runs/53195810330) | Fresh installs and upgrades. Checked **Next page**, TV information, **More Episodes**, both visibility switches and restart. [Kodi sorting and Sort page](https://github.com/glasgowm148/skin.bingie/actions/runs/53194987919) worked with the button hidden. |
 | [Kodi 21.3 Omega and Kodi 22 RC2 Piers](https://github.com/glasgowm148/skin.bingie/actions/runs/53147965985) | Clean installs from the public URL, Home, optional add-ons and restart. [Upgrade and cancellation checks](https://github.com/glasgowm148/skin.bingie/actions/runs/53139884376) also passed. |
 | [Android emulators on both versions](https://github.com/glasgowm148/skin.bingie/actions/runs/53148027600) | The signed TV app passed a simulated speech result through Kodi Manager to Bingie search. |
 | NVIDIA Shield TV · Kodi 22 RC1 · skin 2.1.0.17 | Installed the beta from File Manager in a clean profile, declined and then installed both extras, scanned the QR code, copied the APK and restarted Kodi. Kodi Manager passed the exact search text to Bingie. |
@@ -131,7 +134,7 @@ python -m unittest discover -s tests -q
 python scripts/build_skin.py
 ```
 
-The reproducible skin ZIP and SHA-256 file go into `dist/`. The package excludes documentation, screenshots and generated menus. To verify a build from that directory, run `shasum -a 256 -c skin.bingie-2.1.0.17.zip.sha256`. Bump `addon.xml` before building changed runtime files under a new version.
+The reproducible skin ZIP and SHA-256 file go into `dist/`. The package excludes documentation, screenshots and generated menus. To verify a build from that directory, run `shasum -a 256 -c skin.bingie-2.1.0.18.zip.sha256`. Bump `addon.xml` before building changed runtime files under a new version.
 
 This branch targets `xbmc.gui` 5.18.0. With Python 3.12, run `python scripts/check_piers.py --download` to check the official Skin Shortcuts package against the pinned checksum and build a menu in a disposable profile. Use `--archive PATH` for a local copy.
 
