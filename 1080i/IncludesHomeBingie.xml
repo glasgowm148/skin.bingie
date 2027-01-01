@@ -767,8 +767,11 @@
                     <param name="widgetid" value="1508"/>
                 </include>
                 <include condition="Window.IsActive(Home)">skinshortcuts-template-Widgets</include>
+                <include condition="Window.IsActive(Home) + $EXP[BingieStarterTrakt]">BingiePersonalHome</include>
                 <include condition="Window.IsActive(1110)">skinshortcuts-template-tvshowhub</include>
+                <include condition="Window.IsActive(1110) + $EXP[BingieStarterTrakt]">BingiePersonalShows</include>
                 <include condition="Window.IsActive(1111)">skinshortcuts-template-moviehub</include>
+                <include condition="Window.IsActive(1111) + $EXP[BingieStarterTrakt]">BingiePersonalMovies</include>
                 <include condition="Window.IsActive(1112)">skinshortcuts-template-newhub</include>
                 <include condition="Window.IsActive(1113)">skinshortcuts-template-customhub</include>
                 <!-- Keep nested references intact until the generated layout receives its parameters. -->

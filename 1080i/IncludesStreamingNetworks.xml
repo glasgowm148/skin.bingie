@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!-- The TV hub reserves 6051 onwards for user widgets. Render these shortcuts
+    <!-- The TV hub reserves 6051 between the first two user widgets. Render these shortcuts
          locally, so browsing across the row never fetches twelve catalogues. -->
     <include name="BingieStreamingNetworks">
         <include content="widget_header_multi">
-            <param name="widgetid" value="6050" />
+            <param name="widgetid" value="6051" />
             <param name="widgetName" value="$LOCALIZE[31620]" />
         </include>
-        <control type="fixedlist" id="6050">
+        <control type="fixedlist" id="6051">
             <orientation>horizontal</orientation>
             <width>100%</width>
             <height>341</height>
             <include>ScrollTime</include>
             <include content="WidgetBaseBingieIncludes">
-                <param name="widgetid" value="6050" />
+                <param name="widgetid" value="6051" />
             </include>
             <include>WidgetsBaseAnimation</include>
             <onfocus>ClearProperty(Animation,home)</onfocus>
@@ -26,7 +26,7 @@
                         <param name="left" value="bingie_no_circular_posx" />
                     </include>
                     <control type="image">
-                        <visible>Control.HasFocus(6050)</visible>
+                        <visible>Control.HasFocus(6051)</visible>
                         <width>284</width>
                         <height>284</height>
                         <texture colordiffuse="ffffffff">colors/color_white.png</texture>

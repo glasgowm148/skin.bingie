@@ -6,6 +6,7 @@
     <include file="IncludesBingie.xml" />
     <include file="IncludesHomeWidgets.xml" />
     <include file="IncludesStreamingNetworks.xml" />
+    <include file="IncludesPersonalRows.xml" />
     <include file="IncludesFunctions.xml" />
     <include file="IncludesAnimations.xml" />
     <include file="IncludesNowPlaying.xml" />

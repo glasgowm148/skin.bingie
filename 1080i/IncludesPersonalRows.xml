@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- These extra rows are only loaded when the current profile has connected
+         Trakt in TMDb Bingie Helper. They never edit a Skin Shortcuts menu. -->
+    <include name="BingiePersonalRow">
+        <include content="widget_header_multi">
+            <param name="widgetid" value="$PARAM[id]" />
+            <param name="widgetName" value="$LOCALIZE[$PARAM[label]]" />
+        </include>
+        <include content="widget_base">
+            <param name="contentStyle" value="normal" />
+            <param name="widgetid" value="$PARAM[id]" />
+            <param name="container" value="fixedlist" />
+            <param name="position" value="horizontal" />
+            <param name="width" value="100%" />
+            <param name="height" value="341" />
+            <param name="widgetTags" value="WidgetTagOverlayDisable" />
+            <param name="widgetTarget" value="videos" />
+            <param name="widgetPath" value="$PARAM[path]" />
+            <param name="widgetStyle" value="widget_layout_default" />
+            <param name="widgetLimit" value="$INFO[Skin.String(WidgetsGlobalLimit)]" />
+            <param name="widgetSortBy" value="" />
+            <param name="widgetSortOrder" value="" />
+            <param name="submenuid" value="" />
+        </include>
+    </include>
+
+    <include name="BingiePersonalHome">
+        <include content="BingiePersonalRow">
+            <param name="id" value="920001" />
+            <param name="path" value="$VAR[StarterMovieWatchlist]" />
+            <param name="label" value="31629" />
+        </include>
+    </include>
+
+    <include name="BingiePersonalShows">
+        <include content="BingiePersonalRow">
+            <param name="id" value="6681" />
+            <param name="path" value="$VAR[StarterRecommendedShows]" />
+            <param name="label" value="31627" />
+        </include>
+        <include content="BingiePersonalRow">
+            <param name="id" value="6682" />
+            <param name="path" value="$VAR[StarterShowHistory]" />
+            <param name="label" value="31628" />
+        </include>
+        <include content="BingiePersonalRow">
+            <param name="id" value="6683" />
+            <param name="path" value="$VAR[StarterShowWatchlist]" />
+            <param name="label" value="31630" />
+        </include>
+        <include content="BingiePersonalRow">
+            <param name="id" value="6684" />
+            <param name="path" value="$VAR[StarterNewShows]" />
+            <param name="label" value="31623" />
+        </include>
+    </include>
+
+    <include name="BingiePersonalMovies">
+        <include content="BingiePersonalRow">
+            <param name="id" value="6701" />
+            <param name="path" value="$VAR[StarterContinueMovies]" />
+            <param name="label" value="31625" />
+        </include>
+        <include content="BingiePersonalRow">
+            <param name="id" value="6702" />
+            <param name="path" value="$VAR[StarterMovieHistory]" />
+            <param name="label" value="31631" />
+        </include>
+        <include content="BingiePersonalRow">
+            <param name="id" value="6703" />
+            <param name="path" value="$VAR[StarterNewMovies]" />
+            <param name="label" value="31622" />
+        </include>
+        <include content="BingiePersonalRow">
+            <param name="id" value="6704" />
+            <param name="path" value="$VAR[StarterMovieWatchlist]" />
+            <param name="label" value="31629" />
+        </include>
+    </include>
+</includes>

@@ -155,6 +155,8 @@
 
     <template include="tvshowhub" menu="tvshowhub">
         <condition>widgetPath</condition>
+        <!-- The focus fade compares control IDs. Leave 6051 for the network shelf. -->
+        <property name="base" condition="index=1">6049</property>
         <property name="base">6050</property>
         <propertyGroup content="rowDisplay" />
         <controls>

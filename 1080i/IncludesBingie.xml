@@ -2154,7 +2154,7 @@
         <control type="image">
             <nested />
             <!-- The network cards have their own square focus border in every layout. -->
-            <visible>![Window.IsActive(1110) + Control.HasFocus(6050)]</visible>
+            <visible>![Window.IsActive(1110) + Skin.HasSetting(BingieStreamingNetworks) + Control.HasFocus(6051)]</visible>
             <visible>$PARAM[visibility]</visible>
             <top>606</top>
             <include>No_Circular_Left</include>

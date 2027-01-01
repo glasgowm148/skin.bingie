@@ -135,11 +135,13 @@ def check_defaults(path, *, wait=False):
         items = rows(output, name)
         headers = rows(output, name, 'widget_header_multi')
         expected = [str(first + n) for n in range(count)]
+        if name == 'tvshowhub':
+            expected[0] = '6050'  # 6051 is the optional network row.
         require([item['widgetid'] for item in items] == [h['widgetid'] for h in headers] == expected,
                 f'Wrong control IDs or row count for {name}')
         controls = output['skinshortcuts-template-' + name].findall('include')
         if name == 'tvshowhub':
-            require(len(controls) == count * 2 + 1, "Missing TV rows or multiple network controls")
+            require(len(controls) == count * 2 + 1, 'Missing TV rows or multiple network controls')
             networks = controls.pop(2)
             require(networks.text == 'BingieStreamingNetworks'
                     and networks.get('condition') == 'Skin.HasSetting(BingieStreamingNetworks)',
