@@ -2,6 +2,9 @@
 <!-- BINGIE -->
 <includes>
 
+    <!-- A missing defaults marker can also mean an upgrade from an older Bingie build. -->
+    <expression name="BingieNewProfile">!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)</expression>
+
     <include name="DefaultSkinSettings">
         <include condition="!Skin.HasSetting(HomeMenuDefaults46) | String.IsEmpty(Window(Home).Property(startupDone))">DefaultSkinSettingsValues</include>
         <!-- initialize some addons on startup -->
@@ -35,34 +38,34 @@
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(UseBingieOSD)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(EnableBufferingProgressOSD)</onload>
     <onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetString(AutoYoutubeTrailer,true)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + [Skin.HasSetting(BingieFirstStartupDone) | Skin.HasSetting(BingieSecondStartupDone)]">Skin.SetBool(EnableFixedFrameWidgets)</onload>
+	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !$EXP[BingieNewProfile]">Skin.SetBool(EnableFixedFrameWidgets)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(ShowInformationBypass)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(MovieDetailsHome)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(UseBingieInfoDialog)</onload>
-	<!-- Older profiles can have completed setup without the current defaults marker. -->
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(Bingie_TVShowInfo)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(BingieStarterRows)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(BingieStreamingNetworks)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(DisableSpotlightContent)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(DisableDummySpotlight)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(DisableBingieLogo)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(DisableStaticSlimMenu)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnableRatings)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnableStudioLogo)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnableColorDetailsIcons)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnableDetailsIconsInfoDialog)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnableTop250WhiteLabel)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnableTimeInfo)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnablePlotAutoScroll)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(ThumbsLabelAlignmentCenter)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(EnableBingieSearchFullKeyboard)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(ShowEpisodePlotInfoDialog)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(OSDShowInfoOnPause)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(ChapterMarks)</onload>
+	<!-- Only set these once, before the setup wizard has run. -->
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(Bingie_TVShowInfo)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(BingieStarterRows)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(BingieStreamingNetworks)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(DisableSpotlightContent)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(DisableDummySpotlight)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(DisableBingieLogo)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(DisableStaticSlimMenu)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnableRatings)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnableStudioLogo)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnableColorDetailsIcons)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnableDetailsIconsInfoDialog)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnableTop250WhiteLabel)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnableTimeInfo)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnablePlotAutoScroll)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(ThumbsLabelAlignmentCenter)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(EnableBingieSearchFullKeyboard)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(ShowEpisodePlotInfoDialog)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(OSDShowInfoOnPause)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetBool(ChapterMarks)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(ForceVideoPlaybackStop)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(AutoCloseVideoOSD)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + [Skin.HasSetting(BingieFirstStartupDone) | Skin.HasSetting(BingieSecondStartupDone)]">Skin.SetString(WidgetsGlobalLimit,25)</onload>
-	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetString(WidgetsGlobalLimit,40)</onload>
+	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !$EXP[BingieNewProfile]">Skin.SetString(WidgetsGlobalLimit,25)</onload>
+	<onload condition="$EXP[BingieNewProfile]">Skin.SetString(WidgetsGlobalLimit,40)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetString(SearchLimit,20)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(EnableStudioLogoInfoDialog)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(EnableAutoPauseOnOSD)</onload>

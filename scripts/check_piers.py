@@ -139,6 +139,7 @@ def check_defaults(path, *, wait=False):
                 f'Wrong control IDs or row count for {name}')
         controls = output['skinshortcuts-template-' + name].findall('include')
         if name == 'tvshowhub':
+            require(len(controls) == count * 2 + 1, "Missing TV rows or multiple network controls")
             networks = controls.pop(2)
             require(networks.text == 'BingieStreamingNetworks'
                     and networks.get('condition') == 'Skin.HasSetting(BingieStreamingNetworks)',
