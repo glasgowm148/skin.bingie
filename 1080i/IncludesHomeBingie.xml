@@ -85,6 +85,8 @@
                     <param name="image" value="$INFO[Control.GetLabel(99004)]" />
                 </include>
 
+                <include condition="Window.IsActive(1110)">BingieNetworkBackdrop</include>
+
                 <!-- Spotlight Display -->
                 <include content="SpotlightLoadingSpinner">
                     <param name="visibility" value="$EXP[IsCurrentWidgetSpotlight]" />
@@ -475,6 +477,7 @@
                     <orientation>vertical</orientation>
                     <usecontrolcoords>true</usecontrolcoords>
                     <itemgap>0</itemgap>
+                    <animation effect="slide" start="0" end="0,116" time="0" condition="$EXP[BingieNetworkFocused]">Conditional</animation>
                     <!-- Movies and Episodes Info Slide-down -->
                     <animation effect="slide" start="0" end="0,130" time="0" condition="Skin.HasSetting(MovieDetailsHome) + Integer.IsGreater(ListItem.PercentPlayed,1) | [$EXP[IsMainMenuOpened] + Integer.IsGreater(Window(Home).Property(ListItem.PercentPlayed),1)]">Conditional</animation>
                     <animation effect="slide" start="0" end="0,180" time="0" condition="$EXP[IsCategoryDBType]">Conditional</animation>
@@ -484,6 +487,15 @@
                         <param name="image" value="$VAR[BingieInfoClearlogo]" />
                         <param name="text" value="$VAR[BingieInfoLabel]" />
                     </include>
+
+                    <control type="label">
+                        <visible>$EXP[BingieNetworkFocused]</visible>
+                        <height>50</height>
+                        <width>760</width>
+                        <font>Reg30</font>
+                        <textcolor>ffcccccc</textcolor>
+                        <label>$LOCALIZE[31566]  ·  $INFO[Container(6051).CurrentItem] / $INFO[Container(6051).NumItems]</label>
+                    </control>
 
                     <!-- Details Row at Top-->
                     <control type="group">

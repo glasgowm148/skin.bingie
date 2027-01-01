@@ -96,3 +96,29 @@ class StarterTests(unittest.TestCase):
         ):
             selected = [next(path for condition, path in row if condition in (mode, public)) for row in home]
             self.assertEqual(selected, [f'$VAR[Starter{key}]' for key in expected])
+
+    def test_only_network_cards_use_the_custom_focus_frame(self):
+        cards = ET.parse(XML / 'IncludesStreamingNetworks.xml')
+        self.assertEqual(cards.findtext("expression[@name='BingieNetworkFocused']"),
+                         'Window.IsActive(1110) + Skin.HasSetting(BingieStreamingNetworks) + Control.HasFocus(6051)')
+        frame = ET.parse(XML / 'IncludesBingie.xml').find("include[@name='Bingie_Screens_Fixed_Focus_Frame_Base']")
+        self.assertIn('!$EXP[BingieNetworkFocused]', [v.text for v in frame.iter('visible')])
+        for item in cards.findall(".//control[@id='6051']/content/item"):
+            for name in ('tileColor', 'bannerColor'):
+                self.assertRegex(item.findtext(f"property[@name='{name}']"), r'^ff[0-9a-f]{6}$')
+
+    def test_extra_rows_require_the_connected_profile_and_have_unique_ids(self):
+        home = ET.parse(XML / 'IncludesHomeBingie.xml')
+        personal = ET.parse(XML / 'IncludesPersonalRows.xml')
+        ids = set()
+        for hub, window in (('Home', 'Home'), ('Shows', '1110'), ('Movies', '1111')):
+            group = 'BingiePersonal' + hub
+            hook, = (n for n in home.iter('include') if n.text == group)
+            self.assertEqual(hook.get('condition'), f'Window.IsActive({window}) + $EXP[BingieStarterTrakt]')
+            rows = personal.findall(f"include[@name='{group}']/include")
+            self.assertEqual(len(rows), 1 if hub == 'Home' else 4)
+            for row in rows:
+                self.assertEqual(row.get('content'), 'BingiePersonalRow')
+                row_id = int(row.find("param[@name='id']").get('value'))
+                self.assertNotIn(row_id, ids)
+                ids.add(row_id)

@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+    <expression name="BingieNetworkFocused">Window.IsActive(1110) + Skin.HasSetting(BingieStreamingNetworks) + Control.HasFocus(6051)</expression>
+
+    <!-- Match the selected card with local artwork. Never request a show's
+         fanart until the viewer has opened a network. -->
+    <include name="BingieNetworkBackdrop">
+        <control type="group">
+            <visible>$EXP[BingieNetworkFocused] + !Player.HasVideo</visible>
+            <animation effect="fade" start="0" end="100" time="220">Visible</animation>
+            <control type="image">
+                <right>0</right>
+                <width>1550</width>
+                <height>665</height>
+                <texture diffuse="bingie/new_bingie_spotlight_diffuse.png" colordiffuse="$INFO[Container(6051).ListItem.Property(bannerColor)]">colors/color_white.png</texture>
+            </control>
+            <control type="image">
+                <right>215</right>
+                <top>78</top>
+                <width>620</width>
+                <height>355</height>
+                <aspectratio>keep</aspectratio>
+                <fadetime>150</fadetime>
+                <texture>$INFO[Container(6051).ListItem.Icon]</texture>
+            </control>
+        </control>
+    </include>
+
     <!-- The TV hub reserves 6051 between the first two user widgets. Render these shortcuts
          locally, so browsing across the row never fetches twelve catalogues. -->
     <include name="BingieStreamingNetworks">
@@ -39,72 +65,84 @@
                     <label>AMC+</label>
                     <icon>special://skin/extras/networks/amc-plus.png</icon>
                     <property name="tileColor">ff0a1927</property>
+                    <property name="bannerColor">ff104755</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=amc-moco&amp;list_name=AMC%2B&amp;plugin_category=AMC%2B&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Apple TV+</label>
                     <icon>special://skin/extras/networks/apple-tv-plus.png</icon>
                     <property name="tileColor">ff313136</property>
+                    <property name="bannerColor">ff4b5064</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=apple-tv&amp;list_name=Apple%20TV%2B&amp;plugin_category=Apple%20TV%2B&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Crunchyroll</label>
                     <icon>special://skin/extras/networks/crunchyroll.png</icon>
                     <property name="tileColor">ff361911</property>
+                    <property name="bannerColor">ff451c0e</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=chelz866&amp;list_slug=crunchyroll&amp;list_name=Crunchyroll&amp;plugin_category=Crunchyroll&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Disney+</label>
                     <icon>special://skin/extras/networks/disney-plus.png</icon>
                     <property name="tileColor">ff023445</property>
+                    <property name="bannerColor">ff073e75</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=disney-22399275&amp;list_name=Disney%2B&amp;plugin_category=Disney%2B&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>HBO</label>
                     <icon>special://skin/extras/networks/hbo.png</icon>
                     <property name="tileColor">ff0f1421</property>
+                    <property name="bannerColor">ff0d152a</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=hbo-moco&amp;list_name=HBO&amp;plugin_category=HBO&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Hulu</label>
                     <icon>special://skin/extras/networks/hulu.png</icon>
                     <property name="tileColor">ff0e2128</property>
+                    <property name="bannerColor">ff124034</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=hulu&amp;list_name=Hulu&amp;plugin_category=Hulu&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>MGM+</label>
                     <icon>special://skin/extras/networks/mgm-plus.png</icon>
                     <property name="tileColor">ff161616</property>
+                    <property name="bannerColor">ff262016</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=mgm-moco&amp;list_name=MGM%2B&amp;plugin_category=MGM%2B&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Netflix</label>
                     <icon>special://skin/extras/networks/netflix.png</icon>
                     <property name="tileColor">fffffafa</property>
+                    <property name="bannerColor">fffff5f5</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=netflix&amp;list_name=Netflix&amp;plugin_category=Netflix&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Paramount+</label>
                     <icon>special://skin/extras/networks/paramount-plus.png</icon>
                     <property name="tileColor">ffe7f1ff</property>
+                    <property name="bannerColor">ffe4edff</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=paramount&amp;list_name=Paramount%2B&amp;plugin_category=Paramount%2B&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Peacock</label>
                     <icon>special://skin/extras/networks/peacock.png</icon>
                     <property name="tileColor">ff101316</property>
+                    <property name="bannerColor">ff182530</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=alaxkouad&amp;list_slug=peacock-tv-shows&amp;list_name=Peacock&amp;plugin_category=Peacock&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Prime Video</label>
                     <icon>special://skin/extras/networks/prime-video.png</icon>
                     <property name="tileColor">ff0c253a</property>
+                    <property name="bannerColor">ff123854</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=amazon&amp;list_name=Prime%20Video&amp;plugin_category=Prime%20Video&amp;tmdb_type=both",return)</onclick>
                 </item>
                 <item>
                     <label>Starz</label>
                     <icon>special://skin/extras/networks/starz.png</icon>
                     <property name="tileColor">ff18394b</property>
+                    <property name="bannerColor">ff123d50</property>
                     <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=starz-moco&amp;list_name=Starz&amp;plugin_category=Starz&amp;tmdb_type=both",return)</onclick>
                 </item>
             </content>
