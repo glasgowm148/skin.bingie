@@ -99,6 +99,7 @@ class GridSortTests(unittest.TestCase):
         self.assertEqual(up['526'], '!$EXP[GridHasSort]')
         for target in ('5261', 'ActivateWindow(1173)'):
             self.assertIn('$EXP[GridHasSort] + ', up[target])
+        self.assertEqual(view.findtext("include[@name='SortedGridItems']/onback"), '60')
 
     def test_grid_titles_clear_both_sort_controls_and_the_ratings_area(self):
         view = ET.parse(ROOT / '1080i/View_526_BingieMainPoster.xml')

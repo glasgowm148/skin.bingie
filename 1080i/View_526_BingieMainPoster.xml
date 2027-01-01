@@ -129,8 +129,9 @@
     <include name="SortedGridItems">
         <onclick condition="Skin.HasSetting(Bingie_TVShowInfo) + !String.IsEmpty(ListItem.Property(Bingie.TVInfo))">Action(Info)</onclick>
         <onclick condition="ListItem.IsFolder + String.IsEmpty(ListItem.DBType) + String.IsEmpty(ListItem.Title) + [String.Contains(ListItem.FolderPath,&amp;page=) | String.Contains(ListItem.FolderPath,?page=) | String.Contains(ListItem.FolderPath,&amp;new_page=) | String.Contains(ListItem.FolderPath,?new_page=)]">RunScript(special://skin/extras/grid_sort.py,next)</onclick>
-        <!-- Back also needs a focus target, otherwise Kodi closes the window before the script runs. -->
-        <onback condition="!String.IsEmpty(Window.Property(GridHistory))">5261</onback>
+        <!-- Back needs a focus target while the previous page loads. The scrollbar is
+             available even when the sort button is hidden. BingieSortedPage restores focus. -->
+        <onback condition="!String.IsEmpty(Window.Property(GridHistory))">60</onback>
         <onback condition="!String.IsEmpty(Window.Property(GridHistory))">RunScript(special://skin/extras/grid_sort.py,back)</onback>
         <content target="videos" browse="never" sortby="$INFO[Window.Property(GridSort)]" sortorder="$INFO[Window.Property(GridOrder)]">$INFO[Window.Property(GridPath)]</content>
     </include>
