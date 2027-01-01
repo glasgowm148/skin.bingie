@@ -1,5 +1,7 @@
 # Bingie Experience
 
+**Version 2.0.2.30 beta** is an unpublished build (`skin.bingie-2.0.2.30.zip`). The links below point to the current releases.
+
 A Netflix-style skin for Kodi 21 and 22. Build Home from your favourite add-ons, sort a whole list of films by rating and give movies and TV shows their own rows in My List.
 
 [Install](#install) · [Screenshots](#what-weve-added) · [Customise Home](docs/getting-started.md#build-home) · [Optional companions](#optional-companions) · [Releases](https://github.com/glasgowm148/skin.bingie/releases)
@@ -21,8 +23,8 @@ https://glasgowm148.github.io/skin.bingie/
 1. Go to **Settings → File manager → Add source → None**. Enter `https://glasgowm148.github.io/skin.bingie/` and name it **Bingie**.
 2. Open **Add-ons → Install from zip file → Bingie**. Choose the ZIP for your Kodi version below. If Kodi asks for **Unknown sources**, enable it for this step and turn it off after the repository installs.
 
-   - **Kodi 21 Omega (2.0.2.30 stable)** — Choose [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) at the top level.
-   - **Kodi 22 Piers (2.1.0.18 beta)** — Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and choose [repository.bingie.experience.beta-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/repository.bingie.experience.beta-1.0.0.zip).
+   - **Kodi 21 Omega (2.0.2.29 stable)** — Choose [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) at the top level.
+   - **Kodi 22 Piers (2.1.0.17 beta)** — Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and choose [repository.bingie.experience.beta-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/repository.bingie.experience.beta-1.0.0.zip).
 
 3. Open **Install from repository**. Select **Bingie Experience Repository** on Kodi 21 or **Bingie Experience Beta Repository** on Kodi 22. Choose **Look and feel → Skin → Bingie Experience → Install**. Accept the dependencies and confirm the skin change.
 4. Let the first menu build finish. To skip library setup, choose **Keep my current settings → Get started with Bingie**.
@@ -38,8 +40,6 @@ You can skip both companions. Bingie uses your own library, video add-ons and li
 ### Sort the whole list from the poster grid
 
 Open **View more** at the end of a row. In the **Bingie Poster** view, press **Up** from the first row and choose **Highest rated** in the menu on the left. **Sort all** ranks the full list before showing page one. **Next page** continues in that order.
-
-To hide the sort button, press **Left** from the first column and turn on **Hide sort button** below **Hide header**. You can still sort from the side menu.
 
 ![Popular Movies on Kodi 22 with the Sort all menu open on the left and Highest rated highlighted](docs/screenshots/sort-all.jpg)
 
@@ -57,7 +57,7 @@ Go to **Skin settings → Configure shortcuts → Customize my list hub → Add*
 
 ### See a show's overview before choosing an episode
 
-In **TMDb Bingie Helper**, selecting a TV show opens its overview on new profiles. This also works after **Next page** on a Home widget with helper 1.0.3.4 or later. Choose **More Episodes** to pick a season, or **Episodes** in the alternative layout.
+In **TMDb Bingie Helper**, selecting a TV show opens its overview on new profiles. Choose **More Episodes** to pick a season, or **Episodes** in the alternative layout.
 
 | Show overview | The setting on an existing profile |
 | --- | --- |
@@ -99,15 +99,15 @@ The extra controls in [Experience options](docs/screenshots/experience-options.p
 
 - **Still on the previous skin?** Open **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**.
 - **Moving from another repository?** On Bingie’s add-on screen, choose **Versions** and select the matching Bingie Experience repository. Leave **Auto-update** on for the skin and allow automatic updates in **Settings → System → Add-ons**. The Kodi 21 repository skips prereleases. The Kodi 22 beta is opt-in.
-- **Missing dependency or companion?** Keep Kodi’s official repository enabled and run **Check for updates** in the add-on browser. Retry the install. The repository includes [TMDb Bingie Helper 1.0.3.4](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.4), which updates the shared helper across skins. Four other helpers come from [Matke’s repository](https://github.com/matke-84/repository.bingie).
+- **Missing dependency or companion?** Keep Kodi’s official repository enabled and run **Check for updates** in the add-on browser. Retry the install. The repository includes [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3), which updates the shared helper across skins. Four other helpers come from [Matke’s repository](https://github.com/matke-84/repository.bingie).
 - **Going back?** Switch to Estuary, restore the compatible skin and Skin Shortcuts versions, then restore each profile’s saved layout. [Kodi 22 rollback instructions](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#rollback)
 
 <details>
 <summary>Manual skin ZIPs and older builds</summary>
 
-Kodi 21 · [2.0.2.30 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.30/skin.bingie-2.0.2.30.zip) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.30)
+Kodi 21 · [2.0.2.29 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.29/skin.bingie-2.0.2.29.zip) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.29)
 
-Kodi 22 · [2.1.0.18 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.18/skin.bingie-2.1.0.18.zip) · [Piers guide](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md)
+Kodi 22 · [2.1.0.17 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.17/skin.bingie-2.1.0.17.zip) · [Piers guide](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md)
 
 These are the same skin files served by the repository. Use the repository for a fresh install or automatic updates. A standalone ZIP requires the helpers to be installed or available in a repository. GitHub’s **Source code** ZIP is for developers.
 
@@ -137,7 +137,7 @@ python -m unittest discover -s tests -q
 python scripts/build_skin.py
 ```
 
-The reproducible skin ZIP and SHA-256 file go into `dist/`. The package excludes documentation, screenshots and generated menus. To verify a build from that directory, run `shasum -a 256 -c skin.bingie-2.0.2.30.zip.sha256`. Bump `addon.xml` before building changed runtime files under a new version.
+The reproducible skin ZIP and SHA-256 file go into `dist/`. The package excludes documentation, screenshots and generated menus. To verify a build from that directory, run `shasum -a 256 -c skin.bingie-2.0.2.29.zip.sha256`. Bump `addon.xml` before building changed runtime files under a new version.
 
 This branch targets Kodi 21 (`xbmc.gui` 5.17.0). See [publishing the Kodi repository](docs/repository.md), [upstream revisions](UPSTREAM_BASE) and [upstream maintenance](docs/upstream.md).
 

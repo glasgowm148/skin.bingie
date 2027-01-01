@@ -23,6 +23,15 @@ Keep existing companion/voice app versions. Test only when the TV is idle and av
   or refused and ordinary focus changes do not stop playback.
 - With explicitly configured Continue Watching sources, check a resumable duplicate, completed
   items and an unavailable source. Switch profiles and confirm no source/history is inherited.
+- In TMDb Bingie Helper, enable **Widgets → Next page item**. On a Home TV row, select a
+  series, go back and open **Next page**. Select a series there and on the following page.
+  Check the title in the overview, enter **More Episodes** and return to the same poster.
+  Repeat after sorting. With **Open TV show information in TMDb Bingie Helper** off, the
+  same grid should go straight to seasons. Turn it back on and reopen the same page.
+- In Bingie Poster, open the side menu with **Left**. Check **Hide sort button** and
+  **Hide header** separately and together. When the button is hidden, **Up** should
+  stay in the grid and **Left** should still let you sort. Confirm **Back** from page two
+  of a sorted grid returns to page one. Restart Kodi and check both saved preferences.
 - Roll back to the saved skin ZIP. Newly added community keys are ignored by older skins; restore
   the saved settings/Skin Shortcuts backup if needed. New public companion/app IDs can coexist with
   existing helpers, so a skin rollback does not require replacing a working voice installation.
