@@ -1,5 +1,11 @@
 # Changes
 
+## 2.1.0.15 beta for Kodi 22 Piers
+
+- Turn on **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper** to see a series overview with one click. Choose **More Episodes** to browse seasons and episodes.
+- If Trakt has no next episode, the info screen now prepares only the first episode for its Play button. Opening a season still shows the whole list.
+- Requires [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3). The option is off by default. It leaves Home widgets and movie and episode actions unchanged.
+
 ## 2.1.0.14 beta for Kodi 22 Piers
 
 - The sort button now sits above the first poster. Press **Up** from the top row to open the options directly below it. IMDb and other ratings stay visible on the right.

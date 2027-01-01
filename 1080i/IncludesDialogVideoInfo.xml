@@ -3522,7 +3522,7 @@
         <value condition="[String.IsEqual(ListItem.DBType,episode) | Container.Content(episodes)] + !String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">videodb://inprogresstvshows/$INFO[Window(Home).Property(ListItem.TVShowID)]/-2/?tvshowid=$INFO[Window(Home).Property(ListItem.TVShowID)]</value>
     </variable>
     <variable name="InfoDialogTMDbBingieHelperNextUpContent">
-        <value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.DBID) + Skin.HasSetting(videoinfo_button_play_next_tmdb) + String.IsEqual(ListItem.Path,plugin://plugin.video.tmdb.bingie.helper/) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_upnext&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;tmdb_type=tv&amp;cacheonly=true</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.DBID) + Skin.HasSetting(videoinfo_button_play_next_tmdb) + String.IsEqual(ListItem.Path,plugin://plugin.video.tmdb.bingie.helper/) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.tmdb.bingie.helper/?info=trakt_upnext&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;tmdb_type=tv&amp;cacheonly=true&amp;bingie_preview=1</value>
     </variable>
     <variable name="BingieInfoGenre">
         <value condition="!String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>

@@ -127,6 +127,7 @@
         </control>
     </include>
     <include name="SortedGridItems">
+        <onclick condition="Skin.HasSetting(Bingie_TVShowInfo) + !String.IsEmpty(ListItem.Property(Bingie.TVInfo))">Action(Info)</onclick>
         <onclick condition="ListItem.IsFolder + String.IsEmpty(ListItem.DBType) + String.IsEmpty(ListItem.Title) + [String.Contains(ListItem.FolderPath,&amp;page=) | String.Contains(ListItem.FolderPath,?page=) | String.Contains(ListItem.FolderPath,&amp;new_page=) | String.Contains(ListItem.FolderPath,?new_page=)]">RunScript(special://skin/extras/grid_sort.py,next)</onclick>
         <!-- Back also needs a focus target, otherwise Kodi closes the window before the script runs. -->
         <onback condition="!String.IsEmpty(Window.Property(GridHistory))">5261</onback>

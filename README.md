@@ -4,7 +4,7 @@ An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, 
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
 
-**Version 2.1.0.14 beta** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.14) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
+**Kodi 22 Piers** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.14) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
 
 Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, stay on [main](https://github.com/glasgowm148/skin.bingie/tree/main).
 
@@ -13,6 +13,10 @@ Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x seri
 **[Set up Home, search and watch history](https://github.com/glasgowm148/skin.bingie/blob/main/docs/getting-started.md)** · Replace a preset row with a folder from your video add-on. Includes screenshots and a setup prompt for an AI assistant.
 
 ## What we've added
+
+**Version 2.1.0.15 beta** is an unpublished build (`skin.bingie-2.1.0.15.zip`). The install links below point to the current release.
+
+**[Open TV show information](docs/piers.md#open-tv-show-information)** · In **Skin settings → Video info dialog**, choose whether selecting a series in TMDb Bingie Helper opens its overview or its seasons.
 
 **[Sort the poster grid](docs/piers.md#sort-a-poster-grid)** — Open **View more** and press **Up** from the top row. Choose **Highest rated** in the menu on the left. **Sort all** ranks the full list. **Sort page** only changes the current page.
 
@@ -59,7 +63,7 @@ The Piers repository is opt-in and includes prereleases. Its skin replaces any e
 4. If Kodi stays on the old skin, choose **Settings → Interface → Skin → Bingie Experience** and confirm **Yes**. To skip library setup, choose **Keep my current settings**, then **Get started with Bingie**.
 5. For an existing Bingie installation, open **Versions** on the skin's add-on screen and select the beta repository. Leave **Auto-update** enabled and allow automatic updates in Kodi's add-on settings.
 
-Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. Both the repository and standalone ZIP accept Kodi’s official Studio Icons and AutoCompletion packages. The repository includes [TMDb Bingie Helper 1.0.3.2](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.2). This updates the shared helper for all skins. Four unchanged helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
+Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. Both the repository and standalone ZIP accept Kodi’s official Studio Icons and AutoCompletion packages. The repository includes [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3). This updates the shared helper for all skins. Four unchanged helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
 
 **Optional extras.** Choose **Program add-ons → Bingie Companion** in the beta repository for guide controls and profile-local widgets. [Android voice search](https://github.com/glasgowm148/bingie-companion#voice-search) also needs the separate Android app and Kodi Manager. Typed search works without them.
 

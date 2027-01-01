@@ -27,6 +27,14 @@ To remove a row from the skin, highlight it and scroll down the right column to 
 
 This works without Bingie Companion or Kodi Manager. Your video add-on may need a sign-in for its own watchlists.
 
+## Open TV show information
+
+Turn on **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper** to see a series overview with one click. Choose **More Episodes** to browse seasons and episodes. Press **Back** to return to the poster you selected.
+
+This option is off by default. It applies to TV show folders in **TMDb Bingie Helper** (1.0.3.3 or later), including the sorted poster grid. The helper’s **Browse** action, Home widgets and other add-ons keep their own click behaviour.
+
+If the switch has no effect, check **Add-ons → My add-ons → Video add-ons → TMDb Bingie Helper → Versions**. Choose the Bingie Experience version for your Kodi release, then reopen the TV list.
+
 ## Sort a poster grid
 
 Open **View more** on a movie or TV row in **Bingie Poster**. The sort button sits above the first poster on the left. Press **Up** from the first row and choose **Highest rated**. Press **Back** to close the menu without changing the order.
@@ -39,11 +47,11 @@ The Home row keeps its usual order. Changing a whole-list sort starts at the fir
 
 ### Which lists support Sort all?
 
-With [TMDb Bingie Helper 1.0.3.2](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.2), Trakt Popular and Trending use the complete chart. The first sort can take a few seconds. The helper reuses the chart for up to an hour. Trakt watchlists, collections and watch history use the current profile’s synced titles. Trakt recommendations use the same signed-in account. Curated Trakt lists and TMDb Discover use the provider’s sort and keep the original filters.
+With [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3), Trakt Popular and Trending use the complete chart. The first sort can take a few seconds. The helper reuses the chart for up to an hour. Trakt watchlists, collections and watch history use the current profile’s synced titles. Trakt recommendations use the same signed-in account. Curated Trakt lists and TMDb Discover use the provider’s sort and keep the original filters.
 
 **Highest rated** uses the source’s community score. For example, a Trakt list uses Trakt votes, even if its title mentions IMDb. The heading shows which score determined the order. Individual detail screens may show another rating.
 
-If Popular still says **Sort page**, check that both the skin and the helper are up to date. In **Add-ons → My add-ons → Video add-ons → TMDb Bingie Helper**, check the version. If you installed it from another source, select **Versions** and choose 1.0.3.2 from the Bingie Experience repository for your Kodi version. This updates the same helper for every skin that uses it.
+If Popular still says **Sort page**, check that both the skin and the helper are up to date. In **Add-ons → My add-ons → Video add-ons → TMDb Bingie Helper**, check the version. If you installed it from another source, select **Versions** and choose 1.0.3.3 from the Bingie Experience repository for your Kodi version. This updates the same helper for every skin that uses it.
 
 ## What the automated checks cover
 
