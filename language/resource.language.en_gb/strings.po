@@ -2529,3 +2529,7 @@ msgstr ""
 msgctxt "#31617"
 msgid "Set up the Android voice app"
 msgstr ""
+
+msgctxt "#31618"
+msgid "Install the Bingie repository from this File Manager source first."
+msgstr ""

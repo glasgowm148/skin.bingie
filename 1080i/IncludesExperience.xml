@@ -9,6 +9,10 @@
     <expression name="KM_VoiceAvailable">System.Platform.Android + Skin.HasSetting(KM_EnableVoiceSearch) + System.AddonIsEnabled(script.bingie.companion)</expression>
 
     <expression name="CompanionsReady">System.AddonIsEnabled(script.bingie.companion) + System.AddonIsEnabled(service.kodi.addonadmin)</expression>
+    <variable name="CompanionSetupHelp">
+        <value condition="System.AddonIsEnabled(repository.bingie.experience)">$LOCALIZE[31613]</value>
+        <value>$LOCALIZE[31618][CR]https://glasgowm148.github.io/skin.bingie/</value>
+    </variable>
     <variable name="CompanionSetupAction">
         <value condition="$EXP[CompanionsReady]">$LOCALIZE[31604]</value>
         <value condition="System.HasAddon(script.bingie.companion) | System.HasAddon(service.kodi.addonadmin)">$LOCALIZE[31603]</value>

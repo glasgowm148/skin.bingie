@@ -18,7 +18,7 @@ Drafts and branch builds stay out of both feeds. Versions are ordered numericall
 
 ## Check a live release
 
-In [Validate skin](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml), choose **Run workflow** on `main` and enable **Live install from File Manager on Kodi 21 and 22**. Run it after Pages deploys. It uses fresh Linux profiles with the real public sources, follows the ZIP picker, checks dependencies and origins, activates Bingie, completes both welcome screens and verifies Home before and after a restart. It also checks Kodi Manager sign-in and read-only defaults. It never connects to your TV. The separate render job uses a prepared profile and can use helper stubs.
+In [Validate skin](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml), choose **Run workflow** on `main` and enable **Live install from File Manager on Kodi 21 and 22**. Run it after Pages deploys. It uses fresh Linux profiles with just the Bingie File Manager source, follows the ZIP picker, checks dependencies and origins, activates Bingie, completes both welcome screens and verifies Home before and after a restart. It checks that the skin installs alone, cancels the first prompt, then installs both companions from Skin settings and verifies their origins, Kodi Manager sign-in and read-only defaults. It never connects to your TV. The separate render job uses a prepared profile and can use helper stubs.
 
 ## Repository builds
 
@@ -30,16 +30,20 @@ GitHub retains the original ZIP and checksum. The repository serves the original
 
 Kodi shows the screenshots listed in the catalogue before installation. The publisher adds two [clean-profile screenshots](https://github.com/glasgowm148/skin.bingie/actions/runs/52947730592) per channel from `repository/previews` and the generic Experience options screenshot from `docs/screenshots`. These catalogue images do not change the skin ZIP or its version. Use only disposable profiles with no household data when refreshing them.
 
-## Update the optional companion
+## Update the optional companions
 
-Both channels offer the Kodi add-on from [Bingie Companion releases](https://github.com/glasgowm148/bingie-companion/releases). It installs separately from the skin. Review the release, then update `COMPANION_VERSION` and `COMPANION_SHA256` in `scripts/build_repository.py`. The publisher checks the ZIP digest, add-on ID, version and video plug-in entry. The Android app and advanced profile coordinator stay on GitHub.
+Both channels offer [Bingie Companion](https://github.com/glasgowm148/bingie-companion/releases) and [Kodi Manager](https://github.com/glasgowm148/kodi-manager/releases). Neither is a skin dependency. Keep existing repository IDs and do not redirect installations from another origin.
+
+Review the published ZIPs before updating the version and SHA-256 pins in `scripts/build_repository.py`. The publisher verifies each ZIP, reads the manifest and copies the declared artwork. It checks the Manager service entry point too. Test **Skin settings → Companion setup** with a clean profile and an upgrade before pushing a builder change to `main`, since that push deploys both feeds.
+
+The **voice/** directory carries the signed Android APK from the Companion release. Check its signature and update `VOICE_FILE` and `VOICE_SHA256` when it changes. Keep the [voice page](https://glasgowm148.github.io/skin.bingie/voice/) URL stable so the QR code in older skins keeps working. The app is installed through Android. The advanced profile coordinator remains a separate GitHub download.
 
 ## Maintain the source
 
 - Pages uses GitHub Actions. The `github-pages` environment allows `main` and release tags matching `v2.0.*` and `v2.1.*`. Keep the publishing workflow on both release branches so tagged versions can trigger it. The builder and templates live on `main`.
 - `repository/addon.xml.in` defines both installers. If installer contents change, bump its version and update the linked filenames. Ordinary skin releases only change the repository index and packages.
 - Kodi selects directories by `xbmc.addon` API version. For example, Kodi 22 RC1 reports 21.90.901. Keep the two ranges separate.
-- The helper index selects five dependencies from a pinned [Matke snapshot](https://github.com/matke-84/repository.bingie/tree/17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega). The original ZIPs stay upstream. The fork's own skin and repository ZIPs use SHA-256 sidecars. All three indexes have SHA-256 checksums.
+- The helper index selects four dependencies from a pinned [Matke snapshot](https://github.com/matke-84/repository.bingie/tree/17b28087ea7113e9f02bd3709b0d7a92c39f8614/omega). Those ZIPs stay upstream. Each main feed carries the reviewed TMDb Bingie Helper separately. The fork's own skin and repository ZIPs use SHA-256 sidecars. All three indexes have SHA-256 checksums.
 - [Kodi reads directory listings](https://github.com/xbmc/xbmc/blob/Omega/xbmc/filesystem/HTTPDirectory.cpp) without JavaScript. Keep relative links and their displayed filenames identical. Test the root ZIP and the beta folder through **Install from zip file**.
 
 To reproduce a Pages build from the root of a clean checkout, choose a new output directory and run the commands below.
