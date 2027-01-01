@@ -1,7 +1,5 @@
 # Bingie Experience
 
-**Version 2.0.2.29 beta** is an unpublished build (`skin.bingie-2.0.2.29.zip`). The install links below point to the current release.
-
 An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, with improvements to everyday TV navigation, trailer previews and playback.
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
@@ -14,8 +12,8 @@ https://glasgowm148.github.io/skin.bingie/
 
 | Kodi version | Choose in File Manager | Original GitHub ZIP |
 | --- | --- | --- |
-| 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.28 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.28/skin.bingie-2.0.2.28.zip) |
-| 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.16 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.16/skin.bingie-2.1.0.16.zip) |
+| 21 Omega | [repository.bingie.experience-1.0.0.zip](https://glasgowm148.github.io/skin.bingie/repository.bingie.experience-1.0.0.zip) | [2.0.2.29 stable](https://github.com/glasgowm148/skin.bingie/releases/download/v2.0.2.29/skin.bingie-2.0.2.29.zip) |
+| 22 Piers | Open [kodi-22-beta](https://glasgowm148.github.io/skin.bingie/kodi-22-beta/) and select the beta repository ZIP | [2.1.0.17 beta](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.17/skin.bingie-2.1.0.17.zip) |
 
 Use the repository for a fresh install or automatic updates. The skin ZIP alone requires the Bingie helpers to be installed or available from a repository. GitHub’s **Source code** ZIP is for developers. **Back up your layout before switching from another Bingie fork.** [Kodi 22 uses a new menu format](https://github.com/glasgowm148/skin.bingie/blob/piers/docs/piers.md#before-installing).
 
@@ -27,7 +25,7 @@ Use the repository for a fresh install or automatic updates. The skin ZIP alone 
 
 **[Sort the poster grid](docs/getting-started.md#sort-a-poster-grid)** — Open **View more** and press **Up** from the top row. Choose **Highest rated** in the menu on the left. **Sort all** ranks the full list. **Sort page** only changes the current page.
 
-[My List](docs/getting-started.md#my-list) keeps the grid for a single widget. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**. [2.0.2.28 release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.28) · [Full changelog](CHANGELOG.md)
+[My List](docs/getting-started.md#my-list) keeps the grid for a single widget. For separate movie and TV watchlists, open **Skin settings → Configure shortcuts → Customize my list hub → Add**. [2.0.2.29 release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.0.2.29) · [Full changelog](CHANGELOG.md)
 
 - **Playback-safe previews.** Moving focus or leaving a hub stops only a trailer preview started by the skin, preserving videos you started yourself. Previews wait while ordinary media is playing or paused.
 - **Pause and information fixes.** Automatically opened pause information closes when playback resumes. Deliberately opened information stays open; opening cast or crew from the pause screen preserves playback.
@@ -106,7 +104,7 @@ python scripts/build_skin.py
 
 The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.28.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.0.2.29.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
 
 Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
 

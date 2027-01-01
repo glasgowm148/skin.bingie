@@ -29,6 +29,8 @@ You only need the Bingie File Manager source. In **Skin settings → Companion s
 - **Kodi Manager** provides a browser dashboard. It starts read-only and only listens on the Kodi device. Keep your access token private.
 - **Android voice search** needs both add-ons. Scan the QR code or open the [voice setup guide](https://glasgowm148.github.io/skin.bingie/voice/) to get the TV app. Install it with Android and approve the microphone when prompted. Typed search still works without it.
 
+![Companion setup showing Install both, the individual add-ons and the QR code for Android voice search](screenshots/companion-setup.jpg)
+
 If setup cannot find an add-on, check for updates in the add-on browser. You can also install **Program add-ons → Bingie Companion** and **Services → Kodi Manager** directly from the Bingie repository.
 
 ## Build Home
