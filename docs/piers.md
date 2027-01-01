@@ -27,6 +27,26 @@ You only need the Bingie File Manager source. In **Skin settings → Companion s
 
 If setup cannot find an add-on, check for updates in the add-on browser. You can also install **Program add-ons → Bingie Companion** and **Services → Kodi Manager** directly from the Bingie repository.
 
+## Streaming Networks
+
+From Home, open **Shows** in the side menu. Move down to **Streaming Networks** and choose a network. Press **Back** in the poster grid to return to the same tile. The row opens public Trakt lists through TMDb Bingie Helper. No Trakt or MDBList login is needed to browse, and the two companions are optional. To play a title, set up a player in the helper.
+
+| TV Shows | Network setting |
+| --- | --- |
+| [![Streaming Networks in TV Shows](screenshots/streaming-networks.jpg)](screenshots/streaming-networks.jpg) | [![Switch below Customize shows hub](screenshots/streaming-switch.jpg)](screenshots/streaming-switch.jpg) |
+
+The row is on for new profiles. On an existing profile, open **Skin settings → Configure shortcuts → Show Streaming Networks in TV Shows**. Use the same switch to hide it. The row follows the first TV widget. Keep at least one widget in **Customize shows hub**. If you already added a network row yourself, leave this switch off to avoid duplicates.
+
+The tiles cover AMC+, Apple TV+, Crunchyroll, Disney+, HBO, Hulu, MGM+, Netflix, Paramount+, Peacock, Prime Video and Starz. These are community lists. Their contents and order can change, and a title may be unavailable in your country.
+
+### What a new profile shows
+
+If you have a Kodi movie or TV library, your default rows use that library. Otherwise Home opens with **New movies** and **New TV shows**, followed by trending and popular titles. The Movies and Shows hubs also include recent releases.
+
+Connect Trakt in **TMDb Bingie Helper** for Continue Watching, watchlists, recommendations and recently watched titles. Empty rows stay hidden. To use only public lists, turn off **Show personal Trakt rows on Home, TV Shows and Movies** in **Configure shortcuts**. That switch appears when the helper reports a connected account on a new profile using online rows.
+
+New profiles show posters, ratings and studio logos. Spotlight is off. The default row limit is 40. A source can return fewer items. Set up region-specific services, live channels and personal lists separately in the add-ons you use.
+
 ## My List
 
 One widget uses the original grid. For separate **Movie watchlist** and **TV watchlist** rows, open **Skin settings → Configure shortcuts → Customize my list hub**.
