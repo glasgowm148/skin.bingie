@@ -1,5 +1,7 @@
 # Bingie Experience for Kodi 22 Piers
 
+**Version 2.1.0.19 beta** is an unpublished build (`skin.bingie-2.1.0.19.zip`). The links below point to the current releases.
+
 **Version 2.1.0.18 beta** · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.18) · [Screenshots](#what-weve-added) · [CoreELEC checklist](docs/piers.md#coreelec-checklist) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1)
 
 This Netflix-style skin for Kodi 22 uses **Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, use the [stable repository](https://github.com/glasgowm148/skin.bingie#install).

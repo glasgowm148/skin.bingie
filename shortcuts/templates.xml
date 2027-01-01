@@ -68,6 +68,9 @@
     </propertyGroups>
 
     <includes>
+        <include name="networkRow">
+            <include condition="Skin.HasSetting(BingieStreamingNetworks)">BingieStreamingNetworks</include>
+        </include>
         <include name="hubRow">
             <include content="widget_header_multi">
                 <param name="widgetid" value="$MATH[base + index]" />
@@ -156,6 +159,7 @@
         <propertyGroup content="rowDisplay" />
         <controls>
             <skinshortcuts include="hubRow" />
+            <skinshortcuts include="networkRow" condition="index=1" />
         </controls>
     </template>
 

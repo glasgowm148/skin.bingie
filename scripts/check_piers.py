@@ -137,7 +137,13 @@ def check_defaults(path, *, wait=False):
         expected = [str(first + n) for n in range(count)]
         require([item['widgetid'] for item in items] == [h['widgetid'] for h in headers] == expected,
                 f'Wrong control IDs or row count for {name}')
-        order = [node.get('content') for node in output['skinshortcuts-template-' + name].findall('include')]
+        controls = output['skinshortcuts-template-' + name].findall('include')
+        if name == 'tvshowhub':
+            networks = controls.pop(2)
+            require(networks.text == 'BingieStreamingNetworks'
+                    and networks.get('condition') == 'Skin.HasSetting(BingieStreamingNetworks)',
+                    'Networks must appear once, after the first TV row, with a per-profile switch')
+        order = [node.get('content') for node in controls]
         require(order == ['widget_header_multi', 'widget_base'] * count, f'Heading must precede each row in {name}')
         for item, header in zip(items, headers):
             require(item['widgetName'] == header['widgetName'] and item['widgetPath'], name)

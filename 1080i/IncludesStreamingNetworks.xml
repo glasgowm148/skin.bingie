@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- The TV hub reserves 6051 onwards for user widgets. Render these shortcuts
+         locally, so browsing across the row never fetches twelve catalogues. -->
+    <include name="BingieStreamingNetworks">
+        <include content="widget_header_multi">
+            <param name="widgetid" value="6050" />
+            <param name="widgetName" value="$LOCALIZE[31620]" />
+        </include>
+        <control type="fixedlist" id="6050">
+            <orientation>horizontal</orientation>
+            <width>100%</width>
+            <height>341</height>
+            <include>ScrollTime</include>
+            <include content="WidgetBaseBingieIncludes">
+                <param name="widgetid" value="6050" />
+            </include>
+            <include>WidgetsBaseAnimation</include>
+            <onfocus>ClearProperty(Animation,home)</onfocus>
+            <itemlayout width="292" height="339">
+                <include>BingieNetworkCard</include>
+            </itemlayout>
+            <focusedlayout width="292" height="339">
+                <control type="group">
+                    <include content="left">
+                        <param name="left" value="bingie_no_circular_posx" />
+                    </include>
+                    <control type="image">
+                        <visible>Control.HasFocus(6050)</visible>
+                        <width>284</width>
+                        <height>284</height>
+                        <texture colordiffuse="ffffffff">colors/color_white.png</texture>
+                    </control>
+                </control>
+                <include>BingieNetworkCard</include>
+            </focusedlayout>
+            <content>
+                <item>
+                    <label>AMC+</label>
+                    <icon>resource://resource.images.studios.coloured/amc+.png</icon>
+                    <property name="tileColor">ff143038</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=amc-moco&amp;list_name=AMC%2B&amp;plugin_category=AMC%2B&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Apple TV+</label>
+                    <icon>resource://resource.images.studios.coloured/apple tv+.png</icon>
+                    <property name="tileColor">ff22252c</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=apple-tv&amp;list_name=Apple%20TV%2B&amp;plugin_category=Apple%20TV%2B&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Crunchyroll</label>
+                    <icon>resource://resource.images.studios.coloured/crunchyroll.png</icon>
+                    <property name="tileColor">ff361d15</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=chelz866&amp;list_slug=crunchyroll&amp;list_name=Crunchyroll&amp;plugin_category=Crunchyroll&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Disney+</label>
+                    <icon>resource://resource.images.studios.coloured/disney+.png</icon>
+                    <property name="tileColor">ff102753</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=disney-22399275&amp;list_name=Disney%2B&amp;plugin_category=Disney%2B&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>HBO</label>
+                    <icon>resource://resource.images.studios.coloured/hbo.png</icon>
+                    <property name="tileColor">ff231934</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=hbo-moco&amp;list_name=HBO&amp;plugin_category=HBO&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Hulu</label>
+                    <icon>resource://resource.images.studios.coloured/hulu.png</icon>
+                    <property name="tileColor">ff112c25</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=hulu&amp;list_name=Hulu&amp;plugin_category=Hulu&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>MGM+</label>
+                    <icon>resource://resource.images.studios.coloured/mgm+.png</icon>
+                    <property name="tileColor">ff282522</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=mgm-moco&amp;list_name=MGM%2B&amp;plugin_category=MGM%2B&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Netflix</label>
+                    <icon>resource://resource.images.studios.coloured/netflix.png</icon>
+                    <property name="tileColor">ff270e14</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=netflix&amp;list_name=Netflix&amp;plugin_category=Netflix&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Paramount+</label>
+                    <icon>resource://resource.images.studios.coloured/paramount+.png</icon>
+                    <property name="tileColor">ff10284c</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=paramount&amp;list_name=Paramount%2B&amp;plugin_category=Paramount%2B&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Peacock</label>
+                    <icon>resource://resource.images.studios.coloured/peacock.png</icon>
+                    <property name="tileColor">ff18272d</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=alaxkouad&amp;list_slug=peacock-tv-shows&amp;list_name=Peacock&amp;plugin_category=Peacock&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Prime Video</label>
+                    <icon>resource://resource.images.studios.coloured/prime video.png</icon>
+                    <property name="tileColor">ff102637</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=adamosborne01&amp;list_slug=amazon&amp;list_name=Prime%20Video&amp;plugin_category=Prime%20Video&amp;tmdb_type=both",return)</onclick>
+                </item>
+                <item>
+                    <label>Starz</label>
+                    <icon>resource://resource.images.studios.coloured/starz.png</icon>
+                    <property name="tileColor">ff27202f</property>
+                    <onclick>ActivateWindow(Videos,"plugin://plugin.video.tmdb.bingie.helper/?info=trakt_userlist&amp;user_slug=bigmoco&amp;list_slug=starz-moco&amp;list_name=Starz&amp;plugin_category=Starz&amp;tmdb_type=both",return)</onclick>
+                </item>
+            </content>
+        </control>
+    </include>
+
+    <include name="BingieNetworkCard">
+        <control type="group">
+            <include content="left">
+                <param name="left" value="bingie_no_circular_posx"/>
+            </include>
+            <control type="image">
+                <left>6</left>
+                <top>6</top>
+                <width>272</width>
+                <height>272</height>
+                <texture colordiffuse="$INFO[ListItem.Property(tileColor)]">colors/color_white.png</texture>
+            </control>
+            <control type="image">
+                <left>35</left>
+                <top>42</top>
+                <width>214</width>
+                <height>200</height>
+                <aspectratio>keep</aspectratio>
+                <texture>$INFO[ListItem.Icon]</texture>
+            </control>
+            <control type="label">
+                <top>285</top>
+                <width>284</width>
+                <height>48</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Reg26</font>
+                <textcolor>$INFO[Skin.String(TagOverlaysTextColor)]</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+        </control>
+    </include>
+</includes>
