@@ -2565,3 +2565,27 @@ msgstr ""
 msgctxt "#31626"
 msgid "Recommended movies"
 msgstr ""
+
+msgctxt "#31627"
+msgid "Recommended TV shows"
+msgstr ""
+
+msgctxt "#31628"
+msgid "Recently watched TV shows"
+msgstr ""
+
+msgctxt "#31629"
+msgid "Your movie watchlist"
+msgstr ""
+
+msgctxt "#31630"
+msgid "Your TV watchlist"
+msgstr ""
+
+msgctxt "#31631"
+msgid "Recently watched movies"
+msgstr ""
+
+msgctxt "#31632"
+msgid "Show personal Trakt rows on Home, TV Shows and Movies"
+msgstr ""

@@ -29,7 +29,7 @@ class StarterTests(unittest.TestCase):
 
     def test_public_networks_are_local_cards_and_only_open_on_select(self):
         controls = ET.parse(XML / 'IncludesStreamingNetworks.xml')
-        cards = controls.findall(".//control[@id='6050']/content/item")
+        cards = controls.findall(".//control[@id='6051']/content/item")
         self.assertEqual([c.findtext('label') for c in cards], [
             'AMC+', 'Apple TV+', 'Crunchyroll', 'Disney+', 'HBO', 'Hulu', 'MGM+', 'Netflix',
             'Paramount+', 'Peacock', 'Prime Video', 'Starz'])
@@ -62,7 +62,8 @@ class StarterTests(unittest.TestCase):
         self.assertEqual(paths.findtext("expression[@name='BingieStarterOnline']"),
                          'Skin.HasSetting(BingieStarterRows) + !Library.HasContent(Movies) + !Library.HasContent(TVShows)')
         self.assertEqual(paths.findtext("expression[@name='BingieStarterTrakt']"),
-                         '$EXP[BingieStarterOnline] + !String.IsEmpty(Window(Home).Property(TMDbBingieHelper.TraktIsAuth))')
+                         '$EXP[BingieStarterOnline] + !Skin.HasSetting(BingieHideTraktRows) '
+                         '+ !String.IsEmpty(Window(Home).Property(TMDbBingieHelper.TraktIsAuth))')
         variables = {v.get('name'): v for v in paths.findall('variable')}
         public = '$EXP[BingieStarterOnline]'
         personal = '$EXP[BingieStarterTrakt]'

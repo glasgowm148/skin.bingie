@@ -433,10 +433,11 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[19]">19</property>
             <property name="widgetid">20</property>       
         <controls>           
+            <!-- Skin Shortcuts v2 inserts these controls in reverse. The focus fade expects increasing IDs. -->
             <include condition="$PYTHON['true' if widgetPath and int(widgetid) == 1 else 'false'] + Skin.HasSetting(BingieStreamingNetworks)">BingieStreamingNetworks</include>
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
-                <param name="widgetid" value="$PYTHON[int(widgetid) + 6050]" />
+                <param name="widgetid" value="$PYTHON[6050 if int(widgetid) == 1 else int(widgetid) + 6050]" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />
 				<param name="width" value="$SKINSHORTCUTS[width]" />
@@ -452,7 +453,7 @@
                 <param name="widgetLimit" value="$SKINSHORTCUTS[widgetLimit]" />
             </include>
 			<include content="widget_header_multi" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="widgetid" value="$PYTHON[int(widgetid) + 6050]" />
+                <param name="widgetid" value="$PYTHON[6050 if int(widgetid) == 1 else int(widgetid) + 6050]" />
                 <param name="submenuid" value="$SKINSHORTCUTS[submenuid]" />
                 <param name="widgetName" value="$SKINSHORTCUTS[widgetName]" />
             </include>			

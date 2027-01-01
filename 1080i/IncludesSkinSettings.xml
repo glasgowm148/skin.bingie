@@ -1917,6 +1917,13 @@
             <onclick>Skin.ToggleSetting(BingieStreamingNetworks)</onclick>
             <selected>Skin.HasSetting(BingieStreamingNetworks)</selected>
         </control>
+        <control type="radiobutton" id="31632">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31632]</label>
+            <visible>$EXP[BingieStarterOnline] + !String.IsEmpty(Window(Home).Property(TMDbBingieHelper.TraktIsAuth))</visible>
+            <onclick>Skin.ToggleSetting(BingieHideTraktRows)</onclick>
+            <selected>!Skin.HasSetting(BingieHideTraktRows)</selected>
+        </control>
         <include content="SkinSettings_ActionButton">
             <param name="id" value="31506" />
             <param name="label" value="31506" />
