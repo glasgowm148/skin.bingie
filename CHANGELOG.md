@@ -1,5 +1,11 @@
 # Changes
 
+## 2.0.2.31 — 2027-01-01
+
+- New profiles get **Streaming Networks** under **Shows**. Existing users can turn it on in **Skin settings → Configure shortcuts**. The 12 local logos open public lists through TMDb Bingie Helper.
+- New profiles start with poster rows, ratings and studio logos, with Spotlight off. Home shows new releases first when there is no Kodi video library.
+- With Trakt connected in TMDb Bingie Helper, new online profiles get progress, watchlists, recommendations and history. Turn personal rows off in **Configure shortcuts** to use public rows alone.
+
 ## 2.0.2.30 — 2027-01-01
 
 - In **Bingie Poster**, press **Left** from the first column and turn on **Hide sort button**. The header has its own switch. You can still sort from the side menu.
