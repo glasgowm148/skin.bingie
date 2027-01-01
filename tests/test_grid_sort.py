@@ -29,7 +29,20 @@ class GridSortTests(unittest.TestCase):
         with patch.dict(sys.modules, xbmc=self.kodi, xbmcgui=self.gui), patch.object(sys, 'argv', ['grid_sort.py', *args]):
             runpy.run_path(str(ROOT / 'extras/grid_sort.py'), run_name='__main__')
 
-    def test_show_info_is_opt_in_and_only_intercepts_helper_series_in_the_sorted_grid(self):
+    def test_show_info_is_initialised_only_before_the_first_setup(self):
+        defaults = ET.parse(ROOT / '1080i/IncludesDefaultSkinSettings.xml')
+        actions = defaults.findall("include[@name='DefaultSkinSettingsValues']/onload")
+        enable, = (n for n in actions if n.text == 'Skin.SetBool(Bingie_TVShowInfo)')
+        done, = (n for n in actions if n.text == 'Skin.SetBool(HomeMenuDefaults46)')
+        self.assertLess(actions.index(enable), actions.index(done))
+        # A disabled switch and an unset one both read as false in Kodi.
+        self.assertEqual(set(enable.get('condition').split(' + ')), {
+            '!Skin.HasSetting(HomeMenuDefaults46)',
+            '!Skin.HasSetting(BingieFirstStartupDone)',
+            '!Skin.HasSetting(BingieSecondStartupDone)',
+        })
+
+    def test_show_info_switch_only_intercepts_helper_series_in_the_sorted_grid(self):
         settings = ET.parse(ROOT / '1080i/IncludesSkinSettings.xml')
         option = settings.find("include[@name='Video_Info_Dialog_Settings']/control[@id='31599']")
         self.assertEqual(option.findtext('onclick'), 'Skin.ToggleSetting(Bingie_TVShowInfo)')

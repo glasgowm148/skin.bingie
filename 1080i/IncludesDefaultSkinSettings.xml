@@ -39,6 +39,8 @@
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(ShowInformationBypass)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(MovieDetailsHome)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(UseBingieInfoDialog)</onload>
+	<!-- Older profiles can have completed setup without the current defaults marker. -->
+	<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieSecondStartupDone)">Skin.SetBool(Bingie_TVShowInfo)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(ForceVideoPlaybackStop)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetBool(AutoCloseVideoOSD)</onload>
 	<onload condition="!Skin.HasSetting(HomeMenuDefaults46)">Skin.SetString(WidgetsGlobalLimit,25)</onload>

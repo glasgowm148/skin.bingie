@@ -1,5 +1,7 @@
 # Bingie Experience
 
+**Version 2.0.2.28 beta** is an unpublished build (`skin.bingie-2.0.2.28.zip`). The install links below point to the current release.
+
 An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, with improvements to everyday TV navigation, trailer previews and playback.
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
@@ -21,7 +23,7 @@ Use the repository for a fresh install or automatic updates. The skin ZIP alone 
 
 ## What we've added
 
-**[Open TV show information](docs/getting-started.md#open-tv-show-information)** · In **Skin settings → Video info dialog**, choose whether selecting a series in TMDb Bingie Helper opens its overview or its seasons.
+**[Open TV show information](docs/getting-started.md#open-tv-show-information)** · New profiles open the show overview first in TMDb Bingie Helper. Updates keep your current behaviour. You can change it in **Skin settings → Video info dialog**.
 
 **[Sort the poster grid](docs/getting-started.md#sort-a-poster-grid)** — Open **View more** and press **Up** from the top row. Choose **Highest rated** in the menu on the left. **Sort all** ranks the full list. **Sort page** only changes the current page.
 
