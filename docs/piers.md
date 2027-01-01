@@ -29,9 +29,11 @@ This works without Bingie Companion or Kodi Manager. Your video add-on may need 
 
 ## Open TV show information
 
-Turn on **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper** to see a series overview with one click. Choose **More Episodes** to browse seasons and episodes. Press **Back** to return to the poster you selected.
+New Bingie profiles open the show overview when you select a series in **TMDb Bingie Helper**. Choose **More Episodes** (**Episodes** in the alternative layout) to browse seasons and episodes. Press **Back** to return to the selected poster.
 
-This option is off by default. It applies to TV show folders in **TMDb Bingie Helper** (1.0.3.3 or later), including the sorted poster grid. The helper’s **Browse** action, Home widgets and other add-ons keep their own click behaviour.
+Upgrading keeps your current behaviour. To change it, go to **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper**. Turn it off to go straight to seasons.
+
+This works in regular and sorted grids with **TMDb Bingie Helper 1.0.3.3** or later. Home widgets, the helper’s **Browse** action and other add-ons keep their own click behaviour.
 
 If the switch has no effect, check **Add-ons → My add-ons → Video add-ons → TMDb Bingie Helper → Versions**. Choose the Bingie Experience version for your Kodi release, then reopen the TV list.
 

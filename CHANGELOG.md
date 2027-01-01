@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.16 beta for Kodi 22 Piers
+
+- New Bingie profiles open TV show information on the first click in TMDb Bingie Helper. Existing profiles keep their current behaviour, even if you’ve never touched the switch.
+- To go straight to seasons, turn off **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper**.
+
 ## 2.1.0.15 beta for Kodi 22 Piers
 
 - Turn on **Skin settings → Video info dialog → Open TV show information in TMDb Bingie Helper** to see a series overview with one click. Choose **More Episodes** to browse seasons and episodes.
