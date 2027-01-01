@@ -1,5 +1,7 @@
 # Bingie Experience
 
+**Version 2.0.2.29 beta** is an unpublished build (`skin.bingie-2.0.2.29.zip`). The install links below point to the current release.
+
 An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, with improvements to everyday TV navigation, trailer previews and playback.
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
@@ -71,7 +73,7 @@ Keep Kodi's official repository enabled for Skin Shortcuts, Studio Icons and Aut
 
 **Why do some versions end in `+repo.1`?** Older repository builds lowered two minimum dependency versions to accept Kodi’s official packages. The current Omega and Piers ZIPs already accept them and match the downloads on GitHub.
 
-**Optional extras.** Choose **Program add-ons → Bingie Companion** in the same repository for guide controls and profile-local widgets. [Android voice search](https://github.com/glasgowm148/bingie-companion#voice-search) also needs the separate Android app and Kodi Manager. Typed search works without them.
+**Optional extras.** Open [Skin settings → Companion setup](docs/getting-started.md#optional-companions) to install Bingie Companion, Kodi Manager or both from the same source. You can skip this step. For [Android voice search](https://glasgowm148.github.io/skin.bingie/voice/), scan the QR code and install the separate TV app through Android.
 
 The skin does not configure accounts, playlists, EPG services, providers or personal layouts.
 

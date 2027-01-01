@@ -7,4 +7,32 @@
     </variable>
     <expression name="KM_HasNavigation">System.AddonIsEnabled(script.kodi.live.tv) | System.AddonIsEnabled(script.bingie.companion)</expression>
     <expression name="KM_VoiceAvailable">System.Platform.Android + Skin.HasSetting(KM_EnableVoiceSearch) + System.AddonIsEnabled(script.bingie.companion)</expression>
+
+    <expression name="CompanionsReady">System.AddonIsEnabled(script.bingie.companion) + System.AddonIsEnabled(service.kodi.addonadmin)</expression>
+    <variable name="CompanionSetupAction">
+        <value condition="$EXP[CompanionsReady]">$LOCALIZE[31604]</value>
+        <value condition="System.HasAddon(script.bingie.companion) | System.HasAddon(service.kodi.addonadmin)">$LOCALIZE[31603]</value>
+        <value>$LOCALIZE[31602]</value>
+    </variable>
+    <variable name="CompanionAction">
+        <value condition="System.AddonIsEnabled(script.bingie.companion)">$LOCALIZE[31607]</value>
+        <value condition="System.HasAddon(script.bingie.companion)">$LOCALIZE[31606]</value>
+        <value>$LOCALIZE[31605]</value>
+    </variable>
+    <variable name="ManagerAction">
+        <value condition="System.AddonIsEnabled(service.kodi.addonadmin)">$LOCALIZE[31610]</value>
+        <value condition="System.HasAddon(service.kodi.addonadmin)">$LOCALIZE[31609]</value>
+        <value>$LOCALIZE[31608]</value>
+    </variable>
+    <include name="CompanionSetupButton">
+        <width>966</width><height>86</height>
+        <align>left</align><textoffsetx>32</textoffsetx><font>Bold30</font>
+        <textcolor>FFFFFFFF</textcolor><focusedcolor>FF111215</focusedcolor>
+        <texturefocus border="10" colordiffuse="FFFFFFFF">diffuse/panel.png</texturefocus>
+        <texturenofocus border="10" colordiffuse="FF2A2C33">diffuse/panel.png</texturenofocus>
+    </include>
+    <include name="CompanionSetupHint">
+        <width>966</width><height>42</height>
+        <font>Reg26</font><textcolor>FFD4D5DB</textcolor>
+    </include>
 </includes>

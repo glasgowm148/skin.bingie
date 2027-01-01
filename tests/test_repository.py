@@ -60,6 +60,23 @@ class RepositoryTest(unittest.TestCase):
         pin.start()
         self.addCleanup(pin.stop)
 
+        manager = io.BytesIO()
+        with ZipFile(manager, 'w') as archive:
+            archive.writestr(f'{repo.MANAGER_ID}/addon.xml', f"""
+                <addon id="{repo.MANAGER_ID}" version="{repo.MANAGER_VERSION}">
+                  <extension point="xbmc.service" library="resources/lib/service.py"/>
+                  <extension point="xbmc.python.pluginsource"><provides>video</provides></extension>
+                  <extension point="xbmc.addon.metadata"><assets><icon>resources/icon.png</icon></assets></extension>
+                </addon>""")
+            archive.writestr(f'{repo.MANAGER_ID}/resources/lib/service.py', b'')
+            archive.writestr(f'{repo.MANAGER_ID}/resources/icon.png', b'Manager icon')
+        self.files[repo.MANAGER_URL] = manager.getvalue()
+        self.files[repo.VOICE_URL] = b'Android app'
+        for key, url in (('MANAGER_SHA256', repo.MANAGER_URL), ('VOICE_SHA256', repo.VOICE_URL)):
+            pin = patch.object(repo, key, hashlib.sha256(self.files[url]).hexdigest())
+            pin.start()
+            self.addCleanup(pin.stop)
+
         helper = io.BytesIO()
         with ZipFile(helper, 'w') as archive:
             archive.writestr(f'{repo.TMDB_ID}/addon.xml', f"""
@@ -154,7 +171,13 @@ class RepositoryTest(unittest.TestCase):
             self.assertEqual(dirs[0].findtext('hashes'), 'sha256')
             data = site / dirs[0].findtext('datadir').removeprefix(repo.SITE)
             addons = ET.parse(data / 'addons.xml').getroot()
-            self.assertEqual([a.get('id') for a in addons], [channel.repo_id, 'skin.bingie', repo.COMPANION_ID, repo.TMDB_ID])
+            self.assertEqual([a.get('id') for a in addons], [
+                channel.repo_id, 'skin.bingie', repo.COMPANION_ID, repo.TMDB_ID, repo.MANAGER_ID])
+            self.assertEqual(addons[4].get('version'), repo.MANAGER_VERSION)
+            self.assertEqual((data / repo.MANAGER_ID / 'resources/icon.png').read_bytes(), b'Manager icon')
+            self.assertIsNone(addons[1].find(f"requires/import[@addon='{repo.MANAGER_ID}']"))
+            self.assertIn('Skin settings → Companion setup', listing)
+            self.assertIn('Services → Kodi Manager', listing)
             self.assertNotIn(repo.TMDB_ID, repo.HELPERS)
             self.assertEqual(addons[3].get('version'), repo.TMDB_VERSION)
             prior = data / repo.TMDB_ID / f'{repo.TMDB_ID}-{repo.TMDB_PREVIOUS}.zip'
@@ -230,6 +253,28 @@ class RepositoryTest(unittest.TestCase):
         other.mkdir()
         with self.assertRaisesRegex(ValueError, 'Companion checksum'):
             repo.companion(other, self.fetch)
+
+    def test_voice_download_is_separate_from_the_repository_installers(self):
+        site = self.base / 'site'
+        repo.build(self.releases, site, self.fetch)
+        self.assertIn('<a href="voice/">voice/</a>', (site / 'index.html').read_text())
+        self.assertIn(f'href="{repo.SITE}voice/"', (site / 'kodi-22-beta/index.html').read_text())
+        page = (site / 'voice/index.html').read_text()
+        self.assertIn(f'<a href="{repo.VOICE_FILE}">{repo.VOICE_FILE}</a>', page)
+        self.assertIn(repo.VOICE_SHA256, page)
+        self.assertEqual((site / 'voice' / repo.VOICE_FILE).read_bytes(), self.files[repo.VOICE_URL])
+        self.assertEqual(list((site / 'voice').glob('*.zip')), [])
+
+    def test_rejects_wrong_manager_or_unverified_downloads(self):
+        with patch.object(repo, 'MANAGER_VERSION', '1.0.0'):
+            with self.assertRaisesRegex(ValueError, 'Manager manifest'):
+                repo.manager(self.base, self.fetch)
+        for func, url in ((repo.manager, repo.MANAGER_URL), (repo.voice, repo.VOICE_URL)):
+            dest = self.base / func.__name__
+            dest.mkdir()
+            self.files[url] += b'changed'
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                func(dest, self.fetch)
 
     def test_rejects_corrupt_helper_for_a_cached_index(self):
         self.files[repo.TMDB_PREVIOUS_URL] += b'corrupt'

@@ -9,6 +9,12 @@
             <include condition="!Window.IsActive(Custom_1105_SkinSettings.xml)">SkinSettings_MenuButtonLarge</include>
             <include condition="Window.IsActive(Custom_1105_SkinSettings.xml)">SkinSettings_MenuButtonSmall</include>
         </control>
+        <control type="button" id="11740">
+            <label>$LOCALIZE[31600]</label>
+            <onclick>ActivateWindow(1174)</onclick>
+            <include condition="!Window.IsActive(Custom_1105_SkinSettings.xml)">SkinSettings_MenuButtonLarge</include>
+            <include condition="Window.IsActive(Custom_1105_SkinSettings.xml)">SkinSettings_MenuButtonSmall</include>
+        </control>
         <!-- Homescreen Layout -->
         <control type="togglebutton" id="12">
             <label>$LOCALIZE[31115]</label>

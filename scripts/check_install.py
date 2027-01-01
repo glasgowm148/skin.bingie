@@ -1,4 +1,4 @@
-"""Walk the published File Manager sources in a fresh Kodi on a disposable Linux runner.
+"""Walk the published File Manager source in a fresh Kodi on a disposable Linux runner.
 
 The render fixture skips onboarding and supplies synthetic dependencies. This test
 leaves the welcome screens enabled, uses only the published ZIPs, and checks the
@@ -18,14 +18,11 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from build_repository import COMPANION_ID, OMEGA, PIERS, SITE
+from build_repository import COMPANION_ID, MANAGER_ID, OMEGA, PIERS, SITE
 from kodi_render import JsonRpc, eventserver_builtin as builtin, write_profile, write_settings
 
 HOME = Path.home() / '.var/app/tv.kodi.Kodi/data'
 USERDATA = HOME / 'userdata'
-MANAGER = 'service.kodi.addonadmin'
-MANAGER_REPO = 'repository.kodi-manager'
-SOURCES = {'Bingie': SITE, 'Manager': 'https://glasgowm148.github.io/kodi-manager/'}
 rpc = JsonRpc(timeout=15).call
 
 
@@ -48,14 +45,13 @@ def setup():
         raise SystemExit('Use a new GitHub Actions runner without a Kodi profile.')
     write_profile(HOME)
     (USERDATA / 'addon_data/skin.bingie/settings.xml').unlink()
-    write_settings(USERDATA / 'guisettings.xml', {'general.addonupdates': '0'})
+    write_settings(USERDATA / 'guisettings.xml', {'general.addonupdates': '0', 'addons.unknownsources': 'true'})
     sources = ET.Element('sources')
     files = ET.SubElement(sources, 'files')
-    for name, url in SOURCES.items():
-        source = ET.SubElement(files, 'source')
-        ET.SubElement(source, 'name').text = name
-        ET.SubElement(source, 'path', pathversion='1').text = url
-        ET.SubElement(source, 'allowsharing').text = 'false'
+    source = ET.SubElement(files, 'source')
+    ET.SubElement(source, 'name').text = 'Bingie'
+    ET.SubElement(source, 'path', pathversion='1').text = SITE
+    ET.SubElement(source, 'allowsharing').text = 'false'
     ET.ElementTree(sources).write(USERDATA / 'sources.xml')
 
 
@@ -97,10 +93,10 @@ def choose(name):
     raise AssertionError(f'{name} missing from Kodi window {window()}, last item {values["ListItem.Label"]!r}')
 
 
-def repository(source, addon, filename, folder=''):
+def repository(addon, filename, folder=''):
     builtin('InstallFromZip')
     time.sleep(1)
-    choose(source)
+    choose('Bingie')
     if folder:
         choose(folder)
     choose(filename)
@@ -235,7 +231,7 @@ def check_manager(version):
             return error.code, None
 
     wait(lambda: request('/api/status')[0] == 401, 'Manager must require sign-in')
-    settings = USERDATA / 'addon_data' / MANAGER / 'settings.xml'
+    settings = USERDATA / 'addon_data' / MANAGER_ID / 'settings.xml'
     token = ET.parse(settings).findtext("./setting[@id='auth_token']")
     assert token
     nonce = secrets.token_hex(32)
@@ -247,6 +243,40 @@ def check_manager(version):
     assert status['allow_lan'] is False and status['write_enabled'] is False
     assert request('/api/search/voice', credential=token, payload={'query': 'test'})[0] == 403
     print('Manager identity, sign-in and read-only defaults passed')
+
+
+def open_setup():
+    builtin('ActivateWindow(SkinSettings)')
+    wait(lambda: focused(11710) or focused(11740), 'Skin settings menu')
+    if focused(11710):
+        press('Down')
+    assert focused(11740), 'Cannot reach Companion setup'
+    press()
+    wait(lambda: window() == 11174 and focused(11), 'Open Companion setup')
+
+
+def check_pair(origin, index):
+    for key in (COMPANION_ID, MANAGER_ID):
+        assert installed(key) == [(1, origin)], f'Unexpected origin for {key}'
+        assert ET.parse(HOME / 'addons' / key / 'addon.xml').getroot().get('version') == index[key]
+    check_manager(index[MANAGER_ID])
+
+
+def check_setup(origin, index):
+    open_setup()
+    press()
+    wait(lambda: window() == 10100, 'First install prompt')
+    press('Back')
+    wait(lambda: window() == 11174, 'Cancel first install')
+    assert not installed(COMPANION_ID) and not installed(MANAGER_ID)
+    assert focused(11)
+    press()
+    confirm()
+    wait(lambda: installed(COMPANION_ID), 'Install Bingie Companion')
+    confirm()
+    wait(lambda: installed(MANAGER_ID) and window() == 11174, 'Install Kodi Manager')
+    check_pair(origin, index)
+    press('Back')
 
 
 def run(channel, branch):
@@ -262,25 +292,22 @@ def run(channel, branch):
             assert version['major'] == (21 if channel == OMEGA else 22)
             time.sleep(4)
             if first_start:
-                manager = repository('Manager', MANAGER_REPO, MANAGER_REPO + '.zip')
-                check_listings(MANAGER_REPO, ('Services', 'Kodi Manager'))
-                install(MANAGER, MANAGER_REPO, manager)
-                check_manager(manager[MANAGER])
                 installer = channel.repo_id + '-1.0.0.zip'
-                index = repository('Bingie', channel.repo_id, installer, channel.folder)
+                index = repository(channel.repo_id, installer, channel.folder)
                 check_listings(channel.repo_id, ('Program add-ons', 'Bingie Companion'),
+                               ('Services', 'Kodi Manager'),
                                ('Look and feel', 'Skin', 'Bingie Experience'))
-                install(COMPANION_ID, channel.repo_id, index)
                 wait(lambda: query('SELECT version FROM addons WHERE addonID=?', 'script.skinshortcuts'),
                      'Kodi repository has no Skin Shortcuts', 100)
                 install('skin.bingie', channel.repo_id, index)
                 assert installed('script.skinshortcuts') == [(1, 'repository.xbmc.org')]
                 onboard()
+                assert not installed(COMPANION_ID) and not installed(MANAGER_ID)
+                check_setup(channel.repo_id, index)
             else:
                 wait(menu_loaded, 'Home menu failed to return after restart', 90)
                 assert installed('skin.bingie') == [(1, channel.repo_id)]
-                assert installed(COMPANION_ID) == [(1, channel.repo_id)]
-                check_manager(manager[MANAGER])
+                check_pair(channel.repo_id, index)
                 print('Restart verified')
         finally:
             try:

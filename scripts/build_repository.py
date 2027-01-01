@@ -22,6 +22,15 @@ COMPANION_VERSION = '0.1.4'
 COMPANION_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
                  f'v{COMPANION_VERSION}/{COMPANION_ID}-{COMPANION_VERSION}.zip')
 COMPANION_SHA256 = '5fa8fb93484fd757105d06dd904018e4006b8c868563b03676427283e92e0cd5'
+MANAGER_ID = 'service.kodi.addonadmin'
+MANAGER_VERSION = '0.7.45'
+MANAGER_URL = ('https://github.com/glasgowm148/kodi-manager/releases/download/'
+               f'v{MANAGER_VERSION}/{MANAGER_ID}-{MANAGER_VERSION}.zip')
+MANAGER_SHA256 = '79cd44fc01fd6137da92af13cce29c3a3e7063224c74ce4982de20adc0051ffb'
+VOICE_FILE = 'kodivoice-0.1.2.apk'
+VOICE_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
+             f'v{COMPANION_VERSION}/{VOICE_FILE}')
+VOICE_SHA256 = 'cc314db77ed3182b088759767cd701874ef4225c2ef67476ec51d91549df1772'
 TMDB_ID = 'plugin.video.tmdb.bingie.helper'
 TMDB_VERSION = '1.0.3.3'
 TMDB_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
@@ -175,46 +184,65 @@ def for_kodi(folder, manifest):
     return manifest
 
 
-def companion(feed, fetch):
-    """Offer the reviewed Kodi helper separately. Never install it with the skin."""
-    folder = feed / COMPANION_ID
+def addon(feed, fetch, key, version, url, digest, name, required=()):
+    """Publish the original reviewed ZIP and only its declared artwork."""
+    folder = feed / key
     folder.mkdir()
-    package = folder / f'{COMPANION_ID}-{COMPANION_VERSION}.zip'
-    fetch(COMPANION_URL, package)
-    if checksum(package) != COMPANION_SHA256:
-        raise ValueError('Unexpected Bingie Companion checksum')
+    package = folder / f'{key}-{version}.zip'
+    fetch(url, package)
+    if checksum(package) != digest:
+        raise ValueError(f'Unexpected {name} checksum')
     with ZipFile(package) as archive:
-        manifest = ET.fromstring(archive.read(f'{COMPANION_ID}/addon.xml'))
-        if (manifest.get('id') != COMPANION_ID or manifest.get('version') != COMPANION_VERSION
-                or manifest.findtext("./extension[@point='xbmc.python.pluginsource']/provides") != 'video'):
-            raise ValueError('Unexpected Bingie Companion manifest')
+        manifest = ET.fromstring(archive.read(f'{key}/addon.xml'))
+        if (manifest.get('id') != key or manifest.get('version') != version
+                or manifest.findtext("./extension[@point='xbmc.python.pluginsource']/provides") != 'video'
+                or any(f'{key}/{module}' not in archive.namelist() for module in required)):
+            raise ValueError(f'Unexpected {name} manifest or missing module')
+        for asset in manifest.findall("./extension[@point='xbmc.addon.metadata']/assets/*"):
+            path = asset.text
+            if not path or Path(path).is_absolute() or '..' in Path(path).parts or '\\' in path:
+                raise ValueError('Invalid artwork path')
+            dest = folder / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(archive.read(f'{key}/{path}'))
     write_hash(package)
     return manifest
 
 
+def companion(feed, fetch):
+    return addon(feed, fetch, COMPANION_ID, COMPANION_VERSION, COMPANION_URL,
+                 COMPANION_SHA256, 'Bingie Companion')
+
+
+def manager(feed, fetch):
+    entry = 'resources/lib/service.py'
+    manifest = addon(feed, fetch, MANAGER_ID, MANAGER_VERSION, MANAGER_URL,
+                     MANAGER_SHA256, 'Kodi Manager', (entry,))
+    if manifest.find(f"./extension[@point='xbmc.service'][@library='{entry}']") is None:
+        raise ValueError('Missing Kodi Manager service')
+    return manifest
+
+
+def voice(site, fetch):
+    """Expose the signed Android download outside Kodi's add-on indexes."""
+    folder = site / 'voice'
+    folder.mkdir()
+    package = folder / VOICE_FILE
+    fetch(VOICE_URL, package)
+    if checksum(package) != VOICE_SHA256:
+        raise ValueError('Unexpected Android voice app checksum')
+    write_hash(package)
+    page = Template((ROOT / 'repository/voice.html').read_text(encoding='utf-8'))
+    (folder / 'index.html').write_text(page.substitute(FILE=VOICE_FILE, SHA256=VOICE_SHA256),
+                                       encoding='utf-8')
+
+
 def tmdb_helper(feed, fetch):
     """Use the same repository ID so a 1.0.3 install can update in place."""
+    modules = [f'resources/tmdbbingiehelper/lib/items/{module}.py'
+               for module in ('grid_order', 'tv_info')]
+    manifest = addon(feed, fetch, TMDB_ID, TMDB_VERSION, TMDB_URL, TMDB_SHA256, 'TMDb helper', modules)
     folder = feed / TMDB_ID
-    folder.mkdir()
-    package = folder / f'{TMDB_ID}-{TMDB_VERSION}.zip'
-    fetch(TMDB_URL, package)
-    if checksum(package) != TMDB_SHA256:
-        raise ValueError('Unexpected TMDb helper checksum')
-    with ZipFile(package) as archive:
-        manifest = ET.fromstring(archive.read(f'{TMDB_ID}/addon.xml'))
-        if (manifest.get('id') != TMDB_ID or manifest.get('version') != TMDB_VERSION
-                or manifest.findtext("./extension[@point='xbmc.python.pluginsource']/provides") != 'video'
-                or any(f'{TMDB_ID}/resources/tmdbbingiehelper/lib/items/{module}.py' not in archive.namelist()
-                       for module in ('grid_order', 'tv_info'))):
-            raise ValueError('Unexpected TMDb helper manifest or missing Bingie module')
-        for asset in manifest.findall(".//assets/*"):
-            name = asset.text
-            if not name or Path(name).is_absolute() or '..' in Path(name).parts:
-                raise ValueError('Invalid helper artwork path')
-            path = folder / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(archive.read(f'{TMDB_ID}/{name}'))
-    write_hash(package)
     previous = folder / f'{TMDB_ID}-{TMDB_PREVIOUS}.zip'
     fetch(TMDB_PREVIOUS_URL, previous)
     if checksum(previous) != TMDB_PREVIOUS_SHA256:
@@ -260,6 +288,7 @@ def build(releases, site, fetch=download):
     # Never package an old build, the checkout, or a directory of cached downloads.
     site.mkdir(parents=True, exist_ok=False)
     helpers(site, fetch)
+    voice(site, fetch)
     template = Template((ROOT / 'repository/index.html').read_text(encoding='utf-8'))
     for channel in (OMEGA, PIERS):
         feed = site / channel.feed
@@ -276,10 +305,12 @@ def build(releases, site, fetch=download):
                 path.write_bytes(archive.read('skin.bingie/' + art))
         add_previews(current, channel, folder)
         repo, filename = installer(channel, site)
-        write_index(feed, [repo, current, companion(feed, fetch), tmdb_helper(feed, fetch)])
+        write_index(feed, [repo, current, companion(feed, fetch), tmdb_helper(feed, fetch),
+                           manager(feed, fetch)])
         page = template.substitute(
             FILE=filename, VERSION=version, NAME=channel.name, TARGET=channel.target,
             FOLDER=f'Open <strong>{channel.folder}</strong>. ' if channel.folder else '',
+            VOICE='voice/' if channel == OMEGA else SITE + 'voice/',
             OTHER=(f'<a href="{PIERS.folder}/">{PIERS.folder}/</a> · Kodi 22 only'
                    if channel == OMEGA else 'Beta · Skin Shortcuts v3 starts with a new layout.'))
         (site / channel.folder / 'index.html').write_text(page, encoding='utf-8')

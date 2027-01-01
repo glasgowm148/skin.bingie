@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android voice search · Bingie Experience</title>
+  <style>
+    :root { color-scheme: dark; font: 1rem/1.55 system-ui, sans-serif; color: #eeeef2; background: #101114; }
+    body { max-width: 42rem; margin: 0 auto; padding: clamp(1.2rem, 5vw, 3rem); overflow-wrap: anywhere; }
+    header { border-top: .3rem solid #ed394d; padding-top: 1.6rem; }
+    h1 { font-size: clamp(2.1rem, 7vw, 3.5rem); line-height: 1.08; letter-spacing: -.045em; margin: .4rem 0 1rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 .6rem; }
+    small, footer { color: #b6bac5; }
+    code { font-size: .96rem; }
+    ol { padding-left: 1.35rem; }
+    li { margin: .7rem 0; }
+    a { color: #ff939e; text-underline-offset: .2rem; }
+    .download a { color: white; background: #ae1027; border-radius: .4rem; display: inline-block; padding: .75rem 1rem; font-weight: 650; }
+    a:hover, a:focus-visible { color: white; }
+    .download a:hover, .download a:focus-visible { background: #cb1731; }
+    footer { font-size: .9rem; padding-top: 1.2rem; margin-top: 2rem; border-top: 1px solid #34363e; }
+  </style>
+</head>
+<body>
+  <header>
+    <small>Bingie Experience · Optional TV app</small>
+    <h1>Android voice search</h1>
+    <p>Install this app on the Android TV device that runs Kodi. You need Android 8 or later, a microphone and a speech recognition service. Typed search works without it.</p>
+  </header>
+  <main>
+    <h2>Get the TV app</h2>
+    <p class="download"><a href="$FILE">$FILE</a></p>
+    <p>If you scanned this on your phone, transfer the APK to the TV. You can also copy it from <strong>Kodi File manager → Bingie → voice</strong> to a folder your TV can open. Use an Android file manager to open the APK and approve the install on the TV.</p>
+    <details><summary>Check the download</summary><p>SHA-256<br><code>$SHA256</code></p></details>
+    <h2>Set up voice in your Kodi profile</h2>
+    <ol>
+      <li>In <strong>Skin settings → Companion setup</strong>, install both add-ons. Open <strong>Configure Kodi Manager</strong> and turn on <strong>Enable writes</strong> for voice search. Leave <strong>Allow LAN access</strong> off for same-device use.</li>
+      <li>Open <strong>Kodi voice search setup</strong> on the TV. Enter the port and token from Kodi Manager privately and save. The app remembers one profile’s token at a time. Never share it or enter it on a website.</li>
+      <li>Back in <strong>Companion setup</strong>, choose <strong>Configure Bingie Companion</strong> and turn on <strong>Enable Android voice helper</strong>. Then turn on <strong>Show voice search button</strong>.</li>
+      <li>Open Bingie search. From the letter <strong>a</strong>, press <strong>Up</strong> twice, select <strong>Search by voice</strong> and allow the microphone when Android asks.</li>
+    </ol>
+    <p>Your Android speech provider may send audio to its service. You can use the on-screen microphone without changing your TV’s assistant.</p>
+  </main>
+  <footer><a href="https://glasgowm148.github.io/skin.bingie/">Install Bingie</a> · <a href="https://github.com/glasgowm148/bingie-companion#voice-search">Voice help and source</a></footer>
+</body>
+</html>
