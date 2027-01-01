@@ -35,7 +35,7 @@ TMDB_ID = 'plugin.video.tmdb.bingie.helper'
 TMDB_VERSION = '1.0.3.4'
 TMDB_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
             f'tmdb-helper-v{TMDB_VERSION}/{TMDB_ID}-{TMDB_VERSION}.zip')
-TMDB_SHA256 = 'e520f31f8c79235a102fa3d2b8348cffc473db4c111a7b3adef49ae64cfbda47'
+TMDB_SHA256 = '5095022f0a7432197886b88f1dd672e842823a460be5bb44a2ed9b0fd703e6d2'
 # Keep the last package reachable for Kodi clients still using the previous index.
 TMDB_PREVIOUS = '1.0.3.3'
 TMDB_PREVIOUS_URL = ('https://github.com/glasgowm148/bingie-companion/releases/download/'
