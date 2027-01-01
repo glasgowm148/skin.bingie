@@ -1,12 +1,10 @@
 # Bingie Experience for Kodi 22 Piers
 
-**Version 2.1.0.17 beta** is an unpublished build (`skin.bingie-2.1.0.17.zip`). The install links below point to the current release.
-
 An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, with improvements to everyday TV navigation, trailer previews and playback.
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
 
-**Version 2.1.0.16 beta** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.16) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
+**Version 2.1.0.17 beta** · [Kodi File Manager source](https://glasgowm148.github.io/skin.bingie/) · [Install](#install) · [Release notes](https://github.com/glasgowm148/skin.bingie/releases/tag/v2.1.0.17) · [Piers builds](https://github.com/glasgowm148/skin.bingie/actions/workflows/validate.yml?query=branch%3Apiers) · [Compatibility issue](https://github.com/glasgowm148/skin.bingie/issues/1) · [Changelog](CHANGELOG.md)
 
 Use this branch with **Kodi 22 and Skin Shortcuts 3.0.6 or later in the 3.x series**. For Kodi 21 and Skin Shortcuts v2, stay on [main](https://github.com/glasgowm148/skin.bingie/tree/main).
 
@@ -67,7 +65,7 @@ Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or late
 
 **Optional extras.** Open [Skin settings → Companion setup](docs/piers.md#optional-companions) to install Bingie Companion, Kodi Manager or both from the same source. You can skip this step. For [Android voice search](https://glasgowm148.github.io/skin.bingie/voice/), scan the QR code and install the separate TV app through Android.
 
-For a manual install, use [`skin.bingie-2.1.0.16.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.16/skin.bingie-2.1.0.16.zip). The ZIP matches the repository build. It needs the Bingie helpers already installed or available from a repository. Use the beta repository for a fresh install or automatic updates.
+For a manual install, use [`skin.bingie-2.1.0.17.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.17/skin.bingie-2.1.0.17.zip). The ZIP matches the repository build. It needs the Bingie helpers already installed or available from a repository. Use the beta repository for a fresh install or automatic updates.
 
 To roll back, switch to Estuary, restore the compatible skin and Skin Shortcuts versions, then restore each saved layout. See the [rollback steps](docs/piers.md#rollback).
 
@@ -95,7 +93,7 @@ To run the additional integration check with Python 3.12, use `python scripts/ch
 
 The installable ZIP and SHA-256 file go into `dist/`. Development tools, screenshots, user profiles and generated Skin Shortcuts menus are excluded. Checks reject private LAN addresses, emails and URL credentials in shipped text.
 
-Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.1.0.16.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
+Builds are reproducible: the ZIP entries are sorted and use a fixed timestamp. To verify an artifact before installing it, run `shasum -a 256 -c skin.bingie-2.1.0.17.zip.sha256` from `dist/`. `build_skin.py` refuses to overwrite an existing version with different bytes, so bump `addon.xml` before rebuilding a changed release.
 
 Bug reports should include Kodi/device/skin versions, enabled Experience options, reproduction steps and relevant redacted logs. Pull requests are welcome: retain credits, keep integrations optional with stock fallbacks, and run the checks. Provider/account and Android patches belong in separate projects.
 
