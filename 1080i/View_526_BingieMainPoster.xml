@@ -192,9 +192,9 @@
     </include>
     <include name="PosterGridSort">
         <control type="group">
-            <visible>$EXP[GridHasSort]</visible>
             <left>8</left>
             <control type="button" id="5261">
+                <visible>$EXP[GridHasSort]</visible>
                 <include>GridSortButton</include>
                 <width>420</width>
                 <align>left</align>
@@ -206,6 +206,7 @@
                 <onclick condition="$EXP[GridPageSort]">ActivateWindow(1173)</onclick>
             </control>
             <control type="image">
+                <visible>$EXP[GridHasSort]</visible>
                 <left>370</left><top>-39</top><width>27</width><height>24</height>
                 <aspectratio>keep</aspectratio>
                 <texture colordiffuse="$VAR[GridSortArrowColor]">home/home_arrow_up.png</texture>
