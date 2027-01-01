@@ -1,5 +1,10 @@
 # Changes
 
+## 2.1.0.17 beta for Kodi 22 Piers
+
+- Open **Skin settings → Companion setup** to install Bingie Companion, Kodi Manager or both from the Bingie repository. The skin still works on its own.
+- Scan the on-screen QR code for the signed Android voice app and setup instructions. Android handles the app install and microphone permission.
+
 ## 2.1.0.16 beta for Kodi 22 Piers
 
 - New Bingie profiles open TV show information on the first click in TMDb Bingie Helper. Existing profiles keep their current behaviour, even if you’ve never touched the switch.

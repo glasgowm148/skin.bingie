@@ -2457,3 +2457,75 @@ msgstr ""
 msgctxt "#31599"
 msgid "Open TV show information in TMDb Bingie Helper"
 msgstr ""
+
+msgctxt "#31600"
+msgid "Companion setup"
+msgstr ""
+
+msgctxt "#31601"
+msgid "Both add-ons are optional. Kodi asks before installing each one."
+msgstr ""
+
+msgctxt "#31602"
+msgid "Install both"
+msgstr ""
+
+msgctxt "#31603"
+msgid "Finish setting up both add-ons"
+msgstr ""
+
+msgctxt "#31604"
+msgid "Both add-ons enabled  ·  Done"
+msgstr ""
+
+msgctxt "#31605"
+msgid "Install Bingie Companion"
+msgstr ""
+
+msgctxt "#31606"
+msgid "Enable Bingie Companion"
+msgstr ""
+
+msgctxt "#31607"
+msgid "Configure Bingie Companion"
+msgstr ""
+
+msgctxt "#31608"
+msgid "Install Kodi Manager"
+msgstr ""
+
+msgctxt "#31609"
+msgid "Enable Kodi Manager"
+msgstr ""
+
+msgctxt "#31610"
+msgid "Configure Kodi Manager"
+msgstr ""
+
+msgctxt "#31611"
+msgid "TV guide controls, profiles and combined Continue Watching rows."
+msgstr ""
+
+msgctxt "#31612"
+msgid "Manage Kodi in a browser. Starts read-only on this device."
+msgstr ""
+
+msgctxt "#31613"
+msgid "Can’t install? Check for updates in the Bingie repository and try again."
+msgstr ""
+
+msgctxt "#31614"
+msgid "Android voice search"
+msgstr ""
+
+msgctxt "#31615"
+msgid "Scan for the TV app and instructions.[CR]Voice search needs both add-ons."
+msgstr ""
+
+msgctxt "#31616"
+msgid "Install the app on your Android TV.[CR]Typed search works on every platform."
+msgstr ""
+
+msgctxt "#31617"
+msgid "Set up the Android voice app"
+msgstr ""

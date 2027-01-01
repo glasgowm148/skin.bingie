@@ -15,6 +15,16 @@ Use a separate installation when possible. Kodi shares the installed skin and sc
 
 Version 3 saves changes in `special://profile/addon_data/script.skinshortcuts/skin.bingie.userdata.json`. The v2 XML layouts are separate. Recreate custom rows and settings in the editor. The script can preserve damaged JSON as a `.bak` and fall back to defaults. Keep the manual backup for rollback.
 
+## Optional companions
+
+You only need the Bingie File Manager source. In **Skin settings → Companion setup**, choose either add-on or **Install both**. Confirm each install in Kodi. You can also enable a disabled add-on or open its settings here.
+
+- **Bingie Companion** adds TV guide controls and combined Continue Watching rows. Choose your sources in its settings.
+- **Kodi Manager** provides a browser dashboard. It starts read-only and only listens on the Kodi device. Keep your access token private.
+- **Android voice search** needs both add-ons. Scan the QR code or open the [voice setup guide](https://glasgowm148.github.io/skin.bingie/voice/) to get the TV app. Install it with Android and approve the microphone when prompted. Typed search still works without it.
+
+If setup cannot find an add-on, check for updates in the add-on browser. You can also install **Program add-ons → Bingie Companion** and **Services → Kodi Manager** directly from the Bingie repository.
+
 ## My List
 
 One widget uses the original grid. For separate **Movie watchlist** and **TV watchlist** rows, open **Skin settings → Configure shortcuts → Customize my list hub**.

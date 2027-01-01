@@ -1,5 +1,7 @@
 # Bingie Experience for Kodi 22 Piers
 
+**Version 2.1.0.17 beta** is an unpublished build (`skin.bingie-2.1.0.17.zip`). The install links below point to the current release.
+
 An independently maintained fork of the Netflix-style **Bingie** skin for Kodi, with improvements to everyday TV navigation, trailer previews and playback.
 
 Built on [Matke's Bingie](https://github.com/matke-84/skin.bingie) and [BigMoco's fork](https://github.com/Bigmoco/skin.bingie). Their history, attribution and GPL v2 license are preserved.
@@ -63,7 +65,7 @@ The Piers repository is opt-in and includes prereleases. Its skin replaces any e
 
 Keep the official Kodi Piers repository enabled for Skin Shortcuts 3.0.6 or later. Both the repository and standalone ZIP accept Kodi’s official Studio Icons and AutoCompletion packages. The repository includes [TMDb Bingie Helper 1.0.3.3](https://github.com/glasgowm148/bingie-companion/releases/tag/tmdb-helper-v1.0.3.3). This updates the shared helper for all skins. Four unchanged helpers come directly from [Matke's repository](https://github.com/matke-84/repository.bingie). If a dependency download times out, use **Check for updates** in the add-on browser and retry the installation.
 
-**Optional extras.** Choose **Program add-ons → Bingie Companion** in the beta repository for guide controls and profile-local widgets. [Android voice search](https://github.com/glasgowm148/bingie-companion#voice-search) also needs the separate Android app and Kodi Manager. Typed search works without them.
+**Optional extras.** Open [Skin settings → Companion setup](docs/piers.md#optional-companions) to install Bingie Companion, Kodi Manager or both from the same source. You can skip this step. For [Android voice search](https://glasgowm148.github.io/skin.bingie/voice/), scan the QR code and install the separate TV app through Android.
 
 For a manual install, use [`skin.bingie-2.1.0.16.zip`](https://github.com/glasgowm148/skin.bingie/releases/download/v2.1.0.16/skin.bingie-2.1.0.16.zip). The ZIP matches the repository build. It needs the Bingie helpers already installed or available from a repository. Use the beta repository for a fresh install or automatic updates.
 
